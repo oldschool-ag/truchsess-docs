@@ -20,7 +20,7 @@ The box applies these in order. The first four decide **what** the agent may do 
 
 ### 1. What the agent declares
 
-Every agent comes in a signed package that lists its permissions, for example "Read its own files" or "Reach one named host". This list is fixed by the publisher. You see it before you install: under "What it may do:" on the agent's card in **Agents** › **Store**, or when you install from a file in **Settings** › **Advanced** › **Agents**. After the install, each agent's card on **Agents** shows "What ... may do". The agent pages under [Agents in the store](/agents/) list every permission of every store agent.
+Every agent comes in a signed package that lists its permissions, for example "Read its own files" or "Reach one named host". This list is fixed by the publisher. You see it before you install: under "What it may do:" on the agent's card in **Team** › **Store**, or when you install from a file in **Settings** › **Advanced** › **Agents**. After the install, each agent's card on **Team** shows "What ... may do". The agent pages under [Agents in the store](/agents/) list every permission of every store agent.
 
 Before anything else, the box checks who signed the package. It installs only packages signed by a publisher in **Trusted publishers** (**Settings** › **Advanced** › **Agents**). For the store's own publisher, the store shows one button: **Allow agents from** and the publisher's name.
 
@@ -28,7 +28,7 @@ Before anything else, the box checks who signed the package. It installs only pa
 
 The panel **Owner policy** is your allow list: "What any installed agent may be granted. An agent receives exactly the permissions its package declares that are also allowed here; everything else is declined at install." It is grouped in families: **Workspace**, **Commands**, **Internet**, **Repositories**, **Knowledge**, **Workboard**, **Delegation**, **Protected actions**, **Model lane**, **Browser**, **Company mail**, **Calendars**, **Home**, **Company memory**. You tick a permission, or for one with a value (a host, a repository, a product, an amount, a lane) you enter the value and press **Allow**. Then **Save policy**.
 
-The owner policy is the default for every agent. To allow one permission for one agent only, open the agent's card on **Agents** and press **Allow for** and the agent's name on that line of "What ... may do".
+The owner policy is the default for every agent. To allow one permission for one agent only, open the agent's card on **Team** and press **Allow for** and the agent's name on that line of "What ... may do".
 
 The policy applies when an agent is installed, changed or updated. Saving it alone does not change agents that are already installed. When your rules now allow a permission an installed agent was declined, **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, says so on that agent and shows the button **Apply the rules**.
 
@@ -67,7 +67,7 @@ The last check, before every task: when the monthly budget reaches its stop leve
 
 ### When an update asks for more
 
-When a new version of an agent asks for a new permission, nothing changes by itself, and it is never installed at night. **Home** › **Needs you** shows "The new version of ... asks for more", with **Review the update**. The agent's card on **Agents** shows "Update available" and the button **Update**.
+When a new version of an agent asks for a new permission, nothing changes by itself, and it is never installed at night. **Home** › **Needs you** shows "The new version of ... asks for more", with **Review the update**. The agent's card on **Team** shows "Update available" and the button **Update**.
 
 1. Press **Update** on the agent's card.
 2. A small window opens. It lists the new permissions under "... may then also:".
