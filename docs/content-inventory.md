@@ -48,16 +48,17 @@ The installer runs from a USB stick and is used in a browser on the same network
 
 | Label | Who | What it does | Undo |
 | --- | --- | --- | --- |
-| Setup page title "Company OS Appliance setup" | Admin | The installer's page, served by the box while it runs from the USB stick. | n/a |
+| Setup page title "Truchsess setup" | Admin | The installer's page, served by the box while it runs from the USB stick. | n/a |
+| Field "Code from the box's screen", button "Open the setup page" | Admin | The setup page opens only with the code the box's own screen shows ("Code for the setup page:"). After three wrong codes from one device, that device waits longer after each wrong code. `company-os-setup-code` on the box (Alt+F2) makes a new code; every browser types the new one. | n/a |
 | Panel "Access", button "Refresh" | Admin | Shows boot mode, network state and message, setup Wi-Fi, the addresses to open, the friendly host name. | n/a |
 | Panel "WiFi": "Scan", "Network", "Manual network name", "Password", "Connect WiFi" | Admin | Lists nearby Wi-Fi networks and joins one. Used when no cable network is found. | Yes: connect again with other details. |
-| Setup Wi-Fi "CompanyOS-Setup-" plus six characters | Admin | Opened by the box when it finds no cable network. It has no password. It turns off about 12 seconds after "Connect WiFi". | n/a |
+| Setup Wi-Fi "Truchsess-Setup-" plus six characters | Admin | Opened by the box when no cable has a link after about 25 seconds. WPA2 with a fresh password shown only on the box's own screen (with a QR code on a bigger screen). Address http://10.42.0.1/. Off after 30 minutes or at install complete; with one Wi-Fi radio, about 12 seconds after "Connect WiFi". `company-os-setup-wifi` (Alt+F2) starts it again. | n/a |
 | Panel "Target disk" | Admin | Lists only built-in, non-removable disks. "The selected disk will be erased." | Yes, until "Erase and install". |
-| Panel "Install": "Local URL", "Selected disk", checkbox "I understand this will erase every partition and file on the selected disk.", buttons "Write install plan" and "Erase and install" | Admin | Starts the installation. "Write install plan" is optional. | No, once confirmed. |
+| Panel "Install": "Office address", "Selected disk", field "Every partition and file on the selected disk will be erased. Type ERASE to confirm.", buttons "Write install plan" and "Erase and install" | Admin | Starts the installation. "Write install plan" is optional. A disk with Windows shows "Windows is on this disk. Installing erases Windows and every file on this disk." | No, once confirmed. |
 | Box "Erase and install?": "Cancel", "Yes, erase this disk and continue" | Admin | Final confirmation. | "Cancel" closes it. After "Yes": No. |
 | Panels "State" and "Logs": "Log type", "Copy logs", "Download log file" | Admin | Shows progress and the logs for support. | n/a |
-| Panel "Installation complete" | Admin | Says: remove the USB installer; the box restarts by itself from the internal disk; if the installer appears again, choose "Linux Boot Manager" or the internal disk in the boot menu. Shows the bootstrap code. | n/a |
-| CEO bootstrap code `XXXX-XXXX-XXXX` | Admin | One-time code needed to create the first account. Printed at the end of the installation and in the install log. | Works once. A new code can be made on the console. |
+| Panel "Installation complete" | Admin | Says: remove the USB installer; the box restarts by itself from the internal disk; if the installer appears again, choose "Linux Boot Manager" or the internal disk in the boot menu; then open https://truchsess.local/. Points to the one-time administrator code on the box's own screen; never shows it. | n/a |
+| One-time administrator code `XXXX-XXXX-XXXX` | Admin | Needed once to create the first account ("Code from the installer"). Shown only on the box's own screen when the install is complete; never on the setup page or in a log. `sudo company-os-bootstrap-code show` on the installed box prints it again. | Works once. `company-os-bootstrap-code reset` makes a new one. |
 
 Facts used by the pages:
 
@@ -85,7 +86,9 @@ Facts used by the pages:
 | Header: account name, role ("CEO administrator" or "member"), status line, "Sign out" | Both | Shows who is signed in. | n/a |
 | Message "Too many login attempts. Wait 15 minutes and try again." | Both | After 6 wrong tries from one place in 15 minutes. | Wait 15 minutes. |
 | Message "Email or password is incorrect." | Both | Wrong sign-in, or a disabled or removed account. | n/a |
-| Message "The bootstrap code is missing or wrong." | Admin | Wrong bootstrap code. | n/a |
+| Message "The code is missing or wrong. It was shown at the end of the installation." | Admin | Wrong one-time administrator code on a box installed from the USB stick. | n/a |
+| "Before you start": "Read the Terms and Conditions and the Privacy note of this box. You can download both.", tick "I accept the Terms and Conditions and have read the Privacy note", "Accept and continue", "Not now" | Both | Every person accepts both texts once for each version, before anything else opens. The first administrator accepts in the setup, before the account is made. "Not now" signs out (in the setup: back to the first page, "You can set up the box once you accept."). | Not now: yes, accept later. Acceptance: no. |
+| Day one: "Day one · N of 4": "Welcome", "Your company", "My connections", "Your work"; "Later", "Back", "Continue", "Ask Penn", "Tap to talk" | Admin | Opens once after the first setup, when the portal opens on Home. Step 4 asks Penn "What work should your agents take off your hands?". "Repeat day one" on Settings > Your company and on Your account opens it again. | "Later" closes it. |
 | Session length | Both | A session lasts 12 hours, then the person signs in again. | n/a |
 | "Choose the appliance AI" (shown at once when no AI provider is set) | Admin | See section 9. | Yes. |
 | "AI setup required": "The CEO administrator must configure the appliance AI before chat is available." | Member | Shown to members until the admin has chosen a provider. | n/a |
@@ -592,8 +595,8 @@ two tasks wait for work they handed over, a new task can show "Created, waiting 
   numbers stay in this inventory.
 - `/start/member/` says "agent" for the AI workers, as the portal is moving to that word. The
   other pages still say "worker"; change them when the portal shows "agent".
-- The installer's own texts still name the old product ("Company OS") and an older host name on
-  the setup Wi-Fi. The manual tells the reader what they will see.
+- The installer's own texts say "Truchsess setup" and "Truchsess-Setup-" (checked on master
+  b0465b2 for DOCS9 PR 1).
 
 ## 21. Where everything is since `da06988` (T40, PR #73)
 
@@ -643,7 +646,7 @@ Messages: "This activation code was already used. Ask the operator for a new one
 
 Not live (gaps G34, G35): the store's activation service (FAIVR F6) and the production store address (`storeOrigin` is empty in the image). Until both exist, Activate stops at the first step on a customer box.
 
-The bootstrap code (installer) and the activation code (card) are different codes.
+The one-time administrator code (installer, "Code from the installer") and the activation code (card) are different codes.
 
 ## 23. Phone and voice input (T20, PR #63, release `c7fabcd`)
 
