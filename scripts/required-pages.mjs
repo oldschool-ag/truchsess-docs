@@ -27,6 +27,7 @@ export const REQUIRED_PAGES = [
   '/use/workboard/',
   '/use/report-a-problem/',
   '/use/your-account/',
+  '/use/connections/',
   '/use/email/',
   '/use/private-mailbox/',
   '/use/calendars/',

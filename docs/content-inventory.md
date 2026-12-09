@@ -492,7 +492,7 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G32 | Approvals and autonomy | A different autonomy level for one install of a package. | A level applies to every install of the package. Install a separate package if you need different levels. | Administrator. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions can be raised to "Waits for your check" only. To approve each change, remove the repository permission and ask the agent to describe the change in its answer. | Administrator. |
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Hold to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
-| G37 | Mail and calendars | "Connect with Microsoft": Microsoft 365, Outlook.com and Hotmail mailboxes and Microsoft 365 calendars. | Coming soon. Use a mailbox at the company's own mail server or Gmail over IMAP. For Microsoft 365, ask support. | Support. |
+| G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
 | G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
@@ -674,8 +674,10 @@ release) and against the published release 2026.10.24-2bb4bff. What #186 adds is
   other pages have fixed anchors too (for example `/settings/people/#invite`), but the box's list
   has no entry for them yet.
 - **Your account** has no entry in the box's list; the box opens it at `#account` (and
-  `#account/mail`, `#account/calendars`, `#account/learned`, `#account/connections`). Its help
-  sections use the same words as anchors (`#mail`, `#calendars`, `#learned`, `#connections`).
+  `#account/learned`). Since #359 (RD3) its mail and calendars are on **Connections** ›
+  **My connections** (`#connections`, `#connections/mail`, `#connections/calendars`; the old
+  `#account/mail` leads there). Your account keeps one line and **Open Connections**
+  (`/settings/account/#connections`); the full help is `/use/connections/`.
 - **People and access, The AI and costs, Your account:** unchanged since 2bb4bff on #186. The
   redesign of T133 and T134 is not built, so the pages describe what the box shows today.
 - **Who sees it:** every Settings page and every Advanced topic is for administrators only (menu
@@ -687,7 +689,7 @@ Box texts that still name old places (seen while checking, for the box side):
 | --- | --- | --- |
 | The AI and costs, the two AI lines | "Settings > Advanced > AI" (plain text) | AI key, data and costs (`/#advanced/costs`) |
 | Your company, archived products, Restore | "assign it again under Settings > Advanced > Knowledge" | Product access (`/#advanced/products`) |
-| Your account, Calendars, a choice not set up | "Set it up once under Settings > Advanced > Connections." | Your own apps (`/#advanced/apps`) |
+| Connections > My connections, Calendars, a choice not set up (Microsoft 365 without the Truchsess app) | "Set it up once under Settings > Advanced > Connections." | Your own apps (`/#advanced/apps`) |
 | Agents from files, a grey Install | "Allow the publisher under Settings > Advanced > Agents, Trusted publishers, first." | Agents from files, Trusted publishers |
 | The budget banner's top-up button | opens `#advanced/ai` and looks for the top-up field there | Costs in detail (`/#advanced/costs/costs`) |
 
@@ -732,6 +734,22 @@ Found while checking (for the box side):
 - Other pages of this manual still name "Settings > Advanced > Connections", "Advanced > Box" and
   similar older places (for example `/use/start-a-task/`, `/use/knowledge/`, `/admin/connections/`).
   A sweep of those names is a separate docs task.
+
+## 24c. Docs part 9: Connections, Microsoft, calendars
+
+Checked against truchsess master `70012e15` (#359 Connections page, #294 and #362 Microsoft, #475 and
+#495 calendars, #396 the pipeline switch only). New page `/use/connections/`. Mail and calendars are on
+**Connections** › **My connections**; **Your account** keeps one line and **Open Connections**.
+**Connect with Microsoft** works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as
+a private mailbox (G37 now names only what is still not read at Microsoft 365).
+
+Not checkable from the box's code, so left out of the pages:
+- Removing the Microsoft approval in "My Apps": the box only deletes its own copy of the sign-in
+  (Microsoft offers no revoke for one app's token); the pages say the approval stays at Microsoft and
+  to ask IT.
+- GitHub and API keys still name **Settings** › **Advanced** › **Connections** on `/admin/connections/`
+  and `/setup/connections/`; the box's list has no such topic any more (`/#advanced/connections` leads
+  to Your own apps). Not rechecked in this part.
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
@@ -997,7 +1015,7 @@ administrators" with the administrator's name. What waits for a person is on **H
 | #154 | T113: several company mailboxes and one private mailbox per person, one Penn | yes | /use/email/, /use/private-mailbox/, /admin/company-mail/ |
 | #155 | T115: an agent asks for what it needs before it runs, not after | yes | /use/agent-needs-something/ |
 | #156 | T117: the ChatGPT sign-in finishes on the box's OpenClaw and says why in plain words | none | /setup/ai-providers/ |
-| #158 | T118: one Truchsess app at Microsoft; Outlook.com and Hotmail as the private mailbox | yes | /use/email/ (Coming soon only) |
+| #158 | T118: one Truchsess app at Microsoft; Outlook.com and Hotmail as the private mailbox | yes | /use/email/, /use/private-mailbox/ (Connect with Microsoft works since docs part 9) |
 | #159 | T114: the exact version on Settings > Updates, and "Newest" always says where she stands | none | /admin/updates/, /releases/ |
 | #162 | T121: the update check can never roll back a night update | none (nothing a person sees) | /releases/ (one line, release Truchsess 2026.10.21-abe4009) |
 | #161 | T120: an agent's face never goes missing on one box | none (the PR has no such section; its "For the CEO" names the changes) | /admin/packages/ (one line on faces, the "Installed from a file" line); /releases/ once its release is out |

@@ -1,6 +1,6 @@
 ---
 title: Add a private mailbox
-description: Connect one private mailbox, for example your Gmail, that only you and your own tasks use. With the exact Google steps for a Gmail app password.
+description: Connect one private mailbox, for example your Gmail, Outlook.com or Hotmail, that only you and your own tasks use. With the exact Google steps for a Gmail app password.
 ---
 import NotYet from '~/components/NotYet.astro';
 
@@ -21,68 +21,70 @@ Each person can connect one private mailbox.
 
 - The address of your private mailbox.
 - For Gmail: an app password from Google (the steps are below). Your normal Google password does not work and never goes into the box.
-- For an address at your own domain: the provider where its mail is, and the mailbox password.
-- You are in the office, on **https://truchsess.local/**.
+- For Outlook.com or Hotmail: nothing more. You sign in at Microsoft with **Connect with Microsoft**.
+- For an address at your own domain: the mailbox password. The box finds where the mail is.
+- A password is typed only in the office, on the box's own network.
 
 ## Steps
 
 ### Gmail: create an app password
 
-Do this first, in your browser, signed in to your Google account. The form shows the same steps and the link.
+Do this first, in your browser, signed in to your Google account. The dialog shows the same steps and the link **Open App passwords at Google**.
 
-1. Turn on 2-Step Verification for the Google account, if it is not on yet.
+1. Turn on 2-step verification for the Google account, if it is not on yet.
 2. Open **myaccount.google.com/apppasswords** and sign in.
-3. Type a name, for example Truchsess, and press **Create**.
-4. Copy the 16 characters Google shows.
+3. Create an app password named Truchsess.
+4. Copy the 16 letters Google shows.
 
-Type the app password only into the box on the page below. Never paste it into a chat, a task or an e-mail. iCloud, Yahoo, AOL, GMX and WEB.DE show their own steps and link on the form: see [When the form asks for an app password](/use/email/#when-the-form-asks-for-an-app-password).
+Type the app password only into the box. Never paste it into a chat, a task or an e-mail. iCloud, Yahoo, AOL, GMX and WEB.DE show their own steps on the dialog: see [When the form asks for an app password](/use/email/#when-the-form-asks-for-an-app-password).
 
 ### Connect the private mailbox
 
-1. Press your initials in the menu (on a phone, at the top right). The page **Your account** opens.
-2. In **Your connections**, panel **Email inbox**, press **Add a private mailbox (only you)**. It is below the list of your mailboxes.
-3. Type your address under **Email address**, for example your Gmail address.
-4. For Gmail and other free-mail addresses, the **Mail server** appears by itself. For an address at your own domain, choose the provider under **Where is this mailbox?**: **Hostpoint**, **Infomaniak**, **cyon**, **METANET**, **green.ch**, **Swisscom (bluewin)** or **Gmail or Google Workspace (IMAP, app password)**.
-5. Paste the app password under **App password (16 characters from Google)** (Gmail, and an own domain on Gmail or Google Workspace), the app password the form names for another provider, or the mailbox password under **Password**.
-6. Press **Let Penn read your private mailbox. Only you will see it.**
+1. Press **Connections** in the top bar. On a phone, press **More**, then **Connections**.
+2. Under **My connections**, part **Mail and calendars**, press **Add a mailbox**.
+3. Type your address under **Address of the mailbox**, for example your Gmail address, and press **Continue**.
+4. The dialog shows "Private mailbox" and what the box found, for example "Private mailbox · found automatically". The box decides: an address that is not a company mailbox is your private mailbox.
+5. Outlook.com or Hotmail: press **Connect with Microsoft** and sign in at Microsoft. Outlook.com and Hotmail work as a private mailbox.
+6. Any other address: paste the **App password**, or type **Password of this mailbox**, and press **Connect**. If the box could not find the server, it asks for the **Incoming mail server**: "The box could not find how to reach this mailbox. Your mail provider can tell you the name of the incoming mail server."
 
-The box tests the connection before it saves it.
+The card "What Penn may do with this mailbox" says: "Read your mail and write drafts into your Drafts folder. Penn never sends, deletes or moves mail. Only you see what Penn reads here." The box tests the connection before it saves it.
 
 ## What you see afterwards
 
 - The line "... is connected."
-- A card with your address and the mark **Private: only you**.
-- "Only you and the tasks you give can use it. Administrators never see its address or its mail. Drafts get no company signature."
+- A row with your address, "Private mailbox" and the provider, for example "Private mailbox · Outlook.com", and **Connected**.
 
-To remove it: **Disconnect** on its card, then confirm. Its password is deleted from the box at once. Then you can connect another private mailbox.
+To remove it: **Disconnect** on its row. The row says "... disconnected." with **Undo** for 8 seconds; then the box removes its access. Then you can connect another private mailbox.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
 | "You already have a private mailbox (...). Each person has one: disconnect it first." | Disconnect the old one, then add the new one. |
-| "... is a company mailbox: use Add another company mailbox." | The address belongs to the company. Connect it as a company mailbox: see [Connect your company mailbox](/use/email/). |
-| "Enter the app password." | Paste the 16 characters from Google, then press the button again. |
-| "The mailbox could not be connected." | For Gmail: check that 2-Step Verification is on and that you pasted the app password, not your Google password. Create a new app password if needed. |
-| "Proton Mail cannot be connected: its mail is end-to-end encrypted, and only Proton Mail Bridge on your own computer can read it." | Proton Mail cannot be used. |
+| "This address is a company mailbox of another person." | The address is on the company's list for someone else. Use your own address. |
+| "The mailbox could not be connected." | For Gmail: check that 2-step verification is on and that you pasted the app password, not your Google password. Create a new app password if needed. |
+| "Proton Mail does not let other programs read your mail, so Truchsess cannot connect this address." | Proton Mail cannot be used. "You do not need to type a password. Nothing was sent." |
 | "Tuta mail cannot be connected: its mail is end-to-end encrypted and has no IMAP access." | Tuta mail cannot be used. |
-| "Outlook.com and Hotmail addresses cannot be connected: ..." | Not possible yet. It comes with "Connect with Microsoft". |
-| "The box cannot read mailboxes at ... yet." | This provider is not supported yet. |
-| The form shows a provider's steps and a field such as **App password (from Yahoo)**. | Follow the steps on the form and paste that provider's app password. See [When the form asks for an app password](/use/email/#when-the-form-asks-for-an-app-password). |
+| "... is at Microsoft 365. A private mailbox there cannot be connected yet; ask your administrator to add ... as company mail under Settings > Your company." | Ask your administrator to add the domain as company mail. Then connect it as a company mailbox: see [Connect your company mailbox](/use/email/). |
+| "Outlook.com no longer lets programs like Truchsess sign in with a password, so this address cannot be connected." | The Truchsess app at Microsoft is not set up on this box, so **Connect with Microsoft** is not offered. Ask your administrator. |
+| "The box cannot read mailboxes at ... yet." | This provider is not supported yet. **Use another address**. |
+| The dialog shows a provider's steps and the field **App password**. | Follow the steps and paste that provider's app password. See [When the form asks for an app password](/use/email/#when-the-form-asks-for-an-app-password). |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Add a private mailbox (only you)** | Connects your one private mailbox. | Your agent should also look after your own mail. | Yes: **Disconnect**. |
-| **Disconnect** | Agents stop using it; the password is deleted at once. | You no longer want it read. | Connect it again. |
+| **Add a mailbox** with your private address | Connects your one private mailbox. | Your agent should also look after your own mail. | Yes: **Disconnect**. |
+| **Connect with Microsoft** | Connects Outlook.com or Hotmail; no password on the box. | Your private mail is at Outlook.com or Hotmail. | Yes: **Disconnect**. |
+| **Disconnect** | The box removes its access after 8 seconds. | You no longer want it read. | Yes: **Undo** within 8 seconds, or connect it again. |
 
 <NotYet>
-Outlook.com and Hotmail: not yet. They come with "Connect with Microsoft", which is coming soon. Proton Mail cannot be connected: its mail is end-to-end encrypted, and only Proton Mail Bridge on your own computer can read it. Use a Gmail or another IMAP mailbox instead.
+Proton Mail and Tuta mail cannot be connected: their mail is end-to-end encrypted. A private mailbox at a Microsoft 365 company domain cannot be connected yet. Use a Gmail or another IMAP mailbox instead.
 </NotYet>
 
 ## Related pages
 
+- [Connections](/use/connections/)
 - [Connect your company mailbox](/use/email/)
 - [Connect your calendars](/use/calendars/)
 - [Your account](/use/your-account/)

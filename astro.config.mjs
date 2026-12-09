@@ -84,6 +84,7 @@ export default defineConfig({
             { label: 'Approvals and checks', slug: 'use/approvals-and-checks' },
             { label: "A product owner's plan", slug: 'use/plans' },
             { label: 'When an agent needs something first', slug: 'use/agent-needs-something' },
+            { label: 'Connections', slug: 'use/connections' },
             { label: 'Connect your company mailbox', slug: 'use/email' },
             { label: 'Add a private mailbox', slug: 'use/private-mailbox' },
             { label: 'Connect your calendars', slug: 'use/calendars' },

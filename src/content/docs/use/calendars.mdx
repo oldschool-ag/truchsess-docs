@@ -1,77 +1,116 @@
 ---
 title: Connect your calendars
-description: Show today's and tomorrow's meetings on Home and let your agents see when you are free. Read only. Apple iCloud, Hostpoint and other CalDAV calendars.
+description: Show your meetings on Home and let your agents see when you are busy. Read only. Google, Microsoft 365, Apple iCloud, Hostpoint and other CalDAV calendars, on Connections.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Connect your calendars, as many as you use. "Home shows today's and tomorrow's meetings from all of them, and an agent you give a task can see your meetings and when you are free."
+Connect your calendars, as many as you use. Home shows your meetings, and an agent you give a task can see when you are busy and propose times.
 
-Read only: "Agents only read: they never create, change, accept, decline or delete anything. Only you see your calendars." The administrator sees only how many people connected how many calendar accounts, never a name, a server or an entry.
+Read only. Before you connect, the card "What Penn may do with this calendar" says: "See when you are busy and propose times in drafts. Penn never accepts, declines or sends an invitation." Only you see your calendars. The administrator sees only how many people connected how many calendar accounts, never a name, a server or an entry.
+
+You connect your calendars on **Connections** › **My connections**, part **Mail and calendars**, under **Calendars**. See [Connections](/use/connections/).
 
 ## What you need
 
-- **Apple iCloud:** your Apple Account e-mail and an app-specific password (the steps are below).
-- **Hostpoint or another hoster (CalDAV):** the calendar server, your user name and your password. For Hostpoint the server is **caldav.hostpoint.ch** and the user name is your e-mail address. Another hoster names its server in its help pages.
-- You are in the office, on **https://truchsess.local/**.
+- The address of the calendar, for example your e-mail address.
+- **Google** or **Microsoft 365:** you sign in at Google or Microsoft. A Google calendar also needs the box's own Google app: see [Google calendars](#google-calendars).
+- **Apple iCloud:** an app-specific password (the steps are below).
+- **CalDAV (Hostpoint and other hosters):** the calendar server and your password. For Hostpoint the box knows the server. Another hoster names its server in its help pages.
+- A password is typed only in the office: "Connecting a calendar with a password works only on the box's own network: open ... there."
 
 ## Steps
 
-### Apple iCloud: create an app-specific password
-
-1. Sign in at **account.apple.com**.
-2. Open **Sign-In and Security**, then **App-Specific Passwords**.
-3. Choose **Generate an app-specific password**, name it Truchsess, and copy the password Apple shows (it looks like abcd-efgh-ijkl-mnop).
-
-Your normal Apple password never goes into the box.
-
 ### Connect a calendar
 
-1. Press your initials in the menu (on a phone, at the top right). The page **Your account** opens.
-2. In **Your connections**, panel **Calendars**, press **Add calendar**.
-3. Press **Apple iCloud** or **Another calendar (for example Hostpoint)**.
-4. iCloud: type your **Apple Account e-mail** and the **App-specific password**. Another calendar: type the **Calendar server**, the **User name (for Hostpoint: your e-mail address)** and the **Password**.
-5. Press **Test and connect**.
+1. Press **Connections** in the top bar. On a phone, press **More**, then **Connections**.
+2. Under **Calendars**, press **Add a calendar**.
+3. Type the address under **Address of the calendar** and press **Continue**. The box guesses where the calendar is from the address, for example "Company calendar · Microsoft 365".
+4. If the guess is wrong, press **Not here? Choose where this calendar is**. Choose **Google**, **Microsoft 365**, **Apple iCloud** or **CalDAV (Hostpoint and other hosters)**. The choice is for this calendar only. If the box cannot tell from the address, it asks "Where is this calendar?" with the same choices.
+5. Google or Microsoft 365: press **Connect with Google** or **Connect with Microsoft** and sign in there. "Sign in at Microsoft with this address. Your company calendar is connected in the same step."
+6. iCloud or CalDAV: type what the dialog asks (**App password**, or **Calendar server** and **Password of this calendar**) and press **Connect**.
 
-"Truchsess tests the connection before saving it. It only reads your calendars."
+A choice that is not set up on this box is greyed out, with a line that says who sets it up and where.
+
+### Apple iCloud: create an app-specific password
+
+The dialog shows these steps and the link **Open your Apple account**:
+
+1. "Sign in at account.apple.com and open Sign-In and Security."
+2. "Open App-Specific Passwords and create one named Truchsess."
+3. "Copy the password Apple shows and paste it here."
+
+Your normal Apple password never goes into the box. For an iCloud address with your own domain, the dialog also asks for your **Apple ID**: "The address you sign in to Apple with."
+
+### Microsoft 365 calendars
+
+Microsoft 365 calendars connect with **Connect with Microsoft**, the same way as the mailbox. If Microsoft asks an administrator of your company to approve Truchsess first, send the approval link to your IT, then press **Connect with Microsoft** again. See [Microsoft 365](/use/email/#microsoft-365).
+
+### Google calendars
+
+A Google calendar needs the box's own Google app. An administrator saves it once under **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub** › **Google**. Until then the dialog says: "Google is not set up on this box yet. Your administrator saves the box's Google app once under Settings > Advanced > Your own apps at Microsoft, Google and GitHub > Google." For an administrator, **Open the Google part of Advanced** goes there.
+
+For the administrator who makes the Google app:
+
+- Enter the redirect address the box shows under **Authorized redirect URI for your Google app** in the Google app. **Copy** copies it. See [Google](/settings/advanced/apps/#google).
+- An app in Testing stops each sign-in after 7 days. Press **Publish app** in Google, or add each person as a test user.
+
+A Google calendar connects only through the Google account of your own sign-in address: "The box connects a Google calendar only through the Google account of your own address, ... . ... is another account, so it cannot be connected here."
+
+When Google refuses, the dialog names the cause and the fix, for example "Google did not accept the box's return address. To fix: the administrator adds ... under Authorized redirect URIs of the Google app, then you press Connect with Google again." For administrators, **If Google shows an error instead of asking you** explains the errors Google shows on its own page.
 
 ### Choose which calendars agents see
 
-1. On the connection's card, under **Show on Home and to your agents**, tick the calendars to show.
-2. Press **Save**.
+1. On the connection's row, press **Choose calendars**. It shows when the account has more than one calendar.
+2. Under **Show on Home and to your agents**, tick the calendars to show.
+3. Press **Save**.
 
 Home and your agents read only the ticked calendars.
 
+### Disconnect a calendar
+
+1. Press **Disconnect** on its row.
+2. The row says "... disconnected." with **Undo**. Press **Undo** within 8 seconds to keep it.
+
+After the 8 seconds the box removes its access. If you leave the page before that, it removes it at once.
+
 ## What you see afterwards
 
-A card for each connection: "Connected", with the time it was last read, the list of its calendars with tick boxes, and a line that names the agents that read them. Home shows today's and tomorrow's meetings.
+One row for each calendar account: the address, the provider and who reads it, for example "Penn proposes times, you accept them", or "Home shows your meetings. No agent reads this calendar yet." The tag says **Connected**.
 
-To remove a connection: **Disconnect**, then confirm: "Disconnect ... ? Home and your agents no longer see these calendars, and the box deletes its access at once."
+When an agent could not read a calendar for the whole time it looked at, it says so. Time it could not check is never called free.
 
-You can connect up to 10 calendar accounts.
+You can connect up to 10 calendar accounts. With 10, the box says: "You have connected 10 calendar accounts, the most the box keeps. Disconnect one to add another."
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| "Fill in every field." | Type the server (for Another calendar), the user name and the password. |
-| "The calendar could not be connected." | Check the server, the user name and the password. For iCloud use the app-specific password, not your Apple password. |
-| "The connection stopped working (for example after a password change). Connect again so Home and your agents see these calendars." | Press **Connect again** and type the new password. |
-| "Google is not set up on this box yet. Your administrator sets it up once." or the same for Microsoft 365 | The button is greyed out. See the box below. |
-| "For safety, passwords, keys and other secrets are entered only in the office." | Connect the calendar in the office. |
+| "The calendar could not be connected." | Check the server and the password. For iCloud use the app-specific password, not your Apple password. |
+| "Stopped working: connect it again" | Press **Connect again** on the row. |
+| "Google is not set up on this box yet. ..." | Ask your administrator to save the box's Google app. See [Google calendars](#google-calendars). |
+| "Google did not accept the box's Google app (its client ID or client secret). ..." | The administrator checks both in the Google part of Advanced, then you press **Connect with Google** again. |
+| "The Google Calendar API is switched off in the Google project of the box's Google app. ..." | The administrator enables the Google Calendar API in Google Cloud, then you press **Connect with Google** again. |
+| "Google did not give the box the calendar permission. ..." | Press **Connect with Google** again and tick the box for your calendars on Google's page. |
+| "This sign-in was started by someone else or in another session. Start again with Connect." | Press **Connect with Google** or **Connect with Microsoft** once more and sign in again, in the same browser. |
+| "Your IT must allow Truchsess" | Ask your IT to allow Truchsess, then press **Connect after IT allows it**. |
+| "Connecting a calendar with a password works only on the box's own network: open ... there." | Connect the calendar in the office. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Apple iCloud** | Connects your iCloud calendars with an app-specific password. | You use an iPhone or Mac calendar. | Yes: **Disconnect**. |
-| **Another calendar (for example Hostpoint)** | Connects a CalDAV calendar of your hoster. | Your company mail is at Hostpoint or another hoster. | Yes: **Disconnect**. |
-| Tick boxes, **Save** | Chooses which calendars Home and your agents see. | You keep a private calendar in the same account. | Yes: change the ticks. |
+| **Add a calendar** | Connects a calendar account from its address. | Home and your agents should see your meetings. | Yes: **Disconnect**. |
+| **Not here? Choose where this calendar is** | Replaces the box's guess, for this calendar only. | The box guessed the wrong place. | Yes: choose again. |
+| **Choose calendars**, tick boxes, **Save** | Chooses which calendars Home and your agents see. | You keep a private calendar in the same account. | Yes: change the ticks. |
+| **Disconnect** | The box removes its access after 8 seconds. | You no longer want it read. | Yes: **Undo** within 8 seconds, or connect it again. |
 
 <NotYet>
-Microsoft 365 calendars: coming soon, with "Connect with Microsoft". Google calendars work only when your administrator has set up the Google sign-in for the company once; ask them. Until then, connect a calendar your hoster offers over CalDAV, or iCloud. Agents cannot create or answer meetings: they only read.
+Agents cannot create or answer meetings: they only read.
 </NotYet>
 
 ## Related pages
 
+- [Connections](/use/connections/)
 - [Connect your company mailbox](/use/email/)
+- [Your own apps at Microsoft, Google and GitHub](/settings/advanced/apps/)
 - [Your account](/use/your-account/)
