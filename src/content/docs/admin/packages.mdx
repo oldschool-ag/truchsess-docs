@@ -4,7 +4,7 @@ description: Install, update, change and uninstall agents from the store or from
 ---
 import NotYet from '~/components/NotYet.astro';
 
-An [agent](/start/glossary/#agent) is the helper that does the work. It comes in a package: a signed file that ends in `.truchsess-bundle.tar`. Everyone sees the agents on the page **Agents**, and each person has their own agents there. The administrator also adds agents from the **Store** there. Files, the store connection, each install in detail and the trusted publishers are in **Settings** › **Advanced** › **Agents**. The rules for every agent are in **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+An [agent](/start/glossary/#agent) is the helper that does the work. It comes in a package: a signed file that ends in `.truchsess-bundle.tar`. Everyone sees the agents on the page **Team**, and each person has their own agents there. The administrator also adds agents from the **Store** there. Files, the store connection, each install in detail and the trusted publishers are in **Settings** › **Advanced** › **Agents**. The rules for every agent are in **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
 
 **Settings** › **Advanced** › **Agents**, from top to bottom: **Update or install from files**, **Store connection**, **Installed agents in detail**, **One file in detail**, **Trusted publishers**.
 
@@ -26,7 +26,7 @@ How the store checks publishers and packages before they reach you: [Trust](http
 
 Each person has their own agents. A person gives tasks only to the agents in their own row **Your agents**, and the box itself checks this before every task: a task for an agent that is not in the person's agents does not start. The person reads "... is not in your agents. Add it on the Agents page; an administrator may need to allow it first." An administrator may use every agent and adds any agent at once.
 
-The page **Agents** shows cards in two rows:
+The page **Team** shows cards in two rows:
 
 - **Your agents**: the agents you may use. Truchsess, the agent that comes with the box, is always first.
 - **More agents on this box**: the other agents on the box. Each card has **Add this agent** (or **Add these agents** for a function with several agents).
@@ -35,7 +35,7 @@ An agent you install from the store or from a file goes into your own **Your age
 
 ### Add an agent to your agents
 
-1. Open **Agents**.
+1. Open **Team**.
 2. Under **More agents on this box**, press **Add this agent** on the agent's card.
 
 An administrator gets it at once: "Added. ... is in your agents." For a member, the button asks an administrator: "You see the answer here and on Home." The card then shows whom you asked and at what time. The administrator answers on **Home**, section **Needs you** ("... asks to use ..."), with **Allow** or **Not now**. The member sees the answer on the card and on **Home**: "... allowed .... It is in your agents now." or "... did not allow ... for now." A member can ask once a day per agent.
@@ -65,7 +65,7 @@ An administrator also sees the part **For administrators**:
 - **Another copy** with **Add another copy**, when the store sells copies of the agent (see [Add another copy](#add-another-copy)).
 - **Remove from this box**, then **Confirm remove**: "Every binding is reversed and its workspace is removed; nobody can use it after that." For a store function, all of its agents are removed together. A paid copy beyond the first has **Stop this copy** instead (see [Add another copy](#add-another-copy)).
 
-On the page **Agents** an administrator also has the button **Store**. See [Store](/admin/store/).
+On the page **Team** an administrator also has the button **Store**. See [Store](/admin/store/).
 
 ### What a card shows
 
@@ -139,7 +139,7 @@ New to Agent rules? Read [Agent rules explained](/admin/agent-rules/) first: wha
 
 An agent is installed only when its package is signed by a publisher in this list. When the list is empty, it says "No publisher is trusted yet. Every install fails closed until one is registered."
 
-For the store's own publisher you need no key: press **Allow agents from** and the publisher's name above the cards in **Agents** › **Store**. See [Store](/admin/store/#the-publisher-is-not-trusted-here-yet).
+For the store's own publisher you need no key: press **Allow agents from** and the publisher's name above the cards in **Team** › **Store**. See [Store](/admin/store/#the-publisher-is-not-trusted-here-yet).
 
 For another publisher:
 
@@ -226,7 +226,7 @@ To update the agents the files are newer for, see [Update](#update).
 9. Follow the steps: "Write the install record", "Verify, unpack and bind the package".
 10. If the box asks for a product mapping ("Product mapping needed for ..."), choose an existing product for each name or **Create a new product**, then press **Resume the install**.
 
-The agent then appears in your own **Your agents** on the page **Agents**, and in **Installed agents in detail**, marked "Installed from a file". Set who else may use it on its card, under **Who may use it**.
+The agent then appears in your own **Your agents** on the page **Team**, and in **Installed agents in detail**, marked "Installed from a file". Set who else may use it on its card, under **Who may use it**.
 
 A store agent is installed from the store instead. See [Store](/admin/store/#install-a-store-agent).
 
@@ -242,7 +242,7 @@ When you add an agent from the store, the form asks for its **Name** and propose
 
 To rename it later:
 
-1. Open **Agents** and click the agent's card.
+1. Open **Team** and click the agent's card.
 2. Under **For administrators**, part **Name**, type the new name.
 3. Press **Rename**.
 
@@ -261,7 +261,7 @@ A name you chose stays through every update. An agent whose name is still the pa
 
 A second copy of a store agent works on its own: its own name, its own answers (for example another product or another website) and its own work. It costs the same price again. The box offers it only when the store sells copies of the agent's function. When the store does not, you do not see **Add another copy** at all. For a function of several agents, such as Bob, see [A second Bob](#a-second-bob-for-a-second-product).
 
-1. Open **Agents** and click the agent's card.
+1. Open **Team** and click the agent's card.
 2. Under **For administrators**, part **Another copy**, press **Add another copy**.
 3. Check **Its name**. The box proposes one, for example "Product Owner (second product)" or "Gideon (second website)".
 4. Answer the agent's install questions, for example which product or which website.
@@ -270,10 +270,10 @@ A second copy of a store agent works on its own: its own name, its own answers (
 7. Press the button that names the price, for example **Pay CHF 249 per month and add it**. **Not now** leaves without paying.
 8. Press **Open the payment page** and pay on the store's payment page.
 
-The box waits ("Waiting for the payment …") and installs the copy as soon as the payment is confirmed: "Added. ... is in your agents." Press **Open** and the copy's name to see its settings. The copy is its own card on **Agents** and **Home**, with its own name.
+The box waits ("Waiting for the payment …") and installs the copy as soon as the payment is confirmed: "Added. ... is in your agents." Press **Open** and the copy's name to see its settings. The copy is its own card on **Team** and **Home**, with its own name.
 
 - If you stop before paying, nothing is installed: "If you stop here, nothing is installed and your answers are kept for the next try." **Add another copy** opens again with your answers.
-- A copy you paid for while the page was closed is installed the next time an administrator opens **Agents**.
+- A copy you paid for while the page was closed is installed the next time an administrator opens **Team**.
 - **Settings** › **The AI and costs** lists each paid copy as its own line, for example "Product Owner, second copy: CHF 249", and the agents' total per month.
 
 To end a copy, open its card and press **Stop this copy** (the button names the price per month), then confirm. That copy stops working at once, its price ends with the period already paid for, and its finished work stays readable. The first copy is not touched.
@@ -284,7 +284,7 @@ A signed package file can be installed several times without the store: see [Ins
 
 One Bob works for one product. For a second product, add another copy of the whole function: the lead and its six roles come together, as one card and one subscription.
 
-1. Open **Agents** and click Bob's card.
+1. Open **Team** and click Bob's card.
 2. Under **For administrators**, part **Another copy**, press **Add another copy**. "All ... agents of ... come with it, paid as one copy: ...".
 3. Under **Its name**, give it a name. Choosing the product proposes one, for example "Bob (Catering)".
 4. Answer the questions under "Its agents ask you to choose:", each once for all of its agents: choose the product, and tick that product's repositories (at most 10, all in one GitHub organization).
@@ -313,7 +313,7 @@ You see "Saved. People can switch routines on in their agents' settings." or, wi
 
 ### Switch a routine on for yourself
 
-1. Open **Agents** and click the agent's card.
+1. Open **Team** and click the agent's card.
 2. Under **Works on its own**, tick the routine. Its line says what it does and when, for example "Check new mail every 15 minutes, Mon to Fri, 07:00 to 19:00".
 
 The line under it says what the last check found, for example "Checked 10:15, no new mail". A check that finds nothing starts no task and costs nothing. Below that, "This month:" shows the cost and the number of checks and runs.
@@ -328,13 +328,13 @@ After 3 failed runs in a row the routine stops itself. Your **Home** then shows 
 
 ### From the agent's card
 
-When a newer version of an agent is ready, its card on **Agents** says "Update available" and the version, with the first line of what is new.
+When a newer version of an agent is ready, its card on **Team** says "Update available" and the version, with the first line of what is new.
 
 1. Press **Update** on the card.
 2. If the new version may do more than before, a window says what: "... may then also:" and each new permission in plain words. Nothing changes until you press **Allow and update**.
 3. **Not now** closes the window. The agent keeps its version.
 
-With two or more updates waiting, **Update all** at the top of **Agents** updates every waiting agent one after the other; its window says **Allow and update all**. **Settings** › **Updates and safety copies** names the agents' updates too. See [Updates](/admin/updates/).
+With two or more updates waiting, **Update all** at the top of **Team** updates every waiting agent one after the other; its window says **Allow and update all**. **Settings** › **Updates and safety copies** names the agents' updates too. See [Updates](/admin/updates/).
 
 When **Install updates automatically** is on in **Settings** › **Updates and safety copies**, "Box and agents update at night, between 02:00 and 05:00 your time." See [Updates](/admin/updates/).
 
@@ -413,7 +413,7 @@ After **Remove** the install leaves the list. For a store install the box also a
 
 ## Uninstall
 
-To remove an agent for everyone, open its card on **Agents** and press **Remove from this box** (see [Your agents](#your-agents)). To uninstall one install:
+To remove an agent for everyone, open its card on **Team** and press **Remove from this box** (see [Your agents](#your-agents)). To uninstall one install:
 
 1. In **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, press **Uninstall** on the install.
 2. Press **Confirm uninstall**.
