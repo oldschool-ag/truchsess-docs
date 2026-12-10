@@ -1,12 +1,10 @@
 ---
 title: People
-description: Invite a person, reset a forgotten password, change a name or e-mail, remove a person, and give product access.
+description: Add a person, choose the products they see, make a one-time password or a new sign-in link, change a name or e-mail, remove a person with Undo, and what happens to their work.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Everything about people is on **Settings** › **People and access**, section **People**: "Everyone who can sign in to this box. A new person gets Truchsess and the agents you tick." The section holds the table of people and **Add a person**. The same page holds **Reach the box from home**, see [Remote access](/admin/remote-access/).
-
-Product access is for experts. It is on **Settings** › **Advanced** › **Knowledge**, panels **Assign product access** and **Product access**. Advanced is the link **Advanced (for experts)** at the bottom of Settings.
+Everything about people is on **Settings** › **People and access**: "Who can sign in to the box, what they see, and from where." The page lists everyone who can sign in, with **Add a person** under the list. Press a person to open their own page. The same page holds **Reach the box from home**: see [Remote access](/admin/remote-access/).
 
 ## Who can do this
 
@@ -15,134 +13,144 @@ The administrator. Some actions work only in the office on **https://truchsess.l
 ## What you need
 
 - The person's name and work e-mail. One e-mail can have only one account.
-- For product access: the product. See [Products and knowledge](/admin/products-and-knowledge/).
+- To invite another administrator: your own password.
 
 ## Steps
 
 ### Add a person
 
-1. Open **Settings** › **People and access**, part **Add a person**.
+1. Open **Settings** › **People and access** and press **Add a person**.
 2. Enter **Name** and **Work e-mail**.
-3. Keep **Member: uses the agents**. Choose **Administrator: also manages people, costs and the box** only if they should also manage people, costs and the box; then type **Your own password, to invite an administrator**.
-4. Under "Which agents may ... use?", tick the agents. Truchsess is always ticked: "Included for everyone".
-5. Press **Invite** and the first name, for example **Invite Anna**. "Anna is invited. Send the invitation now: the link works once, for 7 days."
-6. Press **Send from my e-mail** (it opens your mail program with the invitation written) or **Copy the invitation** (paste it into an e-mail or a chat). "The box sends no e-mail."
+3. Under **Sees these products**, keep the products the person may see and ask about. All are ticked.
+4. Open **Administrator, agents** if you want to change the defaults:
+   - **Member or administrator?**: keep **Member: uses the agents**, or choose **Administrator: sees every product and opens Settings**. For an administrator, type **Your own password, to invite an administrator**.
+   - **Which agents may this person use?**: **All of them**, or tick the agents.
+5. Press **Add the person**. "The box makes a one-time link for the first sign-in."
+6. The window shows the link once. Press **Copy**, **Send from my e-mail** (it opens your mail program with the invitation written) or **Copy the invitation** (paste it into an e-mail or a chat), then **Done**. The box sends no e-mail itself.
 
 With the link, the person sets a password only they know, in the office. See [The invitation page](/setup/members/#the-invitation-page).
 
-Until the link is used, the person's row says "Invited (the link works until ...)". **Send again** makes a new link; the earlier one stops working. **Withdraw** stops the link: "The link stops working and ... cannot sign in. Send again invites ... anew."
+### Choose the products a person sees
 
-The old way, a person with a one-time password, is for support only: **Settings** › **Advanced** › **Support access**, "Add a person with a one-time password (for support only)".
+1. On **Settings** › **People and access**, press the person.
+2. Under **Sees these products**, tick or untick the products. "Saved as you tick. Agents answer this person only from the products ticked here."
 
-### Give product access
-
-1. Open **Settings**, press **Advanced (for experts)**, then go to **Knowledge**, panel **Assign product access**.
-2. Choose **User**, **Product** and **Access** (**Member** or **Owner**).
-3. Press **Assign access**. The box shows "Product access assigned."
-
-Assigning again with another **Access** changes the access.
-
-### Remove product access
-
-1. On **Settings** › **Advanced** › **Knowledge**, in the panel **Product access**, find the line.
-2. Press **Remove**, then **Confirm remove**.
+Administrators see every product. The old expert panel for product access is gone: its address opens **People and access**.
 
 ### Reset a forgotten password
 
-1. On **Settings** › **People and access**, press **Reset password** on the person's row.
-2. Press **Confirm reset**. "Every session of this person ends now."
-3. A small window opens: "New one-time password for ...". The password is in its own field. Press **Copy**. The window says "Copied."
-4. Press **Done**. The password is shown only once: copy it before you press **Done**.
-5. Give the password to the person safely. At the next sign-in they must choose a new password.
+1. Open the person's page. The part **Sign-in** says "If ... cannot sign in, make a one-time password."
+2. Press **Make a one-time password**. The box asks first: "...'s current password stops working now." Press **Yes, make one**.
+3. The window shows the one-time password once. Press **Copy**, then **Done**.
+4. Give the password to the person safely. With it they choose a new password at the next sign-in.
 
-Every browser where the person is signed in is signed out at once. Failed sign-ins are cleared, so a person who was locked out for 15 minutes can sign in right away.
+### A lost first sign-in link
+
+For a person who has not signed in yet: "... has not used the first sign-in link. If it is lost, make a new one."
+
+1. Open the person's page and press **Make a new sign-in link**. "The link from before stops working now."
+2. For an administrator, type **Your own password, to invite an administrator**.
+3. Send the new link as in [Add a person](#add-a-person).
+
+**Withdraw the link** takes the link back; the person cannot sign in until you make a new one.
+
+### Change a name or e-mail
+
+1. Open the person's page and press **Change name or e-mail**.
+2. Change **Name** or **Work e-mail**.
+3. Press **Save**.
+
+A new e-mail address signs the person out; they sign in with the new one. If the person uses the [remote address](/admin/remote-access/) and the e-mail code does not arrive at the new address, ask support.
 
 ### Remove a person
 
-1. On **Settings** › **People and access**, press **Remove** on the person's row.
-2. Type the person's e-mail address in the field.
-3. Press **Confirm remove**.
+1. Open the person's page and press **Remove ... from the box**.
+2. The box lists what happens, under "What happens when you remove ...":
+   - "... can no longer sign in."
+   - "...'s mailbox and calendar connections stop at once; Penn no longer reads them."
+   - "...'s private chats and what Truchsess learned about ... are kept for 30 days so you can undo, then deleted."
+   - "What ... added to the company's products stays."
+3. Press **Yes, remove ...**.
 
-"Remove ... for good? They are signed out at once." The account can never sign in again, in the office or on the remote address. Its product access is removed, its personal memory is deleted, and its e-mail address is free for a new account. Nothing in the history is deleted: chat lines, requests, approvals and activity keep the name, with "(removed person)" next to it.
+The person's work stops at once: their routines switch off, and their waiting and running tasks end with the line "Stopped because ...'s access was turned off."
 
-### Enable a person again
+The list then shows "... removed from the box." with **Undo**, and later "... removed on ... Undo until ...". **Undo** works for 30 days: "... is back and can sign in again." The routines that were on run again. After 30 days the removal is final.
 
-There is no **Disable** button any more. **Enable** shows only on the row of a person an older version of the box disabled.
+While the box removes the person's mail connections, you can still save a change to the company's mail domains under **Settings** › **Your company**, **Company mail**. The change waits and applies by itself when the removal is done. Other changes the box is busy with must still finish first.
 
-1. Press **Enable** on that person's row.
-2. Press **Confirm enable**. "... can sign in again, with the same password."
+### A person whose access is switched off
 
-### Change a name or e-mail address
+The portal has no button to switch a person off. A person can still be switched off, for example by an older version of the box. Their row says "Cannot sign in: switched off", or "Paused: access turned off on" and the date.
 
-1. Press **Change name or e-mail** on the person's row.
-2. Change the name or the e-mail address.
-3. Press **Save**.
+What happens to their work:
 
-"A new e-mail address signs the person out; they sign in with the new one." If the person uses the [remote address](/admin/remote-access/) and the e-mail code does not arrive at the new address, ask support.
+- Their routines pause. Each routine says "Paused: access turned off on" and the date.
+- Their waiting and running tasks end with the line "Stopped because ...'s access was turned off."
+
+To let them in again:
+
+1. Open the person's page. The part **Switched off** says what happened.
+2. Press **Let ... sign in again**, then **Yes, make one**. "... can sign in again with the password ... had."
+
+Their routines stay paused until the person or an administrator turns them on. Tasks that ended do not start again; give them again if they are still needed.
+
+### A person who has not accepted the Terms
+
+Every person accepts the Terms and Conditions and the Privacy note once for each version, at their sign-in (see [Your first day as a member](/start/member/)). Until they accept:
+
+- nothing new starts in their name, and their routines wait;
+- their waiting tasks say "Waits until ... accepts the Terms and Conditions."
+
+Nothing is lost. When the person accepts, everything goes on by itself.
 
 ## What you see afterwards
 
-- **Settings** › **People and access** lists every account: **Name**, **Email**, **Role** (Administrator or Member), **State**, **Last login**, and the buttons.
-- **Settings** › **Advanced** › **Knowledge**, panel **Product access** lists every assignment: **Person**, **Product**, **Access**, **Assigned**.
+- **Settings** › **People and access** lists everyone who can sign in: you first, then the administrators, then everyone else by name. Each row shows the name, **Administrator** or **Member** with the e-mail, and, when something needs attention, one line such as "Has not signed in yet", "Has not signed in yet. The sign-in link has expired.", "The sign-in link was withdrawn", "Signs in next with a one-time password", "Cannot sign in: switched off" or "Paused: access turned off on" a date.
+- A removed person stays in the list for 30 days, with **Undo**.
 - **Settings** › **Advanced** › **Activity and audit trail**, panel **Recent activity** records each change with your name.
 
-The **State** column:
-
-| State | Meaning | Buttons |
-| --- | --- | --- |
-| Active | The person signs in with their own password. | **Reset password**, **Change name or e-mail**, **Remove** |
-| Invited (the link works until ...) | The person has an invitation and has not set a password yet. | **Send again**, **Withdraw**, **Remove** |
-| Invitation expired | The 7 days passed before the person used the link. | **Send again**, **Remove** |
-| Invitation withdrawn | You withdrew the invitation. | **Send again**, **Remove** |
-| Not signed in yet | A password was reset, or the person was added with a one-time password. The person must choose a new password at the next sign-in. | **Reset password**, **Change name or e-mail**, **Remove** |
-| Disabled | An older version of the box disabled the person. They cannot sign in. | **Change name or e-mail**, **Enable**, **Remove** |
-| Removed | The account is closed for good. | None |
-
-Your own row, the administrator's, has no buttons. Change your own password under [Your account](/use/your-account/): press your initials at the top right (on a computer, then **Your account**). If you forgot your own password, see [Administrator password](/admin/administrator-password/).
+Your own page has no sign-in buttons: it links to **Change your own password in Your account**. Another administrator changes their own name, e-mail and password in **Your account**. If you forgot your own password, see [Administrator password](/admin/administrator-password/).
 
 ## On the remote address
 
-Settings open on the remote address only while **Allow Settings on the remote address** is on (**Settings** › **People and access**, **Reach the box from home**). Then an administrator enters the box password once per session: **Home**, **Needs you**, field "Your box password", button **Manage the box**. Until then the administrator works like a member there. See [Remote access](/admin/remote-access/#settings-on-the-remote-address-administrator).
+Settings open on the remote address only while **Settings can also be opened from home** is on (**Settings** › **People and access**, **Reach the box from home**). Then an administrator enters the box password once per session: **Home**, **Needs you**, field "Your box password", button **Manage the box**. Until then the administrator works like a member there. See [Remote access](/admin/remote-access/#settings-on-the-remote-address-administrator).
 
-| Works on the remote address | Only in the office, on https://truchsess.local/ |
-| --- | --- |
-| **Remove** (it only takes access away) | **Invite**, **Send again**, **Reset password**, **Enable**, **Change name or e-mail** |
-| **Assign access**, **Remove** in **Product access** | |
-
-In the office-only cases the box says "For safety, passwords, keys and other secrets are entered only in the office." and names the local address.
+Adding a person, changing a name or e-mail, one-time passwords and sign-in links work only in the office. On the remote address the box says "For safety, passwords, keys and other secrets are entered only in the office." and names the office address.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| "Select the password and copy it." | The browser did not let the page copy. Select the password in its field and copy it yourself, then press **Done**. |
-| You pressed **Done** before you copied the password. | Press **Reset password** again: the box makes a new one-time password. |
-| "The list could not be refreshed: ..." | The action itself worked. Reload the page to see the list. |
+| You pressed **Done** before you copied the one-time password or the link. | Make a new one: **Make a one-time password** or **Make a new sign-in link**. The one before stops working. |
 | "For safety, passwords, keys and other secrets are entered only in the office." | You are on the remote address. Do this in the office. |
 | The person says the one-time password is refused. | Ask them to copy the whole password and nothing more, or to type it. |
+| A task says "Waits until ... accepts the Terms and Conditions." | Ask the person to sign in and accept. The task goes on by itself. |
+| A routine says "Paused: access turned off on ...". | The person's access was switched off. Let them sign in again, then turn the routine on. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Invite** | A new person, with an invitation link for 7 days. | A new colleague. | Yes: **Withdraw**, or **Remove**. |
-| **Send again** | A new invitation link; the earlier one stops working. | The person lost the link, or it expired. | n/a |
-| **Withdraw** | Stops the invitation link. | You invited the wrong person, or too early. | Yes: **Send again**. |
-| **Member** access | The person sees the product. | Default. | Yes. |
-| **Owner** access | The same as Member in this release. Also given automatically to a person whose product request you approve. | The person is responsible for the product. | Yes. |
-| **Remove** (product access) | Removes the person from the product. | The person leaves the product. | Yes: assign again. |
-| **Reset password** | A new one-time password; the person is signed out. | The person forgot the password. | No, but the person chooses a new one. |
-| **Remove** (person) | Signs the person out and closes the account for good; the e-mail is free again. | The person left. | No. Add the person again: a new account. |
+| **Add the person** | A new person, with a one-time sign-in link. | A new colleague. | Yes: **Withdraw the link**, or remove the person. |
+| **Member: uses the agents** | The person uses the agents and sees the ticked products. | Default. | No: the role is set when you add the person. |
+| **Administrator: sees every product and opens Settings** | A second administrator. | Someone else also looks after the box. | No: the role is set when you add the person. |
+| **Sees these products** | Which products the person may see and ask about. | Always. | Yes: tick again. |
+| **Make a one-time password** | A new one-time password; the current password stops working. | The person forgot the password. | No, but the person chooses a new one. |
+| **Make a new sign-in link** | A new first sign-in link; the link from before stops working. | The person lost the link, or it expired. | n/a |
+| **Withdraw the link** | Stops the first sign-in link. | You invited the wrong person, or too early. | Yes: **Make a new sign-in link**. |
 | **Change name or e-mail** | A new name or e-mail address. | A typo, a new name, a new address. | Yes: change it again. |
+| **Remove ... from the box** | The person can no longer sign in; their work stops; their connections stop. | The person left. | Yes: **Undo**, for 30 days. |
+| **Let ... sign in again** | A switched-off person signs in again with their old password. | The person is back. | n/a |
 
-Which agents a person may use is set on each agent's card under **Team**: **Who may use it**, **Everyone** or **These people**.
+Which agents a person may use is also set on each agent's card under **Team**: **Who may use it**, **Everyone** or **These people**.
 
 <NotYet>
-You cannot make a second administrator or make a member an administrator, or change the administrator's own name or e-mail in the portal. Ask support. You cannot pause an account for a while: remove it, and add the person again when they come back.
+You cannot make a member an administrator, or an administrator a member, after you added them: remove the person and add them again with the other role. You cannot remove another administrator in the portal; ask support. You cannot pause an account for a while: remove it, and use **Undo** within 30 days, or add the person again later.
 </NotYet>
 
 ## Related pages
 
+- [People and access](/settings/people/)
 - [Roles](/start/roles/)
 - [Members](/setup/members/)
 - [Your account](/use/your-account/)
