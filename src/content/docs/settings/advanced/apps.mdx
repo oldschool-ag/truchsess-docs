@@ -11,7 +11,7 @@ This topic came with release 2026.10.25-3161da0.
 
 ## Microsoft 365 [#microsoft]
 
-**What it is for:** mail through your own app at Microsoft. Without it: "Not set up: mail uses the Truchsess app at Microsoft."
+**What it is for:** mail through your own app at Microsoft. Without it: "Not set up: mail uses the Truchsess app at Microsoft." With the Truchsess app, people connect their Microsoft 365 mailbox and calendars with **Connect with Microsoft**, and Outlook.com and Hotmail work as a private mailbox.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
@@ -22,12 +22,13 @@ This topic came with release 2026.10.25-3161da0.
 
 ## Google [#google]
 
-**What it is for:** "Google Workspace needs your own app: your IT makes it once in the Google admin console."
+**What it is for:** the box's own Google app. "Your own Google app. It connects people's Google calendars, with or without Google Workspace, and Google Workspace mailboxes." Google calendars connect only through this app: without it, people see "Google is not set up on this box yet."
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
 | **Client ID**, **Client secret** | Your app's details from Google. | **Save** (or **Replace**) saves them. **Remove** asks first, as for Microsoft. |
-| **How to set this up** | Seven steps in the Google console, and the redirect address. | Nothing changes. |
+| **Authorized redirect URI for your Google app** | The box's redirect address. Enter it exactly in your Google app, under Authorized redirect URIs. | **Copy** copies it. |
+| **How to set this up** | Seven steps in the Google console. Without Google Workspace, the app's audience is External: add each person as a test user, or press **Publish app**. An app in Testing stops each sign-in after 7 days. | Nothing changes. |
 
 ## GitHub [#github]
 
@@ -45,9 +46,11 @@ More: [Connections](/admin/connections/).
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| A mailbox | The person's name (never the address), the provider and the state. | **Remove** asks first, then removes that mailbox from the box. Its owner connects it again in Your account. |
+| A mailbox | The person's name (never the address), the provider and the state. | **Remove** asks first, then removes that mailbox from the box. Its owner connects it again on **Connections** › **My connections**. |
 
 ## Related pages
 
+- [Connections](/use/connections/)
+- [Connect your calendars](/use/calendars/#google-calendars)
 - [Company mail](/admin/company-mail/)
 - [Advanced](/settings/advanced/)

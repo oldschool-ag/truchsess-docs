@@ -8,7 +8,7 @@ Before anyone can connect a company mailbox, the box must know the company's mai
 
 The company's mail domains are on **Settings** › **Your company**, part **Company mail**: "Mail addresses at these domains are company mailboxes." Each domain shows one plain line and how many people connected their mailbox there; a Microsoft 365 or Google Workspace domain has **Open webmail**.
 
-Microsoft 365 and Google Workspace sign-in for the company stays for experts: **Settings** › **Advanced** › **Connections**, panel **Company mail**. Advanced is the link **Advanced (for experts)** at the end of Settings.
+Microsoft 365 works with the Truchsess app at Microsoft: "People connect their Microsoft 365 mailbox by signing in and approving. Outlook.com and Hotmail work as a private mailbox." Your IT's own apps at Microsoft and Google are for experts: **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**. See [Your own apps](/settings/advanced/apps/).
 
 ## Who can do this
 
@@ -25,18 +25,26 @@ The administrator, in the office on **https://truchsess.local/**.
 
 1. Open **Settings** › **Your company**, part **Company mail**.
 2. Press **Add another domain** (on a new box, **Add a domain**). Type the domain under **Mail domain**, for example `example.ch`.
-3. Choose the provider under **Mail provider**: **Hostpoint**, **Infomaniak**, **cyon**, **METANET**, **green.ch**, **Swisscom (bluewin)**, **Gmail or Google Workspace (IMAP, app password)**, or **Another provider**.
+3. Choose the provider under **Mail provider**: **Microsoft 365**, **Google Workspace**, **Hostpoint**, **Infomaniak**, **cyon**, **METANET**, **green.ch**, **Swisscom (bluewin)**, **Gmail or Google Workspace (IMAP, app password)**, or **Another provider**. For **Microsoft 365** and **Google Workspace** there is no mail server to enter.
 4. Check **Incoming mail server (IMAP)**. A provider fills it in. For **Another provider**, type the server your provider names for IMAP.
 5. Optional: **Webmail address (optional)** and **Drafts folder address (optional)**. With them, people get an **Open your drafts** button. For **Gmail or Google Workspace**, **Infomaniak** and **Hostpoint** the webmail address is filled in for you (`https://mail.google.com`, `https://mail.infomaniak.com`, `https://webmail.hostpoint.ch`). You can change it; an address you typed is never replaced. The webmail address is also where "Open the mail" in an agent's answer leads.
 6. Press **Save**.
 
 Each domain has its own mail server. A company with two domains at two providers adds two rows.
 
+### Microsoft 365
+
+1. Add the domain and choose **Microsoft 365** under **Mail provider**.
+2. Under **Sign-in at Microsoft**, keep **As set up for this box**, or choose **Truchsess app: people sign in and approve** or **Your own app (Advanced)**. Press **Save**.
+3. Each person connects on **Connections** › **My connections** with **Add a mailbox** and **Connect with Microsoft**. See [Microsoft 365](/use/email/#microsoft-365).
+
+If your company lets only IT approve apps, Microsoft asks an administrator of your domain to approve Truchsess once. The person sends you the approval link from the box: "it is needed once for the whole company". Open it, sign in as administrator of Microsoft 365 and approve. Then the person presses **Connect with Microsoft** again.
+
 ### Google Workspace
 
 1. Add the domain and choose **Gmail or Google Workspace (IMAP, app password)**. Press **Save**.
 2. Each person turns on 2-Step Verification in their Google account and creates an app password at myaccount.google.com/apppasswords.
-3. Each person connects on **Your account** › **Email inbox**: the server appears by itself, and the form shows Google's steps and the field **App password (16 characters from Google)**. They paste the app password and press **Test and connect**. See [Gmail or Google Workspace: the app password](/use/email/#gmail-or-google-workspace-the-app-password).
+3. Each person connects on **Connections** › **My connections** with **Add a mailbox**: the box finds the server, and the dialog shows Google's steps and the field **App password**. They paste the app password and press **Connect**. See [Gmail or Google Workspace: the app password](/use/email/#gmail-or-google-workspace-the-app-password).
 
 The webmail address `https://mail.google.com` is filled in for the domain; change it if your company uses another one.
 
@@ -68,7 +76,7 @@ Press **Remove domain** or **Remove address** on the row, then **Save**.
 
 ## What you see afterwards
 
-People connect their own company mailbox on **Your account** › **Email inbox**: see [Connect your company mailbox](/use/email/). Only an address in one of your domains, or on your list, can be connected as a company mailbox. Any other address is the person's one private mailbox: see [Add a private mailbox](/use/private-mailbox/).
+People connect their own company mailbox on **Connections** › **My connections**: see [Connections](/use/connections/) and [Connect your company mailbox](/use/email/). Only an address in one of your domains, or on your list, can be connected as a company mailbox. Any other address is the person's one private mailbox: see [Add a private mailbox](/use/private-mailbox/).
 
 You never see a person's mail, nor the address or the mail of a private mailbox. **Settings** › **The AI and costs** shows one line for all private mailboxes together, for example "Private mailboxes: CHF 1.20 this month".
 
@@ -95,11 +103,12 @@ The tick box **Collect signature samples for the company standard** is on by def
 | **Collect signature samples for the company standard** | Lets your tasks read signature closing lines. | You want one company signature. | Yes: untick it. |
 
 <NotYet>
-"Connect with Microsoft" for Microsoft 365 mailboxes is coming soon. Until then, ask support about Microsoft 365 mailboxes. Agents never send mail: people send each draft themselves.
+At Microsoft 365, shared mailboxes and the online archive are not read. Agents never send mail: people send each draft themselves.
 </NotYet>
 
 ## Related pages
 
+- [Connections](/use/connections/)
 - [Connect your company mailbox](/use/email/)
 - [Add a private mailbox](/use/private-mailbox/)
 - [Connections](/admin/connections/)

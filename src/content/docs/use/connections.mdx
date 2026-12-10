@@ -1,0 +1,107 @@
+---
+title: Connections
+description: The accounts your agents work with. Connect your own mailboxes and calendars under My connections. Administrators also see GitHub, the Swiss company register and company WhatsApp.
+---
+import NotYet from '~/components/NotYet.astro';
+
+**Connections** is in the top bar. On a phone, press **More**, then **Connections**. The page says: "The accounts your agents work with. Each shows whose it is."
+
+It has two parts:
+
+- **My connections**: "Only you see these." Your own mailboxes and calendars, and your WhatsApp.
+- **Company connections**: "Administrators only." GitHub, the Swiss company register and the company WhatsApp number.
+
+Your mailboxes and calendars are no longer on **Your account**. **Your account** keeps one line, for example "1 mailbox and 2 calendars connected." or "No mailbox or calendar connected yet.", and the button **Open Connections**.
+
+## Who can do this
+
+- **Everyone** connects their own mailboxes and calendars under **My connections**. Nobody can connect or see another person's.
+- **Administrators** also see **Company connections**.
+- A password or an app password is typed only on the box's own network, in the office. On the remote address the dialog says so instead: "Connecting a mailbox with a password works only on the box's own network: open ... there."
+
+## Steps
+
+### Open Connections
+
+1. Press **Connections** in the top bar. On a phone, press **More**, then **Connections**.
+2. Under **My connections**, the part **Mail and calendars** says: "Penn reads your mail and writes drafts. Penn never sends; you send from your own mail."
+3. Below it are **Mailboxes** with **Add a mailbox**, and **Calendars** with **Add a calendar**.
+
+### Add a mailbox
+
+1. Under **Mailboxes**, press **Add a mailbox**.
+2. Type the address under **Address of the mailbox**. "Type the address. The box finds out the rest and asks only what this address needs."
+3. Press **Continue**. The dialog shows the address and what the box found, for example "Company mailbox · Microsoft 365" or "Private mailbox · found automatically".
+4. Do what the dialog asks: press **Connect with Microsoft** or **Connect with Google** and sign in there, or type the password or app password and press **Connect**.
+
+The box decides whether the address is a company mailbox or your private mailbox. All the steps, also for Microsoft 365: [Connect your company mailbox](/use/email/) and [Add a private mailbox](/use/private-mailbox/).
+
+### Add a calendar
+
+1. Under **Calendars**, press **Add a calendar**.
+2. Type the address under **Address of the calendar** and press **Continue**. The box guesses where the calendar is.
+3. If the guess is wrong, press **Not here? Choose where this calendar is**, then **Google**, **Microsoft 365**, **Apple iCloud** or **CalDAV (Hostpoint and other hosters)**. The choice is for this calendar only.
+4. Sign in, or type the password, and connect.
+
+All the steps: [Connect your calendars](/use/calendars/).
+
+### Disconnect a mailbox or a calendar
+
+1. Press **Disconnect** on its row.
+2. The row says "... disconnected." with **Undo**. Press **Undo** within 8 seconds to keep the connection.
+
+After the 8 seconds, the box removes its access. If you leave the page before that, it removes it at once.
+
+### If Penn is not on the box yet
+
+Then a card says "Company mail (Penn) is not added to this box yet": "You can connect your mailboxes and calendars now. Nothing is read until Penn is added. Penn starts with them as soon as it is added under Agents." **Go to Agents** opens the page **Team**, where an administrator adds Penn.
+
+### Company connections (administrators)
+
+One row for each connection, with its state: **Connected**, **Not connected**, **Connecting…**, **Stopped**, **Public, no key** or **Not available yet**.
+
+- **GitHub**, one row for each GitHub organisation, for example "GitHub · example-bakery". The row says which products use it, for example "Used by: ...", and "Each product has its own GitHub access; it is never shared." **Refresh** reads GitHub again. With no organisation connected, the row **GitHub** says "Agents that work on code reach the repositories you choose on GitHub."
+- **Swiss company register (Zefix)**: **Public, no key**, "Not counted as a connection". "The register is public. Company research looks up the companies you write with. No key needed."
+- **Company WhatsApp number**: **Not available yet**.
+
+**Set up GitHub and company mail** opens **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**. See [Your own apps at Microsoft, Google and GitHub](/settings/advanced/apps/).
+
+## What you see afterwards
+
+- A line such as "... is connected."
+- Under **Mailboxes**, one row for each mailbox: the address, "Company mailbox" or "Private mailbox" with the provider, and **Connected**.
+- Under **Calendars**, one row for each calendar account: the address, the provider and who reads it, for example "Penn proposes times, you accept them", and **Connected**.
+- With nothing connected yet: "No mailbox connected yet." and "No calendar connected yet."
+- Under **My WhatsApp**: **WhatsApp Business**, **Not available yet**.
+
+## If it does not work
+
+| What you see | What to do |
+| --- | --- |
+| "Stopped working: sign in again" or "Stopped working: the password was changed" | Press **Connect again** on the row. The dialog opens at the step after the address. |
+| "Your IT must allow Truchsess" | "Your IT's Microsoft policy blocks this sign-in. Ask your IT to allow Truchsess; signing in again will not fix this." Then press **Connect after IT allows it**. |
+| "Not reachable: the box's mail service is not running" | "Connecting again does not help: the box itself has a fault. Ask Truchsess what to do; an administrator brings the mail service back." |
+| "This sign-in was started by someone else or in another session. Start again with Connect." | Press **Connect with Microsoft** or **Connect with Google** once more and sign in again, in the same browser and the same box session. |
+| "Connecting a mailbox with a password works only on the box's own network: open ... there." | Connect it in the office. |
+
+## Your choices
+
+| Choice | What it does | When to pick it | Can you undo it? |
+| --- | --- | --- | --- |
+| **Add a mailbox** | Connects a company mailbox or your one private mailbox. | Penn should read that mail and write drafts. | Yes: **Disconnect**. |
+| **Add a calendar** | Connects a calendar account. | Home and your agents should see your meetings. | Yes: **Disconnect**. |
+| **Disconnect** | Removes the box's access after 8 seconds. | You no longer want it read. | Yes: **Undo** within 8 seconds, or connect it again. |
+| **Set up GitHub and company mail** (administrators) | Opens your own apps at Microsoft, Google and GitHub. | Your IT wants its own app registration. | Not needed. |
+
+<NotYet>
+WhatsApp: **My WhatsApp** (WhatsApp Business) and the **Company WhatsApp number** are not available yet.
+</NotYet>
+
+## Related pages
+
+- [Connect your company mailbox](/use/email/)
+- [Add a private mailbox](/use/private-mailbox/)
+- [Connect your calendars](/use/calendars/)
+- [Your account](/use/your-account/)
+- [Company mail (administrator)](/admin/company-mail/)
+- [Your own apps at Microsoft, Google and GitHub](/settings/advanced/apps/)
