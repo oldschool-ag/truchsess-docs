@@ -20,9 +20,9 @@ The person who will be the administrator of the box.
 - A network cable to your office router.
 - Internet in your office.
 - A laptop or phone with a web browser, on the same office network.
-- Optional: a screen for the box. It shows the box's name and its addresses. You can do everything without it.
+- Optional for a box with a card: a screen for the box. It shows the box's name and its addresses.
 
-For an installation from the USB stick you also need the **USB installer stick**, and a screen and a keyboard for the box are recommended for that step.
+For an installation from the USB stick you also need the **USB installer stick** and a **screen for the box**. The screen is needed: it shows the code that opens the setup page and, at the end, the one-time administrator code. Neither is shown anywhere else. A keyboard helps if you have no network cable.
 
 ## Steps
 
@@ -41,35 +41,48 @@ For an installation from the USB stick you also need the **USB installer stick**
 Installing erases every file on the disk you choose. Do this only on a box that has nothing you need on it.
 </Aside>
 
-1. Connect the network cable and, if you have them, the screen and the keyboard.
+1. Connect the network cable, the screen and, if you have one, the keyboard.
 2. Put the **USB installer stick** into the box.
 3. Switch the box on. It starts from the stick. If it does not, open the computer's boot menu and choose the USB stick. The computer must start in UEFI mode.
-4. Wait until the box has a network address. With a cable this takes about half a minute. The screen says "Open in a browser on the office network:" and shows the address.
-5. On your laptop, open that address. Without a screen, find the box in your router's list of connected devices and open its address with `http://`.
-6. The page **Truchsess setup** opens. Look at the panel **Access**. Press **Refresh** if a value is missing.
-7. No cable? See [Use Wi-Fi instead of a cable](#use-wi-fi-instead-of-a-cable) first.
-8. In the panel **Target disk**, choose the disk. Only built-in disks are shown.
-9. In the panel **Install**, read what is on the disk now. If an old disk group or disk array also spans another disk, the page warns: "An old disk group spans this disk and ... Installing breaks that group; the data on the other disk becomes unusable." Go on only if you do not need the data on that other disk.
-10. Tick **I understand this will erase every partition and file on the selected disk.**
-11. Press **Erase and install**.
-12. In the box **Erase and install?**, press **Yes, erase this disk and continue**.
-13. Wait until the panel **Installation complete** appears.
-14. Write down the **CEO bootstrap code** shown on the page. It looks like `ABCD-EFGH-JKLM`. You need it once, in the next step, where the box calls it **Code from the installer**.
-15. Remove the USB stick. The box restarts by itself from its own disk.
-16. Open the box at the address its screen shows, with `https://`. Continue in [Set up your box](/setup/first-run/).
+4. Wait until the box has a network address. With a cable this takes about half a minute. The screen says "Open in a browser on the office network:" and shows the address. It also shows "Code for the setup page:" with a code.
+5. On your laptop, open that address.
+6. The page **Truchsess setup** asks for the **Code from the box's screen**. Type the code from the line "Code for the setup page:" and press **Open the setup page**.
+7. Look at the panel **Access**. Press **Refresh** if a value is missing.
+8. No cable? See [Use Wi-Fi instead of a cable](#use-wi-fi-instead-of-a-cable) first.
+9. In the panel **Target disk**, choose the disk. Only built-in disks are shown.
+10. In the panel **Install**, read what is on the disk now. If Windows is on the disk, the page says "Windows is on this disk. Installing erases Windows and every file on this disk." If an old disk group or disk array also spans another disk, the page warns: "An old disk group spans this disk and ... Installing breaks that group; the data on the other disk becomes unusable." Go on only if you do not need the data on that other disk.
+11. "Every partition and file on the selected disk will be erased. Type **ERASE** to confirm." Type `ERASE` in the field.
+12. Press **Erase and install**.
+13. In the box **Erase and install?**, press **Yes, erase this disk and continue**.
+14. Wait until the panel **Installation complete** appears.
+15. Look at the box's screen. It says "Installation complete." and shows the **one-time administrator code** under "One-time administrator code (needed once, to create the first account):". Write it down now: it is shown only on this screen, never on the setup page. You need it once, in the next step, where the box calls it **Code from the installer**.
+16. Remove the USB stick. The box restarts by itself from its own disk.
+17. Open the box at **https://truchsess.local/** or at the address its screen shows, with `https://`. Continue in [Set up your box](/setup/first-run/).
+
+Lost the administrator code before you made the first account? On the installed box, the command `sudo company-os-bootstrap-code show` prints it again. Ask support if you cannot type commands on the box.
 
 ### Use Wi-Fi instead of a cable
 
-Only the installer from the USB stick can join a Wi-Fi. If it finds no cable network, it opens its own setup Wi-Fi. Its name is **Truchsess-Setup-** plus six characters. It has no password.
+Only the installer from the USB stick can join a Wi-Fi. If no network cable has a link after about 25 seconds, it opens its own setup Wi-Fi. Its name is **Truchsess-Setup-** plus six characters. It has a password, new each time. The box's screen shows:
 
-1. Join the setup Wi-Fi with your laptop or phone.
-2. Open the setup page. The box's screen gives its address in the line "Or join the Wi-Fi ... and open ...".
-3. In the panel **WiFi**, press **Scan**.
-4. Choose your office Wi-Fi under **Network**, or type its name under **Manual network name**.
-5. Enter the **Password**.
-6. Press **Connect WiFi**. The setup Wi-Fi turns off after about 12 seconds.
-7. Join your office Wi-Fi again with your laptop and open the address the page showed you.
-8. Continue with step 8 above.
+- "Setup Wi-Fi:" with its name and "Password:" with its password;
+- "Code for the setup page:" with the code;
+- "Then open http://10.42.0.1/", with the time when the setup Wi-Fi switches itself off;
+- on a bigger screen, a QR code. A phone joins the setup Wi-Fi with it.
+
+The setup Wi-Fi stays on for 30 minutes, or until the installation is complete. If it does not start by itself, press Alt+F2 on the box's keyboard and type `company-os-setup-wifi`. This also starts it again, with a new password, after it switched itself off.
+
+1. Join the setup Wi-Fi with your laptop or phone. Use the password from the box's screen, or scan the QR code.
+2. Open **http://10.42.0.1/**.
+3. Type the **Code from the box's screen** and press **Open the setup page**.
+4. In the panel **WiFi**, press **Scan**.
+5. Choose your office Wi-Fi under **Network**, or type its name under **Manual network name**.
+6. Enter the **Password**.
+7. Press **Connect WiFi**. The box joins your office Wi-Fi. If it has only one Wi-Fi radio, the page says "The setup WiFi will turn off in about 12 seconds"; otherwise the setup Wi-Fi stays up until the box has its office address.
+8. Join your office Wi-Fi again with your laptop and open the address the page showed you. Type the code from the box's screen again.
+9. Continue with step 9 above.
+
+If the box could not join your office Wi-Fi, the setup Wi-Fi comes back with the same password while its 30 minutes run. Join it again and check the Wi-Fi name and password.
 
 ## What you see afterwards
 
@@ -124,7 +137,12 @@ If a page says "This address now opens another Truchsess box", it has stopped an
 | `truchsess.local` opens the wrong box. | Two boxes share the network. Use each box's own name. See [Two boxes in one office](#two-boxes-in-one-office). |
 | "No built-in installable disk detected." | The box has no disk Truchsess can use. Ask support. |
 | "The WiFi network '...' requires a password." | Enter the Wi-Fi password and press **Connect WiFi** again. |
-| "Install failed. ..." | Press **Copy logs** or **Download log file** in the panel **Logs** and send the file to support. The log contains your bootstrap code; do not share it with anyone else. |
+| "That is not the code on the box's screen." | Type the code from the line "Code for the setup page:" on the box's screen. |
+| "Too many wrong codes from this device. Wait ... seconds, then type the code from the box's screen." | Wait the seconds the page says, then type the code again. After three wrong codes each wait gets longer. |
+| The code on the screen should no longer work, for example after someone else saw it. | Press Alt+F2 on the box's keyboard and type `company-os-setup-code`. The box makes a new code for the setup page and shows it on its screen. Every browser that had the old code must type the new one. |
+| The screen says "No cable? To start the setup Wi-Fi, type company-os-setup-wifi on the second screen." | Plug in a network cable, or press Alt+F2 and type `company-os-setup-wifi`. See [Use Wi-Fi instead of a cable](#use-wi-fi-instead-of-a-cable). |
+| "Install failed. ..." | Press **Copy logs** or **Download log file** in the panel **Logs** and send the file to support. |
+| You did not write down the one-time administrator code. | On the installed box, `sudo company-os-bootstrap-code show` prints it again, as long as no account exists. Ask support. |
 | The installer appears again after the restart. | Open the boot menu and choose **Linux Boot Manager** or the internal disk. |
 
 See also [The box is not reachable by name](/troubleshooting/#the-box-is-not-reachable-by-name).
@@ -137,6 +155,7 @@ See also [The box is not reachable by name](/troubleshooting/#the-box-is-not-rea
 | The address in numbers | Opens the box from every computer and phone on the office network. | When the name does not open. Your router may give the box another address later; reserve it in the router to keep it. | n/a |
 | Network cable (USB install) | The box gets its address from your router. | Always, if you can. | Yes. |
 | Wi-Fi (USB install) | The box joins your office Wi-Fi. | When there is no cable. | Yes: connect again with other details. |
+| Setup Wi-Fi (USB install) | The box opens its own Wi-Fi, with a password, so your laptop reaches the setup page without a cable. | When there is no cable. | It switches itself off after 30 minutes or when the installation is complete. |
 | Target disk (USB install) | The disk Truchsess is installed on. Everything on it is erased. | The box's built-in disk. | Until you press **Yes, erase this disk and continue**. After that, no. |
 | **Write install plan** (USB install) | Saves the plan first. Optional: **Erase and install** does this too. | You do not need it. | Yes. |
 
