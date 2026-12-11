@@ -756,13 +756,15 @@ Not checkable from the box's code, so left out of the pages:
 
 ## 24d. Docs part 9: Home and Team
 
-Checked against truchsess master `70012e15` (#305, #381 and #437 Home; RD7c: Your agents, Recent
+Checked against truchsess master `ae75e9e` (#305, #381 and #437 Home; RD7c: Your agents, Recent
 results, Waiting for others and Answers to your requests moved from Home to Team, and the Box tiles
 to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results; #464 hand-offs come
 back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
 Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
 this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
-sent at once as spoken (section 23).
+sent at once as spoken (section 23). Home decides in place only an agent's website request (Allow or
+Refuse); every other approval opens its card in the chat (YC1, #651). A protected action is refused on
+the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
 
 Notes from the box's code, not changed in the pages:
 - **Your account** still says "use Remember this" in one line, while the rest of the box says

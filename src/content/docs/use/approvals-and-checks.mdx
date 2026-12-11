@@ -10,6 +10,8 @@ The box stops an agent at three points, depending on the [autonomy level](/admin
 - **Check** ("Waits for your check"): the run finishes, but its result is held until the administrator accepts it.
 - **Notice** ("Tells you after"): the agent acts, and the administrator reads a notice afterwards.
 
+A protected action is carried out by Truchsess itself, once, exactly as the card you approved showed. No protected action is supported this way yet. So an agent that asks for one is told no on its task, and nothing waits for you, for example: "Truchsess cannot carry out publishing for an agent yet, so it was not asked for and nothing was done."
+
 Everything that waits for the administrator is on [Home](/use/home/), in the section **Needs you** ("Only a person can unblock these."). The number next to the Truchsess logo in the top bar (on a phone, next to **Home**) counts what waits. You can also decide in the task's chat, on the run's card. There is no separate approvals page any more.
 
 ## Who can do this
@@ -30,16 +32,18 @@ On **Home**:
 
 1. Open **Home**. In **Needs you**, an approval has the tag **Approval**. Hold the pointer over it to see "Waiting since" and the time.
 2. Read the title: what the agent wants to do.
-3. Press **Approve** or **Refuse**. Home decides at once, without a reason field. Press **Open in chat** first if you want to read the whole run card.
+3. Press **Open in chat**. The run card opens in the task's chat, with everything your yes approves. Decide there, as below.
 
-An approval with website changes shows **Review ... changes**: untick the changes you do not want, then press **Approve ... changes** (or **Back**).
+Home decides in place only what it can show whole: an agent that wants to read a website, with every website listed. There you press **Allow** or **Refuse** on Home. Everything else opens its card in the chat: an action, a held write, a fact for the company memory, a hand-off.
+
+An approval with website changes shows **Review 1 change** (or **Review ... changes**): it opens the run card in its chat.
 
 An action at "Always asks, with a reason" needs a written reason. Home then shows **Decide**: it opens the run in its chat. Decide there.
 
 On the run card in the task's chat:
 
 1. Read the block "... asks to ...": the level label, what the agent wants to do, the limit if there is one, and what it wrote.
-2. Optional: open **Show everything**: "Everything the agent receives with your yes, as it will receive it." For publishing, a message out of the box, a deployment or a credential it is open at once.
+2. Optional: open **Show everything**: "Everything the agent receives with your yes, as it will receive it."
 3. Press **Approve** or **Refuse**.
 4. A reason field appears. For "Asks you first" it has a default text; change it if you want. For "Always asks, with a reason" the field says **Reason (required)** and you must write one: "This action always asks, and your decision needs a reason."
 5. Press **Confirm approve** or **Confirm refuse** within 10 seconds.
@@ -138,7 +142,7 @@ Older requests for a new product or another agent, made with the request forms o
 
 ## What you see afterwards
 
-- **Approve**: the agent continues and carries out exactly the approved action. Under **More**, the run card lists the decision with your name and the time, for example "Approved by Anna · 15:52".
+- **Approve**: the agent continues with exactly what the card showed. Under **More**, the run card lists the decision with your name and the time, for example "Approved by Anna · 15:52".
 - **Refuse**: for a protected action, the run fails with "Refused by ...: ...". For a held write, nothing is written and the run goes on.
 - **Accept**: the run shows "Finished" and "Result accepted" with your name. A member now sees the result and the files.
 - **Send back**: the card shows "Sent back for one rework turn" with your name and note, and the run works again.
