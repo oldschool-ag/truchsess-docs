@@ -473,13 +473,13 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | --- | --- | --- | --- | --- |
 | G3 | Accounts and roles | Making a member an administrator, or an administrator a member, after they were added. | Remove the person and add them again with the other role. | Support. |
 | G6 | Accounts and roles | See other people's runs as a member, or share a run. | Members see own runs only. Share the result file or text another way. | Administrator (sees all runs). |
-| G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only the CEO administrator decides. | Administrator. |
+| G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only an administrator decides. | Administrator. |
 | G11 | Knowledge, workboard and products | See, search or edit the company knowledge in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
 | G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit" and "Details (update log)"; send them with a description to support. | Support. |
-| G15 | Knowledge, workboard and products | Withdraw a request. | Deny pending requests. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
-| G16 | Knowledge, workboard and products | An approved request for another agent installs it. | Approval only records the request. The administrator installs the agent under Team. | Administrator. |
+| G15 | Knowledge, workboard and products | Withdraw a request. | Ask the administrator to answer it with Not now on Home. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
+| G16 | Knowledge, workboard and products | Decide a product or agent request that a member sent with an older version (Home shows it with Open the request). | The administrator adds the product under Settings › Your company, or the member presses Add this agent on the agent's card. | Administrator. |
 | G17 | Agents and the store | A second copy of a store agent when the store does not sell copies. | When the store sells copies, the agent's settings offer Add another copy. Otherwise a signed package file can be installed several times. | Support. |
 | G18 | Agents and the store | Roll back an agent to an earlier version. | Not offered. Uninstall and install the earlier signed file (the workspace is lost). | Support. |
 | G20 | Agents and the store | Leave the store (undo enrolment). | Not offered in the portal. Cancel every subscription. | Support. |
@@ -500,6 +500,9 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
+| G52 | Accounts and roles | Reset the password of the only administrator. | None in the portal. With a second administrator, support resets it over SSH after the second administrator switches SSH on under Settings › Advanced › For support. Add a second administrator in time. | Support. |
+| G53 | Agents and the store | Connect the box to the store with a separate enrolment code. | Use the activation code from the card: at the first run, or with Switch to managed AI under Settings › Advanced › Your own AI. After the store refused the box: Connect to the store again under Settings › Updates and safety copies, with a code from support. | Support. |
+| G54 | The box | See more than the last 100 tasks and the last 30 changes in Settings › Advanced › Activity. | Download the audit on the same page. | Administrator. |
 
 ## 16. Workers (store functions)
 
@@ -773,6 +776,59 @@ Notes from the box's code, not changed in the pages:
   pages do not name that heading.
 - Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
   use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
+
+## 24g. Docs part 12: Settings
+
+Checked against release 2026.12.11-99ea4b8 (`99ea4b8`), page by page against `company-os-portal.html`
+and the Settings modules (`company_os_settings_view.py`, `company_os_settings_people.py`,
+`company_os_settings_advanced.py`, `company_os_connections.py`, `company_os_access.py`).
+`docs/settings-places.json` was synced from `99ea4b8`: Advanced has six topics (Your own AI, Agents
+from files, Your own apps, Older data, Activity, For support). Each place now carries its own help
+address in the box (`docs`); `scripts/settings-places.mjs` uses it, so the box's sections own-key,
+managed-ai, costs and data-rule open `/settings/advanced/costs/` and agent-keys opens
+`/settings/advanced/apps/`, as the box's pinned `settings-anchors.json` says. The pages
+`/settings/advanced/costs/` and `/settings/advanced/products/` stay for old links.
+
+- **Settings overview:** the four cards, **Help for this page** (#200), the link to Your account,
+  and what a member sees ("Settings opens only for administrators." with **Ask an administrator**).
+- **Your company:** new parts Your websites (at most 20), Your data (**Export customer data**,
+  #369) and Terms and privacy (who accepted which version); products with **Rules**, Archive and
+  Restore; Memory health.
+- **Your account:** Language, Light or dark, password, Sign out, Truchsess on your phone, My
+  connections (one line), What Truchsess has learned, My private customer records, Old assistant
+  conversations, Terms and privacy. The old anchors `#mail` and `#calendars` lead to `#connections`.
+- **Advanced:** the six topics, Show expert fields and what it hides, the old links. Activity:
+  Truchsess changes with **Undo**. Your own apps: GitHub **Used by** and **Change**.
+- **Connections (admin, setup):** Company connections on the page Connections (GitHub per
+  organisation with **Refresh**, the Swiss company register, WhatsApp later). GitHub is connected
+  on the agent's settings page, at an install question or from a Home line; keys for installed
+  agents and the commercial register access are under Your own AI, Keys for installed agents.
+- **Store enrolment:** the release has no enrolment form (G53); the activation code connects the
+  box. **Refresh catalog** is not on any shown page; the catalog loads by itself.
+- **Administrator password:** a shipped box has no console sign-in and SSH is off at arrival
+  (SSH0, #499). The reset is support's `company-os-people reset-admin` over SSH after an
+  administrator switches SSH on (G52).
+- **Roles:** several administrators are possible; schedules and standing approvals are on the
+  agent's settings page (Routines, Allowed without asking).
+- **Products and knowledge:** Add a product asks only for the name; Import from an older box is
+  under Older data; older requests cannot be decided (G16).
+
+Box texts that still name old places (for the box side):
+
+| Where | Text | Where it leads now |
+| --- | --- | --- |
+| An agent that is not ready | "Your admin needs to connect ... under Settings > Advanced > Connections." | Your own apps (`/#advanced/apps`) |
+| An agent's connection line, the fix button | "Open Settings > Advanced > Connections" | Your own apps, GitHub |
+| Your company, Restore | "assign it again under Settings > Advanced > Knowledge" | the person's page, Sees these products |
+| Activate later | "under Settings > Advanced > AI" | Your own AI |
+| A review on the wrong lane | "Set the ... lane to a model of another company under Settings > Advanced > AI." | Your own AI, Models |
+| An older request on Home | **Open the request** opens Activity | Activity has no requests part |
+| Agents from files, a box not enrolled | "Connect it under Updates and safety copies with the code from the store." | Updates shows the code field only after the store refused the box |
+
+Other pages still name old Advanced places (Agent rules, Agents, Connections, Knowledge, Box,
+Activity and audit trail), for example `/admin/packages/`, `/admin/agent-rules/`,
+`/admin/autonomy-levels/`, `/use/approvals-and-checks/`, `/use/follow-a-run/`,
+`/use/report-a-problem/`, the agent pages and `/troubleshooting/`. Not part of this check.
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
