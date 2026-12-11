@@ -9,7 +9,7 @@ The words in this list are linked from the other pages. They are in alphabetical
 
 The settings page for experts and support: "For experts and support. Nothing here is needed for everyday work."
 The administrator opens it with the link **Advanced (for experts)** at the bottom of [Settings](#settings). **Back to Settings** returns.
-Its parts: **Agent rules**, **AI**, **Agents**, **Connections**, **Knowledge**, **Box**, **Support access**, and **Activity and audit trail**.
+Its topics: **Your own AI**, **Agents from files**, **Your own apps at Microsoft, Google and GitHub**, **Older data**, **Activity** and **For support**. See [Advanced (for experts)](/settings/advanced/).
 
 ## Agent
 
@@ -17,6 +17,18 @@ An AI helper installed on the box that does tasks for you, for example reviewing
 Each installed agent has a name, permissions, a model lane and its own private workspace.
 The portal lists them under **Team**. Earlier versions of the portal called an agent a package, and a few portal texts still do, for example "Hands work to other packages". It is the same thing.
 An agent comes in a [package](#package).
+
+## AI key
+
+The key of your company's own account at an AI company, for example an OpenAI API key. With it, your agents use that AI company and it bills you directly. Without one, the box uses the AI that came with it.
+The administrator enters it in the office under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. The box locks it to its security chip; after a move to other hardware you enter it again.
+See [Own AI key](/settings/advanced/ai/#own-key) and [AI providers](/setup/ai-providers/).
+
+## AI provider
+
+The company whose AI models your agents use, for example OpenAI, Anthropic, Mistral or OpenRouter. Each model request of an agent goes to one provider, with the text, pictures and files the task needs.
+The [data rule](#data-rule) decides which providers may see your data.
+See [AI providers](/setup/ai-providers/) and [Where your data goes](/setup/ai-providers/#where-your-data-goes).
 
 ## Approval
 
@@ -28,7 +40,7 @@ See [Approvals and checks](/use/approvals-and-checks/).
 ## Autonomy level
 
 How much an agent may do on its own before a person looks at it. There are five levels: Runs on its own, Tells you after, Waits for your check, Asks you first, and Always asks, with a reason.
-Each kind of action has a default level. The administrator can raise it for one installed agent, never lower it below the default.
+Each kind of action has a default level. In this release the portal has no place to change a level.
 See [Autonomy levels](/admin/autonomy-levels/).
 
 ## Box
@@ -38,9 +50,9 @@ Its address in the office is **https://truchsess.local/**.
 
 ## Budget
 
-The amount of money the box may spend on AI each month.
-When most of it is used, the portal shows a warning. When it is used up, new runs stop until the next period or until the budget is raised.
-See [Budget](/admin/budget/).
+The amount of money the box may spend on AI each month: the **Monthly limit** on **Settings** › **The AI and costs**. It counts with your own AI key too.
+When most of it is used, the portal shows a warning. When it is used up, no new task starts until the next month or until the limit is raised.
+See [The AI and costs](/settings/ai/#limit) and [Budget](/admin/budget/).
 
 ## Check
 
@@ -57,7 +69,7 @@ They are on the page **Connections** in the top bar: each person's own under **M
 
 The administrator's rule for which AI providers may see your data: whether a provider may keep it or train on it, and in which countries it may be processed.
 Every model request follows this rule. A run that cannot meet it is stopped before any data leaves the box.
-See [AI providers and lanes](/admin/ai-providers-and-lanes/).
+It is under **Settings** › **Advanced** › **Your own AI**, part **Which AI providers may see your data**. See [the data rule](/settings/advanced/ai/#data-rule) and [Where your data goes](/setup/ai-providers/#where-your-data-goes).
 
 ## Function
 
@@ -85,7 +97,7 @@ See [Knowledge](/use/knowledge/).
 ## Model lane
 
 A setting that decides which AI model an agent uses. There are three lanes: **Cheap**, **Standard** and **Frontier**.
-The administrator chooses one model for each lane. Each agent runs in one lane, unless an administrator gave it its own AI (see [Choose an agent's AI](/admin/agent-ai/)).
+The administrator chooses one model for each lane. Each agent runs in one lane, unless an administrator gave it its own AI (see [Choose an agent's AI](/admin/agent-ai/)). An agent's settings call its lane the box's level, for example **The box's level (Standard: Kimi K2.6)**.
 See [AI providers and lanes](/admin/ai-providers-and-lanes/#model-lanes).
 
 ## My connections
@@ -95,14 +107,14 @@ See [Connections](/use/connections/).
 
 ## Owner policy
 
-The administrator's list of permissions that any agent may receive.
+The company rules: the box's list of permissions that any agent may receive. A new box starts with the recommended rules.
 An agent receives only the permissions it asks for and that this list also allows. Everything else is declined at install.
-It is under **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**. See [owner policy](/admin/packages/#owner-policy).
+In this release it has no page to change it. The administrator allows a declined line for one agent with **Allow for** on that agent's settings page. See [the company rules](/admin/agent-rules/#owner-policy).
 
 ## Package
 
 The file that contains an agent, signed by its publisher.
-A package comes from the store or as a signed file (`.truchsess-bundle.tar`). The administrator installs it from the store with **Store** on **Team**, or a signed file under **Settings** › **Advanced** › **Agents**, panel **Update or install from files**.
+A package comes from the store or as a signed file (`.truchsess-bundle.tar`). The administrator installs it from the store with **Store** on **Team**, or a signed file under **Settings** › **Advanced** › **Agents from files**, part **Install from a file**.
 
 ## Plan
 
@@ -121,7 +133,7 @@ An agent always asks before a protected action. See [Approval](#approval).
 
 ## Publisher
 
-The company that built and signed a package. The box installs only packages signed by a publisher the administrator trusts (**Settings** › **Advanced** › **Agents**, panel **Trusted publishers**).
+The company that built and signed a package. The box installs only packages signed by a publisher the administrator trusts (**Settings** › **Advanced** › **Agents from files**, part **Trusted publishers**).
 
 ## Run
 
@@ -136,7 +148,7 @@ Members do not see **Settings**. A member who opens a Settings link reads "Only 
 
 ## Standing approval
 
-A permission from the administrator for one installed agent to do one protected action without asking each time, up to a limit per month and until an expiry date. It is set under **Settings** › **Advanced** › **Agent rules**.
+A permission from the administrator for one installed agent to do one protected action without asking each time, up to a limit per month and until an expiry date. It is set on the agent's settings page (**Team**, the agent's card, **Settings for this agent**), part **Allowed without asking**.
 Over the limit, the agent asks again. See [Approvals and checks](/use/approvals-and-checks/#grant-a-standing-approval).
 
 ## Workboard
