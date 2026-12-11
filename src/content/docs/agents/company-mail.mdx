@@ -1,24 +1,27 @@
 ---
 title: Company mail (Penn)
-description: What Penn does with your mail, what it needs before it starts, what it may do, the new-mail check on a schedule, and what it costs.
+description: What Penn does with your mail, where its drafts wait, what it needs before it starts, what it may do, the new-mail check on a schedule, and what it costs.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Penn is the agent of the store function Company mail. Penn reads your mail and writes drafts for you. Penn never sends: you read each draft and send it yourself.
+Penn is the agent of the store function Company mail. Penn reads your mail and writes drafts for you. The drafts wait in Truchsess, on the task that wrote them; nothing goes into your mailbox. Penn never sends: you copy each draft into your mail app and send it yourself.
+
+Penn also leads [Customers](/use/customers/).
 
 Penn's package comes from the store. The exact permissions of your Penn are on its card: open **Team**, click Penn's card and read "What ... may do". Penn's price per month is on its card in **Team** › **Store**.
 
 ## What it is for
 
 - **Reads your mail.** Your company mailboxes and, if you connected one, your private mailbox. With several company mailboxes you still have one Penn: it works on all of them as one inbox. Penn reads mail only for a task you give it, or for the new-mail check you switched on. A mail that comes only as a web page (HTML), for example a bank statement or a shop's order mail, is turned into text on the box: table rows as lines, links with their address. Scripts and tracking pictures are left out.
-- **Writes drafts.** A reply goes into the Drafts folder of the mailbox the mail came to, with the signature for that mailbox's domain. For a new mail Penn asks you once which mailbox to use. A draft in your private mailbox gets no company signature.
-- **Never sends, deletes, moves or marks mail.** "Read your mail and write drafts into your Drafts folder. Penn never sends, deletes or moves mail."
+- **Writes drafts in Truchsess.** A draft waits on the task's card in Truchsess, never in your mailbox's Drafts folder. A reply draft names the mailbox the mail came to. For a new mail Penn asks you once which mailbox to use. A draft for your private mailbox gets no company signature. See [Your drafts](#your-drafts).
+- **Never writes into your mailbox, and never sends, deletes, moves or marks mail.** "Read your mail and write drafts for you in Truchsess. Penn never writes into your mailbox and never sends, deletes or moves mail."
 - **Checks new mail on a schedule**, when you switch it on: see [Let Penn check new mail on a schedule](#let-penn-check-new-mail-on-a-schedule).
-- **Puts what it found on Home**, under **Today**, column **Mail**: for example the drafts it wrote, with **Open your Drafts**, or a mail that needs you, with **Open the e-mail**. A mail or a draft of your private mailbox is marked with its address and "private".
-- **Learns how you write.** When you change a draft before you send it, Penn learns from it. You see it in Penn's settings under **How it works with you**.
+- **Puts what it found on Home**, under **Today**: for example the drafts it wrote, with **Open the drafts** (it opens the task), or a mail that needs you, with **Open the e-mail**. A mail of your private mailbox is marked with its address and "private".
+- **Learns how you write.** When you change a draft before you send it, Penn learns from it. You see it on Penn's panel under **How it works with you**.
+- **Updates the Pipeline from clear mails**, with Undo. See [Penn updates the Pipeline from mail](/use/customers/#penn-updates-the-pipeline-from-mail).
 - **Follows the company mail standard**, for example the company signature, that the administrator sets.
 
-Only you and the tasks you give can use your mailboxes. An administrator never reads your mail: the run history shows that a task ran, not what Penn read or wrote.
+Only you and the tasks you give can use your mailboxes. An administrator never reads your mail or your drafts: the run history shows that a task ran, not what Penn read or wrote.
 
 ## Who can do this
 
@@ -44,51 +47,70 @@ Only you and the tasks you give can use your mailboxes. An administrator never r
 3. If Penn says "Penn cannot read your mailbox yet.", press **Let Penn read your mailbox**. If your mailbox is not connected yet, **Connections** opens: "Connect your mailbox. Penn starts your request as soon as it is connected." Connect it there. See [When an agent needs something first](/use/agent-needs-something/).
 4. Write your task, for example *Answer the newest mail from the bakery with a short, friendly draft.*
 5. Press **Send**.
-6. Open your Drafts folder in your mail app, or press **Open your Drafts** on **Home**.
-7. Read the draft, change it if you like, and send it yourself.
+6. The draft waits on the task's card, under the answer: "1 draft ready in Truchsess". From **Home**, **Open the drafts** opens the same task.
+7. Read the draft, change it if you like, press **Copy**, and send it yourself from your mail app. See [Your drafts](#your-drafts).
 
 If you typed your task before you pressed the button, it waits and runs by itself as soon as Penn can.
 
 ### Let Penn check new mail on a schedule
 
 1. Open **Team** and click Penn's card.
-2. Under **Works on its own**, tick the new-mail check. Its line says when it runs, for example "Check new mail every 15 minutes, Mon to Fri, 07:00 to 19:00".
+2. Under **Routines**, switch on the new-mail check. Its line says when it runs, for example "Check new mail every 15 minutes, Mon to Fri, 07:00 to 19:00".
 3. To change it, press **Change the schedule**, choose how often, the days and the hours, and press **Save the schedule**.
+
+To pause it, choose under **Pause until …**: **Tomorrow**, **Monday** or **A date …**. **Run now** runs it at once.
 
 The check runs as you, with your own mailboxes and budget. It never sends mail.
 
 ### Set the company mail standard (administrators)
 
-1. Open **Settings** › **Advanced** › **Knowledge**, panel **What Truchsess has learned**.
-2. Type the rule into **Add to the company mail standard**, for example *Every mail ends with the company signature.*
-3. With two or more company mail domains, choose under **For**: **Every company mailbox**, or the mailboxes at one domain.
-4. Press **Add**.
-
-The whole standard is also on **Settings** › **Your company**, part **What the box knows**, **The company mail standard**: "Every mail draft from a company mailbox follows it." Change, add or remove lines there and press **Save the standard**.
+1. Open **Settings** › **Your company**, part **What the box knows**, **The company mail standard**: "Every mail draft from a company mailbox follows it."
+2. Write one rule per line, for example *Every mail ends with the company signature.* Change or remove lines the same way.
+3. Press **Save the standard**: "Saved. Every new mail draft follows it."
 
 Penn can also learn the company signature from the closing lines of sent mails. See [The signature samples](/admin/company-mail/#the-signature-samples) and [Share your mail signature](/use/home/#share-your-mail-signature).
 
 ### Penn updates the pipeline from mail
 
-In **Settings** › **Your company**, part **Company mail**, the switch **Penn may update the pipeline from mail** is on unless an administrator turns it off. "When a mail itself says declined, accepted, signed or postponed, Penn moves the person's own engagement and shows it with Undo; otherwise, or off, Penn asks first." See [Your company](/settings/company/#mail).
+In **Settings** › **Your company**, part **Company mail**, the switch **Penn may update the pipeline from mail** is on unless an administrator turns it off. "When a mail itself says declined, accepted, signed or postponed, Penn moves the person's own engagement and shows it with Undo; otherwise, or off, Penn asks first." See [Your company](/settings/company/#mail) and [Penn updates the Pipeline from mail](/use/customers/#penn-updates-the-pipeline-from-mail).
+
+## Your drafts
+
+Penn's drafts wait in Truchsess, on the task that wrote them. Nothing goes into your mailbox. Only you see your drafts: administrators never see their text, and drafts are not in the company export or the company memory.
+
+Each draft is a card under Penn's answer, "Reply draft" or "New mail draft", with the tag **Mail** (and **Private** for your private mailbox). It shows the mailbox, **To**, **Cc**, **Bcc**, **Subject** and the text. The line on the card says: "Copy it into a reply in your mail app and send it yourself. Truchsess never sends."
+
+1. Open the task: from Penn's chat, or with **Open the drafts** on **Home**.
+2. To change the draft, press **Edit**. Change **To**, **Cc**, **Bcc**, **Subject** or **Text**, and press **Save**. **Cancel** keeps it as it was.
+3. Press **Copy**. The card says "Copied.". If your browser does not allow it: "Select the draft and copy it."
+4. In your mail app, open the mail, press reply, paste the text and send it.
+5. To set a draft aside, press **Not now**. The card goes away.
+
+Once you reply to that mail from your mailbox, the draft closes by itself: "Closed: you replied from your mailbox on ...". A newer draft for the same mail replaces the older one: "Closed: a newer draft answers the same mail." Penn writes no draft for a mail you already answered. A draft is kept for 30 days and goes with your account when it is removed.
+
+A draft written after Penn read a web page is marked "Written after reading web content". Read it with care.
 
 ## What you see afterwards
 
-- **In Chat:** Penn's answer names the drafts it wrote, and the run card says how many, for example "1 draft in your Drafts folder". Where Penn names a mail or a draft, the answer shows a link: **Open the mail** opens it in your webmail, **Open the draft** opens your Drafts. For a mailbox at a mail server (IMAP), the link opens the webmail's start page, not the single mail. For your private mailbox: "This mail is in your private mailbox. Open it in your own mail app." Penn's own bookkeeping files are never listed with the task's files.
-- **On Home:** Penn's items under **Today**, column **Mail**.
+- **In the chat:** Penn's answer names the drafts it wrote, and the run card says how many, for example "1 draft ready in Truchsess", with the draft cards below. Where Penn names a mail or a draft, the answer shows a link: **Open the mail** opens the mail in your webmail, **Open the draft** opens the task where the draft waits. For a mailbox at a mail server (IMAP), **Open the mail** opens the webmail's start page, not the single mail. For your private mailbox: "This mail is in your private mailbox. Open it in your own mail app." Penn's own bookkeeping files are never listed with the task's files.
+- **A task from before release 2026.12.11-99ea4b8** wrote its drafts into your mailbox. Its card still says, for example, "1 draft in your Drafts folder", and its links open your Drafts folder in your webmail.
+- **On Home:** Penn's items under **Today**.
 - **On Penn's card:** the last line, for example "Last task finished" with the date and what you asked.
-- **With the new-mail check on:** the line under the switch says what the last check found, for example "Checked 10:15, no new mail". The first check only notes where your inbox stands: "Checked ...: ... looks at the mail that arrives from now on". When new mail arrived, one task starts for all of it (up to 50 mails per check). When you open Penn in **Chat**, one quiet line above the input says what it prepared, for example "Prepared at 10:15: 3 new mails, 1 needs you".
+- **With the new-mail check on:** the line under the switch says what the last check found, for example "Checked 10:15, no new mail". The first check only notes where your inbox stands: "Checked ...: ... looks at the mail that arrives from now on". When new mail arrived, one task starts for all of it (up to 50 mails per check). When you open Penn's chat, one quiet line above the input says what it prepared, for example "Prepared at 10:15: 1 new mail · 2 of the latest mails need you". The first number counts the new mail of that check; the second counts how many of the latest mails Penn looked at need you. The line shows only on the day of the check, for 4 hours.
 
 ## What it may do
 
-The mail and calendar permissions, as **Settings** › **Advanced** › **Agent rules** shows them. Penn's card lists the ones Penn asks for and the state of each.
+The mail, calendar and customer permissions, as Penn's panel shows them under "What Penn may do". The panel lists the ones your Penn asks for and the state of each.
 
 | Permission | What it means | Autonomy level |
 | --- | --- | --- |
-| "Read the company mailbox of the person who gives the task" | "It never sends mail." | **Runs on its own**, cannot be raised |
-| "Write drafts in the company mailbox of the person who gives the task (never sends)" | "You read each draft and send it yourself." | **Tells you after**, cannot be raised |
+| "Read your mailboxes (company and private) when you give Penn a task" | "It never sends mail." | **Runs on its own**, cannot be raised |
+| "Write mail drafts in Truchsess for your mailboxes (company and private) when you give Penn a task (never sends)" | "You read each draft and send it yourself." | **Tells you after**, cannot be raised |
 | "Read the calendars of the person who gives the task (never changes them)" | "It never creates, changes, accepts or declines anything." | **Runs on its own**, cannot be raised |
 | "Put items on Home for the person it works for (tasks, meetings, drafts, reports)" | "The agent can put tasks, meetings, drafts and reports on your Home and ask you one question at a time." | It has no level of its own |
+| "Sees your customers and engagements" | It reads the customers you may see. | It has no level of its own |
+| "Suggests new customers, engagements and follow-ups for your OK" | Nothing is kept before you choose. | It has no level of its own |
+| "Updates the stage of your own engagements from clear mails, with Undo" | See [Penn updates the Pipeline from mail](/use/customers/#penn-updates-the-pipeline-from-mail). | It has no level of its own |
 
 The autonomy levels are set in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. See [Autonomy levels](/admin/autonomy-levels/).
 
@@ -105,7 +127,7 @@ Penn reads the mail of the person who gives the task, never anyone else's. A tas
 
 | What you see | What to do |
 | --- | --- |
-| "Penn is not in your agents. Add it on the Agents page; an administrator may need to allow it first." | Press **Add this agent** on Penn's card under **More agents on this box**. |
+| "That agent is not in your agents." | Press **Add this agent** on Penn's card under **More agents on this box** on **Team**. A member may wait for the administrator's **Allow**. |
 | "Penn cannot read your mailbox yet." | Press **Let Penn read your mailbox**. See [When an agent needs something first](/use/agent-needs-something/). |
 | "Penn may not read mailboxes on this box yet. ... decides." | Your company has not allowed reading mail yet. Press the button: it asks your administrator. |
 | "Only the person whose mailbox it is can say yes." | Each person says yes for their own mailbox. |
@@ -120,13 +142,15 @@ Penn reads the mail of the person who gives the task, never anyone else's. A tas
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
 | **Let Penn read your mailbox** | Your own yes, and the mailbox connect if needed. | Before Penn's first task with your mail. | Yes: **Disconnect** the mailbox on **Connections** › **My connections**. |
-| Tick the new-mail check | Penn checks new mail on its schedule and prepares the work. | You want answers ready before you ask. | Yes: untick it, or **Pause until …**. |
+| Switch on the new-mail check | Penn checks new mail on its schedule and prepares the work. | You want answers ready before you ask. | Yes: switch it off, or **Pause until …**. |
+| **Copy** on a draft | Puts the draft's text on your clipboard for your mail app. | You want to send it. | Not needed: nothing is sent. |
+| **Not now** on a draft | Sets the draft aside. | You do not need it. | No: ask Penn for a new draft. |
 | **Run now** | Runs the check at once. | You expect a mail now. | Not needed. |
 | **Change the schedule** | How often, which days, which hours. | Your office hours differ. | Yes: change it again. |
-| **Add to the company mail standard** (administrators) | A rule Penn follows in every company mailbox, or in one domain's mailboxes. | For the company signature or a house style. | Yes: delete it in the same panel. |
+| **Save the standard** (administrators) | Rules Penn follows in every draft from a company mailbox. | For the company signature or a house style. | Yes: change the lines and save again. |
 
 <NotYet>
-Penn cannot send a mail, delete, move or mark mail, or change a calendar. Send each draft yourself from your mail app. Penn cannot work on a schedule you invent yourself, for example a newsletter every Monday: use the new-mail check, or give Penn the task in **Chat**.
+Penn cannot send a mail, write into your mailbox, delete, move or mark mail, or change a calendar. Copy each draft from Truchsess and send it yourself from your mail app. Penn cannot work on a schedule you invent yourself, for example a newsletter every Monday: use the new-mail check, or give Penn the task in **Chat**.
 </NotYet>
 
 ## Related pages
@@ -137,5 +161,6 @@ Penn cannot send a mail, delete, move or mark mail, or change a calendar. Send e
 - [Your private mailbox](/use/private-mailbox/)
 - [When an agent needs something first](/use/agent-needs-something/)
 - [Home](/use/home/)
+- [Customers](/use/customers/)
 - [Company mail (administrator)](/admin/company-mail/)
 - [Install and manage agents](/admin/packages/)

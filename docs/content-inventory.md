@@ -510,7 +510,7 @@ an agent still cannot see pictures, which /use/attach-files/ says). Added in doc
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
-| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
+| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. The drafts wait in Truchsess, on the task; copy one into a reply in your mail app and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G44 | AI and costs | Buy an AI top-up yourself that stays until it is used. | On Settings, The AI and costs, press "Ask for more credit", choose the amount and send the request. Truchsess answers on Home; you pay only when the credit is added. | Administrator. |
 | G45 | AI and costs | A budget for one agent or one member. | One monthly limit counts for the whole box. The rows of This month on Settings, The AI and costs show what each agent used. | Administrator. |
@@ -521,6 +521,10 @@ an agent still cannot see pictures, which /use/attach-files/ says). Added in doc
 | G53 | Agents and the store | Connect the box to the store with a separate enrolment code. | Use the activation code from the card: at the first run, or with Switch to managed AI under Settings › Advanced › Your own AI. After the store refused the box: Connect to the store again under Settings › Updates and safety copies, with a code from support. | Support. |
 | G54 | The box | See more than the last 100 tasks and the last 30 changes in Settings › Advanced › Activity. | Download the audit on the same page. | Administrator. |
 | G50 | The box | Go back more than one version, or choose the time of the night update. | Settings > Updates and safety copies offers only the version before (in the office). Updates at night run between 02:00 and 05:00, box time. | Support. |
+| G61 | Customers | Add a new company by hand on Companies. | Tell Penn about a meeting or a call, or confirm an agent's card for a new customer. | Administrator. |
+| G62 | Customers | Website facts for a company outside Switzerland. | The box reads only the Swiss commercial register. Add what you know as a note on the company's page. | Administrator. |
+| G63 | Customers | Messages from customers on WhatsApp, and a company WhatsApp number. | Not available yet. Tell Penn how the conversation went. | Support. |
+| G64 | Mail and calendars | Penn puts its drafts into your mailbox's Drafts folder. | Not any more: drafts wait in Truchsess, on the task. Copy one into a reply in your mail app. | Administrator. |
 
 ## 16. Workers (store functions)
 
@@ -947,6 +951,32 @@ Other pages still name old Advanced places (Agent rules, Agents, Connections, Kn
 Activity and audit trail), for example `/admin/packages/`, `/admin/agent-rules/`,
 `/admin/autonomy-levels/`, `/use/approvals-and-checks/`, `/use/follow-a-run/`,
 `/use/report-a-problem/`, the agent pages and `/troubleshooting/`. Not part of this check.
+## 24i. Docs part 14: Customers and Penn's mail
+
+Checked against truchsess release `2026.12.11-99ea4b8` (#229, #240, #248, #251, #253, #266, #275,
+#281, #296, #358, #366, #369, #370, #374, #376, #396, #426, #427, #436, #444, #461; SD1a, truchsess#652).
+New page `/use/customers/`: Companies, a company's page (facts, the Swiss commercial register, people,
+notes, follow-ups, engagements, Timeline), Pipeline, My follow-ups, Brief me, the meeting brief, the
+debrief ("Tell Penn how it went"), cards for your OK, correcting by hand, notes, export of your private
+customer records. Penn may update the pipeline from mail (#396): a clear mail in the company mailbox
+moves your own engagement, with Undo; an unclear one becomes one Yes or No question; a private mailbox
+changes nothing. The administrator switch is under **Settings** › **Your company** › **Company mail**.
+
+Penn's mail drafts (SD1a): drafts wait in Truchsess, on the task, as cards with **Edit**, **Copy** and
+**Not now**. Nothing is written into the mailbox, and a connected mailbox no longer has "Open your
+drafts". Home's drafts item says **Open the drafts** and opens the task; items from before this release
+still say **Open Drafts** and open the webmail Drafts folder. Pages changed: `/agents/company-mail/`
+(new part "Your drafts"), `/use/email/`, `/use/private-mailbox/`, `/use/connections/`,
+`/admin/company-mail/`, `/use/home/`, the glossary (new entry Customers). Gaps added: G61 to G64.
+
+Notes from the box's code, not changed in the pages:
+- Microsoft and Google still ask at sign-in for the right to write drafts (Mail.ReadWrite,
+  gmail.compose), although the box no longer writes into the mailbox. `/use/email/` says so.
+- **Brief me** leaves your private customer items out ("Your private items are not included in this
+  brief."), although #358 says it uses them. The page follows the code.
+- Pages that still say drafts land in your mailbox or name old permission labels, not rechecked in this
+  part: `/use/what-truchsess-learned/`, `/use/follow-a-run/`, `/admin/packages/`,
+  `/admin/autonomy-levels/`, `/start/member/` (Customers in the top bar opens Companies).
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
