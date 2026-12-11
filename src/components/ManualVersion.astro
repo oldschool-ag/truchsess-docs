@@ -1,0 +1,11 @@
+---
+// "This manual matches Truchsess <version> (<date>)": one line on the start page and the releases page,
+// from one file (src/data/manual-version.json), so one docs PR moves both. scripts/check-releases.mjs
+// checks that the tag is a release on the releases page and that both pages show the line.
+import manual from '../data/manual-version.json';
+
+const day = new Date(`${manual.date}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<p class="manual-version" data-version={manual.version}>
+  This manual matches Truchsess <a href={`/releases/#${manual.tag}`}>{manual.version}</a> ({day}).
+</p>

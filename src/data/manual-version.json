@@ -1,0 +1,6 @@
+{
+  "note": "The box release this manual matches, word for word. One docs PR per box release moves it (DOCS10); the start page and the releases page both read it. The tag must be in src/data/releases.json.",
+  "version": "2026.12.11-99ea4b8",
+  "tag": "truchsess-iso-20261211-99ea4b8",
+  "date": "2026-12-11"
+}
