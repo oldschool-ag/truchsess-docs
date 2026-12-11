@@ -1,6 +1,6 @@
 ---
 title: Activity
-description: "Help for Settings > Advanced > Activity: every task of every agent, every change on the box, and Download the audit."
+description: "Help for Settings > Advanced > Activity: every task of every agent, every change on the box, Download the audit, and every change Truchsess made."
 ---
 
 **Settings** › **Advanced** › **Activity**: every task and every change on the box, for checking and for support.
@@ -9,7 +9,7 @@ description: "Help for Settings > Advanced > Activity: every task of every agent
 
 **Who sees it:** administrators only. A task someone kept private, or one that read a private mailbox, shows only who, when, status and cost.
 
-This topic and **Download the audit** came with release 2026.10.25-3161da0.
+Its card says how many tasks are in the list, for example "12 tasks in the list".
 
 ## Tasks [#tasks]
 
@@ -21,10 +21,12 @@ This topic and **Download the audit** came with release 2026.10.25-3161da0.
 | **Agent** | Shows one agent's tasks, or **All agents**. | The list reloads. |
 | **Search tasks** | Finds a word in the task or the agent's name. | The list narrows as you type. |
 | **Show self-tests** | Also shows the box's own test runs. | Off by default. |
-| **Details** | Shows every step the box recorded for that task. | **Close** closes it. Not for private tasks. |
+| **Details** | Shows every step the box recorded for that task, with when and what kind, under the agent's name and the number of events. | **Close** closes it. Not for private tasks. |
 | **Download the audit** | Saves one file (CSV) of every change and every task, newest first: when, kind, who, what, agent, status, cost. | Saved on your computer at once. The download itself is recorded as a change. Private tasks show only who, when, status and cost. |
 
-Each task's line says its agent, its state (for example "needs you since 09:12", "finished today 09:12", "failed 21 October 03:42"), its cost and its first result file.
+Each task's line says its agent, "routine" or "self-test" when it is one, its state (for example "needs you since 09:12", "working since today 09:10", "finished today 09:12", "cancelled", "failed" and when), its cost and its first result file. A private task shows a lock and only who, when, status and cost.
+
+With nothing to show, the list says "No tasks yet." or "No task matches this filter."
 
 More: [Follow a run](/use/follow-a-run/) and [Audit and status](/admin/audit-and-status/).
 
@@ -35,6 +37,20 @@ More: [Follow a run](/use/follow-a-run/) and [Audit and status](/admin/audit-and
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
 | A change | What changed and when. | **Details** shows who did it ("By" a person, or "By the box") and, when different, the text as recorded. Nothing changes. |
+
+With nothing yet: "Nothing has changed yet."
+
+## Truchsess changes [#truchsess-changes]
+
+**What it is for:** "Every command Truchsess ran on the box, who asked for it and why. A change with Undo goes back to the system and the data before it."
+
+Each row says what Truchsess did, then who asked, when, how it ended ("running", "done" or the exit code), "undone" when it was taken back, and why. With nothing yet: "Truchsess has changed nothing on the box yet."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Undo** | Shown on a change that can be taken back. | A card shows exactly what comes back and what goes: "Undo this change?" **Yes, undo it** undoes it; **No** closes the card. If the box changed since the card was shown, nothing is undone. |
+
+If the record of these changes was altered on the box, a red line says "The change log has a gap:" and why. More: [Truchsess](/agents/truchsess/).
 
 ## Related pages
 

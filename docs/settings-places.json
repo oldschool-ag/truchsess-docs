@@ -1,176 +1,214 @@
 {
- "source": "oldschool-ag/truchsess at 3ef8a18 (release 2026.10.28-3ef8a18)",
+ "source": "oldschool-ag/truchsess at 99ea4b8 (release 2026.12.11-99ea4b8)",
  "places": {
-  "note": "T135 addendum (the CEO, 24 Oct): the one list of Settings' places. The overview's cards, Advanced's topic and section cards, the left menu, the help map's test and the completeness check read this block (company_os_settings_places.py). A topic with one section opens it at the topic's address. 'until' names the part that moves a topic out of Advanced. 'oldPlaces': the names messages still use for places that moved, and where each leads.",
+  "note": "T135 addendum (the CEO, 24 Oct): the one list of Settings' places. The overview's cards, Advanced's topic and section cards, the left menu, the help map's test and the completeness check read this block (company_os_settings_places.py). A topic with one section opens it at the topic's address. 'until' names the part that moves a topic out of Advanced. 'oldPlaces': the names messages still use for places that moved, and where each leads. T143: 'docs' is each place's help at docs.truchsess.com (path and anchor, read from the docs' settings-anchors.json; the box links every Settings page there). 'overview' and 'account' are the two pages outside the overview's cards: Settings itself and Your account. 'parts': the parts of a page with their own address (a person, Reach the box from home, Safety copies); they open that page.",
+  "docsSite": "https://docs.truchsess.com",
+  "overview": {
+   "title": "Settings",
+   "href": "/#settings",
+   "docs": "/settings/"
+  },
+  "account": {
+   "title": "Your account",
+   "href": "/#account",
+   "docs": "/settings/account/"
+  },
   "pages": [
    {
     "key": "people",
     "title": "People and access",
-    "href": "/#settings/people"
+    "href": "/#settings/people",
+    "docs": "/settings/people/",
+    "parts": [
+     "person",
+     "remote"
+    ]
    },
    {
     "key": "ai",
     "title": "The AI and costs",
-    "href": "/#settings/plan"
+    "href": "/#settings/plan",
+    "docs": "/settings/ai/"
    },
    {
     "key": "updates",
     "title": "Updates and safety copies",
-    "href": "/#settings/updates"
+    "href": "/#settings/updates",
+    "docs": "/settings/updates/",
+    "parts": [
+     "backups"
+    ]
    },
    {
     "key": "company",
     "title": "Your company",
-    "href": "/#settings/company"
+    "href": "/#settings/company",
+    "docs": "/settings/company/",
+    "parts": [
+     "memory"
+    ]
    },
    {
     "key": "advanced",
     "title": "Advanced",
     "href": "/#advanced",
+    "docs": "/settings/advanced/",
     "topics": [
      {
       "key": "ai",
       "title": "Your own AI",
+      "docs": "/settings/advanced/ai/",
       "lead": "models",
       "sections": [
        {
         "key": "models",
-        "title": "Models"
+        "title": "Models",
+        "docs": "/settings/advanced/ai/#models"
        },
        {
         "key": "private-ai",
-        "title": "A private AI company"
+        "title": "A private AI company",
+        "docs": "/settings/advanced/ai/#private-ai"
        },
        {
         "key": "chatgpt",
-        "title": "ChatGPT sign-in"
+        "title": "ChatGPT sign-in",
+        "docs": "/settings/advanced/ai/#chatgpt"
+       },
+       {
+        "key": "own-key",
+        "title": "Own AI key",
+        "docs": "/settings/advanced/costs/#own-key"
+       },
+       {
+        "key": "managed-ai",
+        "title": "AI of this box",
+        "docs": "/settings/advanced/costs/#managed-ai"
+       },
+       {
+        "key": "costs",
+        "title": "Costs in detail",
+        "docs": "/settings/advanced/costs/#costs"
+       },
+       {
+        "key": "data-rule",
+        "title": "Which AI providers may see your data",
+        "docs": "/settings/advanced/costs/#data-rule"
+       },
+       {
+        "key": "agent-keys",
+        "title": "Keys for installed agents",
+        "docs": "/settings/advanced/apps/"
        }
       ]
      },
      {
       "key": "files",
       "title": "Agents from files",
+      "docs": "/settings/advanced/files/",
       "lead": "install-from-file",
       "sections": [
        {
         "key": "install-from-file",
-        "title": "Install from a file"
+        "title": "Install from a file",
+        "docs": "/settings/advanced/files/#install-from-file"
        },
        {
         "key": "publishers",
-        "title": "Trusted publishers"
+        "title": "Trusted publishers",
+        "docs": "/settings/advanced/files/#publishers"
        },
        {
         "key": "test-store",
-        "title": "Private test store"
+        "title": "Private test store",
+        "docs": "/settings/advanced/files/#test-store"
        }
       ]
      },
      {
       "key": "apps",
       "title": "Your own apps at Microsoft, Google and GitHub",
+      "docs": "/settings/advanced/apps/",
       "lead": "microsoft",
       "sections": [
        {
         "key": "microsoft",
-        "title": "Microsoft 365"
+        "title": "Microsoft 365",
+        "docs": "/settings/advanced/apps/#microsoft"
        },
        {
         "key": "google",
-        "title": "Google"
+        "title": "Google",
+        "docs": "/settings/advanced/apps/#google"
        },
        {
         "key": "github",
-        "title": "GitHub"
+        "title": "GitHub",
+        "docs": "/settings/advanced/apps/#github"
        },
        {
         "key": "mailboxes",
-        "title": "Mailboxes connected through these apps"
+        "title": "Mailboxes connected through these apps",
+        "docs": "/settings/advanced/apps/#mailboxes"
        }
       ]
      },
      {
       "key": "older",
       "title": "Older data",
+      "docs": "/settings/advanced/older/",
       "lead": "old-conversations",
       "sections": [
        {
         "key": "import",
-        "title": "Import from an older box"
+        "title": "Import from an older box",
+        "docs": "/settings/advanced/older/#import"
        },
        {
         "key": "old-conversations",
-        "title": "Old assistant conversations"
+        "title": "Old assistant conversations",
+        "docs": "/settings/advanced/older/#old-conversations"
        }
       ]
      },
      {
       "key": "activity",
       "title": "Activity",
+      "docs": "/settings/advanced/activity/",
       "lead": "tasks",
       "sections": [
        {
         "key": "tasks",
-        "title": "Tasks"
+        "title": "Tasks",
+        "docs": "/settings/advanced/activity/#tasks"
        },
        {
         "key": "recent-changes",
-        "title": "Recent changes"
+        "title": "Recent changes",
+        "docs": "/settings/advanced/activity/#recent-changes"
        }
       ]
      },
      {
       "key": "support",
       "title": "For support",
+      "docs": "/settings/advanced/support/",
       "lead": "ssh",
       "sections": [
        {
         "key": "tests",
-        "title": "Tests"
+        "title": "Tests",
+        "docs": "/settings/advanced/support/#tests"
        },
        {
         "key": "ssh",
-        "title": "Remote access for support (SSH)"
+        "title": "Remote access for support (SSH)",
+        "docs": "/settings/advanced/support/#ssh"
        },
        {
         "key": "update-log",
-        "title": "Update log"
-       }
-      ]
-     },
-     {
-      "key": "costs",
-      "title": "AI key, data and costs",
-      "lead": "costs",
-      "until": "T134",
-      "sections": [
-       {
-        "key": "own-key",
-        "title": "Own AI key"
-       },
-       {
-        "key": "managed-ai",
-        "title": "AI of this box"
-       },
-       {
-        "key": "costs",
-        "title": "Costs in detail"
-       },
-       {
-        "key": "data-rule",
-        "title": "Which AI providers may see your data"
-       }
-      ]
-     },
-     {
-      "key": "products",
-      "title": "Product access",
-      "lead": "product-access",
-      "until": "T134",
-      "sections": [
-       {
-        "key": "product-access",
-        "title": "Product access"
+        "title": "Update log",
+        "docs": "/settings/advanced/support/#update-log"
        }
       ]
      }
@@ -181,18 +219,27 @@
    "/#advanced/agents": "/#advanced/files",
    "/#advanced/connections": "/#advanced/apps",
    "/#advanced/knowledge": "/#settings/company",
-   "/#advanced/box": "/#advanced/support",
-   "/#advanced/rules": "/#advanced/costs/data-rule"
+   "/#advanced/box": "/#settings/memory",
+   "/#advanced/rules": "/#advanced/ai/data-rule",
+   "/#advanced/costs/own-key": "/#advanced/ai/own-key",
+   "/#advanced/costs/managed-ai": "/#advanced/ai/managed-ai",
+   "/#advanced/costs/costs": "/#advanced/ai/costs",
+   "/#advanced/costs/data-rule": "/#advanced/ai/data-rule",
+   "/#advanced/costs": "/#advanced/ai",
+   "/#advanced/products": "/#settings/people",
+   "/#advanced/products/product-access": "/#settings/people"
   },
   "oldPlaces": {
-   "Settings > Advanced > Agent rules": "/#advanced/costs/data-rule",
-   "Settings > Advanced > AI": "/#advanced/costs",
+   "Settings > Advanced > Agent rules": "/#advanced/ai/data-rule",
+   "Settings > Advanced > AI": "/#advanced/ai",
    "Settings > Advanced > Agents": "/#advanced/files",
    "Settings > Advanced > Connections": "/#advanced/apps",
    "Settings > Advanced > Knowledge": "/#settings/company",
    "Settings > Advanced > Box": "/#advanced/support",
    "Settings > Advanced > Support access": "/#advanced/support/ssh",
-   "Settings > Advanced > Activity and audit trail": "/#advanced/activity"
+   "Settings > Advanced > Activity and audit trail": "/#advanced/activity",
+   "Settings > Advanced > AI key, data and costs": "/#advanced/ai",
+   "Settings > Advanced > Product access": "/#settings/people"
   }
  }
 }

@@ -1,10 +1,10 @@
 ---
 title: Audit and status
-description: Where the box records what happened and who did it, and how to check that the box is healthy.
+description: Where the box records what happened and who did it, how to download the audit, and how to check that the box is healthy.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-The records are for experts. They are on **Settings** › **Advanced** › **Activity and audit trail** ("Every task of every agent, the audit trail of one task, sign-ins and changes, and the older requests.") and **Settings** › **Advanced** › **Box**. Advanced is the link **Advanced (for experts)** at the bottom of Settings.
+The records are for experts. They are on **Settings** › **Advanced** › **Activity**: "Every task and every change on the box, for checking and for support." The checks support asks for are on **Settings** › **Advanced** › **For support**. Advanced is the link **Advanced (for experts)** at the bottom of Settings.
 
 ## Who can do this
 
@@ -12,53 +12,58 @@ The administrator. Members see their own recent tasks on each agent's card under
 
 ## What you need
 
-Nothing. Everything here only reads.
+Nothing. Everything here only reads, except the tests under **For support**.
 
-## At a glance: Home
+## At a glance: Home and Settings
 
-There is no Overview page any more. What waits for you is on Home, **Needs you**: "Only a person can unblock these." Administrators also see Home, **Box** ("Only administrators see this."), with the tiles **Last safety copy**, **Update**, **AI costs this month** and **Reach your box from home**, and the link **Open Settings**.
+What waits for you is on Home, **Needs you**: "Only a person can unblock these." Administrators also see Home, **Box** ("Only administrators see this."), with the tiles **Last safety copy**, **Update**, **AI costs this month** and **Reach your box from home**, and the link **Open Settings**.
+
+The four cards on **Settings** say in two lines each how people, the AI and its costs, updates and safety copies, and the company stand. See [Settings](/settings/#cards).
 
 ## Where things are recorded
 
 | Place | What it shows | Who |
 | --- | --- | --- |
-| **Settings** › **Advanced** › **Activity and audit trail**, panel **Run history** | Every task given to an agent: state, timing, model lane, approvals used, result files. Filter by **Agent**, or with **All**, **Needs you**, **Active**, **Finished**, **Failed or cancelled**, **Routines**, and **Search tasks**. | Administrator |
-| The same, **Audit** on a task, panel **Audit trail** | Every event of one task: when it started, each step, each approval decision with the name, each knowledge or workboard call, cancel, failure. Columns **Time**, **Event**, **Actor**, **Summary**. | Administrator |
-| The same, panel **Recent activity** | The last 200 events of the box: sign-ins, accounts, product access, requests, approvals, work given to agents, agent installs, provider changes, the company name. Columns **Time**, **Person**, **Activity**. | Administrator |
-| The same, panel **Requests** | Older requests from members for a new product or another agent. | Administrator |
-| **Settings** › **Advanced** › **AI**, panel **Costs in detail**, **Budget events** | Warnings, stops, refused runs, top-up requests. | Administrator |
-| **Settings** › **Advanced** › **Box**, panel **Version and log**, **Backup history** | Safety copies, key changes, restores. | Administrator |
-| **Settings** › **Advanced** › **Connections**, panel **Recent changes** | "Who connected, replaced or removed what, and when. Never a secret." | Administrator |
-| **Settings** › **Advanced** › **Agent rules**, panel **Owner policy** | "Last change ... by ..." | Administrator |
-| **Settings** › **Advanced** › **Box**, panel **Old assistant conversations** | Who wrote how many messages to the removed built-in assistant. You cannot read them: only the person who wrote them opens or downloads them, under **Your account**. You can delete one person's messages (**Delete ...'s messages**) or **Delete everyone's messages**, with **Undo** for 15 minutes. | Administrator |
+| **Settings** › **Advanced** › **Activity**, part **Tasks** | Every task of every agent, newest first, up to the last 100: its agent, its state, its cost and its first result file. Filter with **All**, **Needs you**, **Active**, **Finished**, **Failed or cancelled**, **Routines**, by **Agent**, and with **Search tasks**. | Administrator |
+| The same, **Details** on a task | Every step the box recorded for that one task, with when and what kind. Not for private tasks. | Administrator |
+| The same, part **Recent changes** | The last 30 changes on the box: settings, people, connections (for example who connected GitHub). **Details** says who did it. Never a secret. | Administrator |
+| The same, part **Truchsess changes** | Every command Truchsess ran on the box, who asked for it and why, with **Undo** where it can be taken back. | Administrator |
+| The same, **Download the audit** | One spreadsheet file (CSV) of every change and every task, newest first: **When**, **Kind**, **Who**, **What**, **Agent**, **Status**, **Cost**. | Administrator |
+| **Settings** › **Advanced** › **Older data**, part **Old assistant conversations** | Who wrote how many conversations to the removed built-in assistant. Nobody opens another person's messages, administrators included. | Administrator |
+
+A task someone kept private, or one that read a private mailbox, shows only who, when, status and cost, on the page and in the download.
+
+The costs in detail are under **Settings** › **Advanced** › **Your own AI**: see [Costs in detail](/settings/advanced/costs/#costs). The safety copies are under **Settings** › **Updates and safety copies**: see [Updates and safety copies](/settings/updates/).
 
 ## Status
 
 ### Steps
 
-1. The card **The AI and costs** on **Settings** says "The AI that came with your box." or "Your own AI key.", with this month's costs; the provider and the model are in **Settings** › **Advanced** › **AI**.
-2. Home: **Needs you**, and for administrators **Box**.
-3. **Settings** › **Updates and safety copies**: **On this box** and **Newest**. See [Updates](/admin/updates/).
-4. **Settings** › **Advanced** › **Box**, panel **Version and log**: the exact release, the update log under **Details (update log)**, and **Updates at night**.
-5. **Settings** › **Advanced** › **Agents**: the line above **Store connection** says what the box's helper did last ("Last request: ...").
-6. **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**: the state of each agent, and **Ready** or what it needs.
-7. **Settings** › **Advanced** › **Box**, panel **Self-tests**: press **Run the sandbox tests** or **Run the Connection secrecy test**. Each shows its progress and the result in the panel.
+1. Home: **Needs you**, and for administrators **Box**.
+2. **Settings**: the four cards.
+3. **Settings** › **Updates and safety copies**: the version the box runs and whether an update waits. See [Updates](/admin/updates/).
+4. **Team**: each agent's card says in one line what it still needs, with the button that fixes it. See [When an agent needs something first](/use/agent-needs-something/).
+5. **Settings** › **Advanced** › **For support**, part **Tests**: each test shows its last run, for example "Last run: passed, 9 December". Press **Run** on a test. The **Gateway test** "Restarts the gateway for a minute; asks first". The full output of the newest run is under **Full output**.
+6. The same page, part **Update log**: the version on the box, when it was installed, and whether it updates at night.
 
 ## What you see afterwards
 
-A self-test shows its result in the panel **Self-tests**. The last run of each test stays visible. To see the test tasks in **Run history**, tick **Show self-tests**.
+A test shows its progress and its result under its row. The last run of each test stays visible. To see the test tasks under **Activity** › **Tasks**, tick **Show self-tests**.
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Run the sandbox tests** | Checks that agents stay inside their closed workspace. | After an update, or when support asks. | n/a |
-| **Run the Connection secrecy test** | Checks that agents cannot read any key. | After a connection change. | n/a |
-| **Run the gateway test** | "The gateway test restarts the assistant runtime twice and takes several minutes. Chat is unavailable meanwhile." Press it, then **Confirm gateway test**. Refused while a chat run is active. | Only when support asks. | n/a |
-| **Show self-tests** (Run history) | Shows the test tasks in the run history. | When you look at a self-test. | Yes. |
+| **Run** (**Sandbox test**) | Checks that agents stay inside their closed workspace. | After an update, or when support asks. | n/a |
+| **Run** (**Connection secrecy test**) | Checks that agents cannot read any key. | After a connection change. | n/a |
+| **Run** (**Gateway test**) | Restarts the gateway for a minute; the box asks first: "Run the gateway test? It restarts the gateway for a minute; chat waits meanwhile." | Only when support asks. | n/a |
+| **Download the audit** | Saves the CSV file on your computer. The download itself is recorded as a change. | For an auditor, or for support. | n/a |
+| **Show self-tests** (Tasks) | Shows the test tasks in the list. | When you look at a self-test. | Yes. |
+
+More: [Activity](/settings/advanced/activity/) and [For support](/settings/advanced/support/).
 
 <NotYet>
-You cannot export the activity or the audit trail, and the box keeps only the last 200 events in **Recent activity**. Copy what you need. **Search tasks** searches the run history only. The box sends no alerts.
+The page **Activity** lists only the last 100 tasks and the last 30 changes. For older ones, use **Download the audit**. **Search tasks** searches only the tasks in the list.
 </NotYet>
 
 ## Related pages
