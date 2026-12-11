@@ -1,82 +1,117 @@
 ---
 title: Truchsess
-description: The agent included in your box. What it answers, where you find it, the starter credit it runs on, and what it does not do.
+description: The agent included in your box. It answers questions about the box, looks things up, checks the box every hour, and changes the box only after a yes. Where you find it, what it may do, and the starter credit.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Truchsess is the agent included in your box. You do not buy or install it. It answers everyone in your company about the box: how something works, where a setting is, what happened in a run, and which agent could do a job for your company. You meet it in step 4 of the first setup. See [Set up your box](/setup/first-run/#meet-truchsess).
+Truchsess is the agent included in your box. You do not buy or install it. On **Team** it reads "Speaks for the company · runs the box". It answers everyone in your company about the box: how something works, where a setting is, what happened in a task, and which agent could do a job for your company. It looks things up on the web and helps with documents. For the owner and the administrators it also changes the box, but only after a yes for the changes that matter. You meet it in step 4 of the first setup. See [Set up your box](/setup/first-run/#meet-truchsess).
 
-Truchsess answers from four sources only: the manual of the release your box runs, the map of every page and button of the portal, facts about your box, and a run you ask about. It reads them with your rights. It answers in the language of your question, and names places and buttons exactly as the portal shows them.
+Truchsess reads the box with its own tools: its hardware, memory and disks, its version and how long it has run, its services, the agents and their state, and the connections. The manual of this release is one of its sources. It reads them with your rights: a member gets the version, how long the box has run, and their own agents and connections. It answers in the language of your question and names places and buttons exactly as the portal shows them.
+
+Truchsess also checks the box every hour and writes the morning line on **Home**. See [The morning line](/use/home/#the-morning-line).
 
 ## Who can do this
 
-Everyone with an account on the box. A member gets answers about their own runs, connections and agents. Questions about the company's settings, keys and codes, the budget and the costs, the audit or other people's runs are only for the administrator: Truchsess then says so and gives a short text to send to the administrator. Only an administrator sees the starter credit.
+- **Everyone** with an account asks Truchsess questions, lets it look something up on the web, and asks about their own agents and tasks.
+- **The owner and the administrators** also have Truchsess change the box. The owner is the administrator who set up the box.
+- **A member** who asks for a change to the box: the request goes to the owner and the administrators first.
+- Only an administrator sees the starter credit.
 
 ## What you need
 
 - An account on the box.
-- For answers written by the AI: the box's AI is set up, with the managed AI from the activation or an OpenRouter key of your own. Without it, Truchsess answers from the manual only.
+- The box's AI works, with credit left: the AI that came with the box, or an OpenRouter key of your own.
 
 ## Steps
 
-### Ask Truchsess in Chat
+### Open your chat with Truchsess
 
-1. On **Home** or **Team**, press **Ask Truchsess** on the card **Truchsess**. The chat opens.
-2. Choose **Truchsess (included)** in the list of agents. It is the first entry. On a box without other agents it is already chosen.
-3. Type your question under **Question for Truchsess**, for example which agent could answer your customer mails.
-4. Press **Send**.
-5. Wait for the answer: "Truchsess is looking this up…".
+1. Press **Talk to Truchsess** at the bottom of **Home**. Or open **Team** and press **Truchsess** at the top of the chart, or **Ask Truchsess** on the card **Truchsess**.
+2. The chat opens with "Truchsess · included in your box" above the conversation.
+3. Type under **Message to Truchsess** ("Ask anything, or tell Truchsess what to change on the box"), for example *Is everything working?* or *Why did the box restart?*
+4. Press **Send**. While it works, the chat says "Truchsess is working on it…".
 
 ### Ask from any page
 
-1. Press **Ask Truchsess** in the top bar. The panel **Ask Truchsess** opens.
-2. Type your question and press **Ask**.
+Press **Ask Truchsess** in the top bar. The panel **Ask Truchsess** opens beside the page. The panel keeps its own conversations, apart from your chat. See [Ask Truchsess](/use/ask-truchsess/).
 
-The panel and **Chat** show the same conversation. In the panel, Truchsess also knows which page you are on.
+### Say yes or no to a change
+
+Truchsess asks first before a protected change: deleting company data, sending data out, sign-in and access, secrets, money, publishing, or switching off a safety function. The question shows under its answer:
+
+1. Read the card **Truchsess asks first** (or **Shall I do it?**) and what would change. Open **Show the change** to see all of it.
+2. Press **Yes** or **No**. "Tap Yes or No; a spoken yes does not count."
+
+A change to the firewall, SSH or remote access needs **Yes, I am at the box**: "This change can cut how you reach the box. Say yes only when you are at the box, so you can fix it there if it goes wrong."
+
+Once a conversation holds text from outside (a web page, a mail, a document or an agent's result), Truchsess asks before every change, and before each web read: the card shows the exact address or search words, and one yes allows that one read. The chat says "Because this conversation contains text from outside (a web page, a mail, a document or an agent's result), Truchsess asks before every change. A new conversation starts without it." A member answers the questions about the web reads in their own conversation.
+
+### Decide a member's request
+
+When a member asks Truchsess for a change to the box, the owner and the administrators see a card in their chat with Truchsess: the member's first name with "asks for a change", and the request.
+
+1. Read the request.
+2. Press **Yes, do it** or **No**.
+
+### Undo a change
+
+Every change Truchsess makes is recorded and can be undone. Open **Settings** › **Advanced** › **Activity**, part **Truchsess changes**, and press **Undo** on the change. A card shows what comes back and what goes; press **Yes, undo it**. See [Activity](/settings/advanced/activity/#truchsess-changes). You can also ask Truchsess in the chat to undo its last change.
 
 ## What you see afterwards
 
-- **Home**: under **Your agents**, the first card is **Truchsess**, "Included in your box", "Answers everyone's questions about the box and helps choose the right agent." An administrator also sees "Starter credit left: ..." with the amount in CHF. The button **Ask Truchsess** opens Chat with Truchsess.
-- **Team**: the same card, first under **Your agents**.
-- **Chat**: "Truchsess · included in your box" above the conversation, and the note "Truchsess answers from the manual, the settings and this box. It uses the box's AI credit."
-- **His face**: Truchsess has his own portrait. It shows on his card on Home and on Team, next to his answers in Chat, at the top of the **Ask Truchsess** panel and in the setup step "Meet Truchsess". The picture comes with the box's release; the box shows it itself and asks nothing from the internet for it. If the picture cannot be shown, his letter "T" stands in its place.
-- Your conversation is your own. The box keeps its last 40 messages. **New conversation** in Chat, or **Clear the conversation** in the panel, deletes it.
+- **Team**: the card **Truchsess**, "Included in your box", "Answers everyone's questions about the box and helps choose the right agent." An administrator also sees "Starter credit left:" with the amount. **Ask Truchsess** on the card opens the chat.
+- **The chat**: a line above the conversation. For an administrator: "Truchsess acts on the box for you. For the short list of protected changes it asks first; answer with yes or no. Every change is logged and can be undone." For a member: "Truchsess helps with questions, the web and your own work. A change to the box goes to the owner or an administrator first."
+- Under each answer, **More** says how many steps Truchsess took on the box, for example "3 steps on the box".
+- **Its face**: Truchsess has its own portrait, on its card, next to its answers, at the top of the **Ask Truchsess** panel and in the setup step "Meet Truchsess". The picture comes with the box's release. If it cannot be shown, the letter "T" stands in its place.
+- Your conversations are your own.
 
 ### The starter credit
 
 The activation with the code from the card brings a one-time starter credit for the AI. The amount is the one your code carries; step 2 of the first setup names it, and the card **Truchsess** shows what is left. Truchsess and your agents use the same credit. There is no monthly reset.
 
-Each answer of Truchsess counts in the costs as the row "Truchsess". When the starter credit is used up, new runs pause and Truchsess answers from the manual only. The administrator then requests a top-up or switches to an own AI key. See [Budget](/admin/budget/#the-starter-credit).
+Each answer of Truchsess counts in the costs as the row "Truchsess". When the credit is used up, the administrator asks for more credit or switches to an own AI key. See [Budget](/admin/budget/#the-starter-credit).
 
-Truchsess answers with the AI of the Standard lane, and only through providers that meet your company's data rule.
+Truchsess's requests to the AI go only to providers that keep nothing and do not collect your data, whichever key the box uses. Keys and passwords are removed from them before they leave the box.
 
 ## If it does not work
 
+When Truchsess could not answer, its reply says why and has one button that fixes it:
+
+| Button | What it does |
+| --- | --- |
+| **Try again** | Sends your last message once more. |
+| **Restart the box** (administrators) | Asks "Restart the box now? Truchsess and the agents stop for a few minutes; your conversations stay." **Yes, restart** restarts it. |
+| **Show why** (administrators) | Opens **Settings** › **Advanced** › **For support**, where the box shows why Truchsess's engine did not work. Shown when an earlier restart did not help. |
+| **Raise the limit** (administrators) | Opens **Settings** › **The AI and costs**: the AI budget is used up. |
+
+A member gets no button but the line "Ask an administrator:" with the step, for example "Ask an administrator: Restart the box.".
+
 | What you see | What to do |
 | --- | --- |
-| "The AI of this box is not set up yet, so Truchsess answers from the manual only." | The administrator activates the box or adds an AI key under **Settings** › **Advanced** › **AI**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. |
-| "Truchsess answers with an OpenRouter key, and this box has none, so it answers from the manual only." | The box uses another AI provider. Truchsess writes answers with the AI only through the managed AI or an OpenRouter key. |
-| "The administrator has switched Truchsess off on this box, so here is what the manual and the settings map say." | Ask the administrator, or read the places and manual pages the answer lists. |
-| "No provider of the Standard lane meets the company's data rule (Settings > Advanced > Agent rules), so Truchsess answers from the manual only." | The administrator checks the data rule and the Standard lane. See [AI providers and lanes](/admin/ai-providers-and-lanes/). |
-| "The AI did not answer just now, so here is what the manual and the settings map say. Try again in a moment." | Ask again in a moment. |
-| "This looks like ... Truchsess never needs it, so it was not sent and not kept." | You typed something that looks like a key, a password or a code. Truchsess never needs one. Type it only in the field the message names. |
-| "I can't answer that for you: ... only for the administrator." | Send the text the answer gives you to your administrator. |
-| "I could not find an exact answer in this box's sources." | Look at the three places the answer names, or write to support at the address it gives. |
+| "This looks like ... Truchsess never needs it, so it was not sent and not kept." | You typed something that looks like a key, a password or a code. Truchsess never needs one. Type it only in the place the message names. |
+| "I can't answer that for you: ... only for the administrator." (in the **Ask Truchsess** panel) | Send the text the answer gives you to your administrator. |
+| A card says "That did not work. Ask Truchsess again." | Ask again. Truchsess offers a new card when the repair still fits. |
+| "Truchsess did not answer this time. Ask again in a moment." | Ask again in a moment. |
 
 ## Your choices
 
 | Choice | What it does | Who | Can you undo it? |
 | --- | --- | --- | --- |
-| **Ask Truchsess answers with AI** (**Settings** › **Advanced** › **Box**, panel **Ask Truchsess**) | On: everyone can ask Truchsess. Off: "Ask Truchsess searches the manual and the settings only, without AI, and costs nothing." | Administrator | Yes, tick it again. |
-| **New conversation** or **Clear the conversation** | Deletes your conversation with Truchsess. | Everyone, for their own | No. |
+| **Yes** or **No** on a card | Makes exactly the change the card shows, or nothing. | Who the card is for | A change: **Undo** under **Truchsess changes**. |
+| **Yes, do it** or **No** on a member's request | Truchsess makes the change, or nothing happens. | Owner and administrators | **Undo** under **Truchsess changes**. |
+| "Truchsess asks me first before protected changes (deleting data, sending data out, sign-in and access, secrets, money, switching safety off)" | Ticked (the default): Truchsess asks before these changes. Unticked: "Truchsess acts on the box for you without asking first (the owner switched it off)." The tick box is at the end of the chat. | The owner only | Yes: tick it again. |
+
+Even when the owner unticks it, Truchsess still asks first in a conversation that holds text from outside.
 
 <NotYet>
-Truchsess changes nothing on the box. It says where to go and what to press, and you do it yourself. It does not install agents: an administrator does that under **Team**, **Store** (see [Store](/admin/store/)). It does no work for your company, such as reading mail or writing posts: give such work to an installed agent in **Chat** (see [Start a task](/use/start-a-task/)). You cannot attach files to a question for Truchsess.
+Truchsess does not install agents: an administrator does that with **Store** on **Team** (see [Store](/admin/store/)). It does not do your company's work, such as reading mail or writing posts: give such work to an installed agent (see [Start a task](/use/start-a-task/)). You cannot attach files to a message for Truchsess.
 </NotYet>
 
 ## Related pages
 
+- [Ask Truchsess](/use/ask-truchsess/)
+- [Home](/use/home/)
 - [Agents](/agents/)
 - [Set up your box](/setup/first-run/)
 - [Budget](/admin/budget/)
-- [Start a task](/use/start-a-task/)
+- [Activity](/settings/advanced/activity/)

@@ -56,7 +56,7 @@ One line each, at the top, with its button:
 
 ### Needs you
 
-Each item shows the agent with its face, a tag and one line. The tags include **Approval**, **Check**, **Request**, **Question**, **Plan**, **Meeting**, **Updates**, **Important** and **Problem**. Hold the pointer over an item to see since when it waits, for example "Waiting since" or "Asked at" with the time.
+Each item shows the agent with its face, a tag and one line. The tags include **Approval**, **Check**, **Request**, **Question**, **Plan**, **Meeting**, **Customer**, **Updates**, **Update**, **Important**, **Permission**, **Limit**, **Set aside** and **Problem**. Hold the pointer over an item to see since when it waits, for example "Waiting since" or "Asked at" with the time.
 
 Members see the questions agents ask them, the websites an agent wants to read for their own tasks, their own tasks that need something, and the questions the box asks them. Administrators also see approvals, checks, members' requests, the box's update questions and a product owner's plans (see [A product owner's plan](/use/plans/)). An item leaves **Needs you** once it is decided. It has no **Hide**.
 
@@ -66,11 +66,22 @@ A task that needs something: when one of your tasks ended because it needs somet
 
 For administrators, since release 2026.10.25-3161da0:
 
-- **An update is ready**: one item with **Update now**. Home has no other **Update now**.
-- An agent's new version that asks for more waits here: **Allow** updates it, **Not now** keeps the old version.
+- **An update is ready**: one item with **Update now**. Home has no other **Update now**. When the box last checked for updates more than 15 minutes ago, the button says "Checking for updates…" first. Then either "The box is up to date." shows and the item leaves, or **Settings** › **Updates and safety copies** opens and shows where the update stands.
+- An agent's new version that asks for more waits here, with the yellow tag **Update**, for example "Penn's new version also wants to ... Allow?". **Allow** updates it, **Not now** keeps the old version.
+- After the box moved to new hardware: see [After a hardware change](#after-a-hardware-change).
 - While SSH for support is on, the first line on Home says until when, for example "Truchsess support can reach your box until 18:00.", with **Switch off**. SSH is off when your box arrives. Only an administrator switches it on, under **Settings** › **Advanced** › **For support**, when support asks. It switches itself off after 24 hours. See [For support](/settings/advanced/support/#ssh).
 
 Home always loads: an item that cannot be shown reads "This item could not be shown", and everything else is there.
+
+### After a hardware change
+
+When the box's disk moved to new hardware, the box cannot open some stored sign-ins and keys any more. It sets them aside, deletes nothing, and **Needs you** shows one item from Truchsess, "Truchsess found a problem", with the tag **Problem**.
+
+For administrators, the item says, for example, "This box's hardware changed. 3 sign-ins were set aside, nothing was deleted." Under "Enter again:" there is one row per page, each a link that opens the page, with what to enter there, for example **Keys for installed agents**, **Your own apps at Microsoft, Google and GitHub** or **People and access**. For each other person it says, for example, "Anna must enter 2 own sign-ins again and sees them on Home."; you never see which services. When the copy outside the box is paused, a line with the yellow tag **Paused** says "The copy outside the box is paused: this box could not open its storage after the hardware change. Copies on the box continue every night. Old School sets the storage up again." The item's button is **Ask Truchsess**.
+
+Each person sees their own item, for example "This box's hardware changed. Enter 2 of your sign-ins again:" with a link per page and **Open My connections**. There, each sign-in to enter again says "Enter again (this box's hardware changed)" and has **Enter again**. A sign-in that no page on the box connects (for example LinkedIn) links to **Ask Truchsess** instead.
+
+The item leaves once everything is entered again. See [After the box moved to new hardware](/settings/updates/#new-hardware).
 
 ### Today
 
@@ -113,6 +124,8 @@ Each product you may use has its own card with its lead ("led by ..."), the agen
 | Something Truchsess proposes to remember about you | **Keep** or **Delete**. **Open What Truchsess has learned** shows everything it remembers. |
 | **Updates** | "Install updates automatically at night? Recommended.": **Yes, install them at night** or **No, I update myself**. "... agent updates are ready": **Updates and safety copies**. |
 | **Important** (an update that waited 14 days) | **Update now** or **Not now**. |
+| **Update**: "...'s new version also wants to ... Allow?" | **Allow** updates the agent with what it asks for. **Not now** keeps its current version. |
+| **Problem**: "This box's hardware changed" | Press each page in the list and enter what it names there, or **Ask Truchsess** (administrators); **Open My connections** (each person). See [After a hardware change](#after-a-hardware-change). |
 | An agent cannot work yet | The one button that fixes it, and **Open the agent**. See [When an agent needs something first](/use/agent-needs-something/). |
 
 What each decision does, and how to decide in the task's chat instead, is on [Approvals and checks](/use/approvals-and-checks/). Updates are on [Updates](/admin/updates/).
@@ -167,7 +180,7 @@ On the remote address you work as a member until you enter the box password once
 1. Type your password in "Your box password".
 2. Press **Manage the box**. Home opens again, now with **Settings** in the top bar (on a phone, under **More**).
 
-This works only when **Allow Settings on the remote address** is on. See [Remote access](/admin/remote-access/).
+This works only when **Settings can also be opened from home** is on. See [Remote access](/admin/remote-access/).
 
 ### Set up your box
 
@@ -196,7 +209,7 @@ When every step is done, the section disappears. A new box gets the guided first
 | "Could not load your mail items. The box cannot reach your mailbox." | Open **Connections** and connect your mailbox again. |
 | "Your administrator has not set the webmail address for ... yet." instead of **Open Drafts** on an older item | Open your Drafts in your mail app. Or ask your administrator to enter the Drafts folder address (see [Company mail](/admin/company-mail/)). |
 | "... · private" and "Open it in your own mail app." | The mail is in your private mailbox. Open it in your own mail app. |
-| A routine failed, or a task nobody started. | Administrators see a line at the top of Home with **Open the task**. The run history is in **Settings** › **Advanced** › **Activity and audit trail**, filter **Failed or cancelled** or **Routines**. See [Follow a run](/use/follow-a-run/#in-the-run-history-administrators). |
+| A routine failed, or a task nobody started. | Administrators see a line at the top of Home with **Open the task**. Every task is in **Settings** › **Advanced** › **Activity**, part **Tasks**, filter **Failed or cancelled** or **Routines**. See [Follow a run](/use/follow-a-run/#in-the-run-history-administrators). |
 | You cannot find **Hide** on a **Needs you** item | Decide it: it leaves Home once decided. |
 | You look for your agents or your recent results | They are on **Team**. See [Team](/use/team/). |
 
@@ -214,7 +227,7 @@ When every step is done, the section disappears. A new box gets the guided first
 | **No, keep my mail private** | Nobody's task reads your sent mail for the signature. | You prefer not to share. | Yes: **Connections** › **My connections**. |
 
 <NotYet>
-A decision on **Home** (Allow, Refuse, Accept, Not now) cannot be undone: the green line has no **Undo**. If you decided wrongly, give the agent a new task in its chat; an administrator can change the agent's rules on its settings page or under **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+A decision on **Home** (Allow, Refuse, Accept, Not now) cannot be undone: the green line has no **Undo**. If you decided wrongly, give the agent a new task in its chat; an administrator can change what the agent may do on its settings page (**Team**, the agent's card, **Settings for this agent**).
 </NotYet>
 
 ## Related pages
