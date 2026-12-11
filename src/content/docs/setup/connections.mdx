@@ -7,7 +7,7 @@ A [connection](/start/glossary/#connection) lets agents use an outside service. 
 
 You need a connection only when an agent needs it. Agents that work on code need GitHub. Some agents need an API key of another service. You can also do this step later: each agent's card on **Team** tells you what it still needs. See [When an agent needs something first](/use/agent-needs-something/).
 
-GitHub and API keys are under **Settings** › **Advanced** › **Connections**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+You see the company's connections on **Connections** (in the top bar; on a phone under **More**), part **Company connections**. You connect GitHub where an agent needs it. Keys for installed agents are under **Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
 
 ## Mail and calendars
 
@@ -22,7 +22,7 @@ Before people connect a company mailbox, the administrator sets the company's ma
 
 ## Who can do this
 
-The administrator, in the office on **https://truchsess.local/**. Connections cannot be changed from the remote address.
+The administrator, in the office on **https://truchsess.local/**. Connecting GitHub and entering a key do not work from the remote address.
 
 ## What you need
 
@@ -33,35 +33,41 @@ The administrator, in the office on **https://truchsess.local/**. Connections ca
 
 ### Connect GitHub
 
-1. Open **Settings** › **Advanced** › **Connections**, panel **GitHub**.
+You connect GitHub when an agent needs it: on the agent's settings page, or when you add the agent and it asks for a repository.
+
+1. Open **Team**, the agent, then **Settings for this agent**. Under **Connections it uses** it says "… needs GitHub. It refuses tasks until GitHub is connected." Or add the agent: its question for a repository shows the same form.
 2. Enter your **GitHub organisation** (for example `my-org`). Leave it empty to use your personal GitHub account.
-3. Press **Connect GitHub**.
+3. Press **Connect GitHub**. "You go to GitHub to create the App, come back here, then choose its repositories on GitHub."
 4. GitHub opens. Press **Create GitHub App**.
-5. GitHub sends you back to the box. Wait until the box shows **Choose the repositories on GitHub**, then press it.
+5. GitHub sends you back to the box. Press **Choose the repositories on GitHub**.
 6. On GitHub, choose the repositories the box may reach, then confirm.
-7. GitHub sends you back again. The card shows "Connected: ..." with your organisation and the number of repositories.
+7. GitHub sends you back again. The organisation's card shows "Connected: ..." with your organisation and the number of repositories.
+
+On **Connections**, part **Company connections**, the organisation now has its own row with **Refresh**.
 
 ### Add an API key
 
-1. Open **Settings** › **Advanced** › **Connections**, panel **API keys**.
+1. Open **Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents**. Switch on **Show expert fields** if it shows only a note.
 2. Find the card that says ": needed" (one card per key that an installed agent needs).
 3. Press **Add key**.
 4. Paste the key.
 5. Press **Save**.
+
+The commercial register needs no key. See [Commercial register access](/admin/connections/#commercial-register).
 
 ## What you see afterwards
 
 - The GitHub card lists the repositories, who connected it and when, and **Last used**.
 - An API key card shows "Key ending ...", who added it and when.
 - On **Team**, the agent's card no longer names the key or GitHub as something it needs.
-- The panel **Recent changes** lists the change. It never shows a secret.
+- **Settings** › **Advanced** › **Activity**, part **Recent changes**, lists the change. It never shows a secret.
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
 | **Connect GitHub** | Creates a GitHub App for your box on GitHub, so nobody handles a private key. | Recommended. | Yes: **Disconnect**, then delete the App on GitHub. |
-| **Advanced: use an existing GitHub App** | Uses an App your IT already made. You enter **App id**, **Installation id** and the **Private key (.pem)**. | Only when your IT asks for it. | Yes: **Disconnect**. |
+| **Use this GitHub App** | Uses an App your IT already made. You enter **GitHub organisation**, **App ID**, **Installation ID** and the **Private key (.pem)**. It is under **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**, part **GitHub**. | Only when your IT asks for it. | Yes: **Disconnect**. |
 | Repositories on GitHub | Which repositories the box can reach at all. Each agent reaches only the repository it was given at install. | Choose only what agents need. | Yes: **Change repositories**. |
 | **Add key** / **Replace** / **Remove** | Stores, replaces or removes an API key. | When an agent needs a key. | Yes. An agent that needs a removed key refuses tasks. |
 

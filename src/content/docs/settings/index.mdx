@@ -1,11 +1,13 @@
 ---
 title: Settings
-description: "Help for the Settings overview: its four cards, what each card's two lines tell you, Advanced, and where each page's help is."
+description: "Help for the Settings overview: its four cards, what each card's two lines tell you, Advanced, the help link on every Settings page, and what a member sees."
 ---
 
-**Settings** is where an administrator manages the box. It opens with four cards. Each card shows two lines on how that part stands; press the card to open its page.
+**Settings** is where an administrator manages the box. It opens with four cards. Each card shows two lines on how that part stands; press the card to open its page. Under the title: "Only administrators see this page."
 
-**Who sees it:** administrators only. Members have no **Settings** in the top bar or under **More**. A member who opens a Settings address sees "Only for administrators", with the name of the box's administrator to ask, and **Back to Home**.
+**Where:** **Settings** in the top bar. On a phone, **More**, then **Settings**.
+
+**Who sees it:** administrators only. Members have no **Settings** in the top bar or under **More**. See [What a member sees](#members) below.
 
 **On the remote address:** the note "You are on the remote address. Secrets, SSH and rolling back can only be changed in the office, on the local address." An administrator enters the box password once before Settings open ([Remote access](/admin/remote-access/)).
 
@@ -15,14 +17,18 @@ Nothing on this page changes anything. If one card's lines cannot be read, that 
 
 | Card | Its two lines | Help |
 | --- | --- | --- |
-| **People and access** | How many people have an account, and who has not signed in yet. Then whether reaching the box from home is on, being switched on, has a problem, or off. | [People and access](/settings/people/) |
+| **People and access** | How many people have an account, and who has not signed in yet, for example "3 people. Ivy has not signed in yet." Then whether reaching the box from home is on, being switched on, has a problem, or off. | [People and access](/settings/people/) |
 | **The AI and costs** | "The AI that came with your box." or "Your own AI key." Then this month's cost against the limit, for example "CHF 41.50 of CHF 500 this month.", with a bar. With your own key the amount is "estimated". | [The AI and costs](/settings/ai/) |
-| **Updates and safety copies** | When the last safety copy was made. Then which update the box has. A yellow line says when an agent's update waits for your yes; it opens Home. | [Updates and safety copies](/settings/updates/) |
+| **Updates and safety copies** | When the last safety copy was made, for example "Last safety copy: last night, 02:14." Then which update the box has, for example "The box has the December 2026 update." As long as no recovery sheet is saved, the second line is "Recovery sheet: not saved yet." A yellow line says when an agent's update waits for your yes; it opens Home. | [Updates and safety copies](/settings/updates/) |
 | **Your company** | The company's name, language and time zone. Then the company mail domains and how many products. | [Your company](/settings/company/) |
 
-The cards came with release 2026.10.24-2bb4bff.
+The top bar does not list Settings' pages or Advanced's topics; the cards are the list.
 
-Since release 2026.10.25-3161da0: the card **Updates and safety copies** says "Recovery sheet: not saved yet." as long as no recovery sheet exists. The top bar does not list Settings' pages or Advanced's topics; the cards are the list.
+## Help for this page [#help]
+
+Every Settings page has a help link next to its title: on a computer the question mark with **Help for this page**, on a phone the question mark alone. It opens the part of this manual that explains that page, in a new tab. Each page of **Advanced**, each part of an Advanced topic and **Your account** have it too.
+
+When you ask **Ask Truchsess** about a Settings page, the answer ends with that page's help link: "Help for this page:" and the address.
 
 ## Advanced (for experts) [#advanced-link]
 
@@ -30,7 +36,20 @@ The link under the cards: "For developers, IT and support. You do not need it to
 
 ## Your account [#account-link]
 
-Your own password, mailboxes and calendars are not in Settings: they are in [Your account](/settings/account/), for everyone.
+Your own password, language, light or dark and your old conversations are not in Settings: they are in [Your account](/settings/account/), for everyone. Your mailboxes and calendars are on [Connections](/use/connections/).
+
+## What a member sees [#members]
+
+A member who opens a Settings address (for example a link a colleague sent) sees the page **Only for administrators** with one line that names who to ask:
+
+- with one administrator: "Settings opens only for administrators. Anna is the administrator of this box; ask Anna if something should change."
+- with several: "Settings opens only for administrators: Anna and Ivy. Ask one of them if something should change."
+- if the box cannot name them: "Settings opens only for administrators. Ask your administrator if something should change."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Ask an administrator** | Sends the administrators a request for help with this page. | "An administrator gets your request on Home." **Undo** takes the request back while it is still open. |
+| **Back to Home** | Leaves the page. | Nothing changes. |
 
 ## Related pages
 
