@@ -495,17 +495,19 @@ an agent still cannot see pictures, which /use/attach-files/ says). Added in doc
 | G24 | The box | A model running on the box ("On this box only"). | No local model ships yet; this choice refuses every run. Use PHOENIQS (Switzerland) for "Switzerland only". | Administrator. |
 | G26 | The box | Remote sign-in for secrets (passwords, keys, updates, knowledge import). | Do these in the office on the local address. | Administrator. |
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
-| G28 | Agents and the store | Change the owner policy for an already installed agent. | Use "Change" for the install questions, or uninstall and install again. | Administrator. |
+| G28 | Agents and the store | Change the company rules (owner policy) for every agent at once. | On each agent's settings page (Team, its card, Settings for this agent), press "Allow for" the agent on the line it needs, or "Remove" to take it back. Install answers change with "Change". | Administrator. |
 | G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
 | G30 | The box | A language other than English in the portal. | None. | Support. |
 | G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
-| G32 | Approvals and autonomy | A different autonomy level for one install of a package. | A level applies to every install of the package. Install a separate package if you need different levels. | Administrator. |
-| G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions can be raised to "Waits for your check" only. To approve each change, remove the repository permission and ask the agent to describe the change in its answer. | Administrator. |
+| G32 | Approvals and autonomy | Change an autonomy level, for every agent or for one agent. | Every kind of action keeps its default level. To let one agent publish, send messages outside, spend money or chain actions without asking, grant a standing approval on its settings page (Allowed without asking). | Administrator. |
+| G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions tell you after; their level cannot be changed. To approve each change, do not give the agent a repository and ask it to describe the change in its answer. | Administrator. |
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
 | G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
+| G44 | AI and costs | Buy an AI top-up yourself that stays until it is used. | On Settings, The AI and costs, press "Ask for more credit", choose the amount and send the request. Truchsess answers on Home; you pay only when the credit is added. | Administrator. |
+| G45 | AI and costs | A budget for one agent or one member. | One monthly limit counts for the whole box. The rows of This month on Settings, The AI and costs show what each agent used. | Administrator. |
 | G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
 | G42 | Knowledge, workboard and products | Every agent of the built-in publisher searches the company memory as part of the box, without asking. | An agent searches the company memory only when its package asks for "Search the company memory" and the company rules or an administrator allow it. | Administrator. |
 | G43 | The box | The SSH switch for support says on the box that support can read everything while it is on, private tasks included. | Switch SSH on only for a call with support, and switch it off when the call ends. It switches itself off after 24 hours. | Administrator. |
@@ -835,6 +837,54 @@ Found while checking (for the box side or other parts):
   Settings > Advanced > Box, panel Memory; the release has it on Memory health under Settings > Your company.
   `/settings/company/` says **Find** and **Ask the memory** change nothing, but a fact found there has
   **Delete** with **Undo**. Not changed in this part (Settings and admin pages).
+## 24f. Docs part 11: Where data and AI go
+
+Checked against truchsess release `2026.12.11-99ea4b8` (#491 and the data-rule PRs: one data rule
+for text, pictures and files, the floor "never trained on" for sensitive agents and private tasks;
+#458 AI1a: answer-size caps of 16,000 tokens, 32,000 on the Frontier lane, and providers that keep
+data for safety checks do not count as "never kept"; #463 KEY1: the AI key sealed to the box's
+security chip; #467 AI1c-1: the AI allowance and top-ups; #268: the efforts the AI engine takes).
+Pages: `/setup/ai-providers/` (new section "Where your data goes", anchor `#where-your-data-goes`,
+linked from the privacy page), `/settings/ai/`, `/settings/advanced/ai/`, `/settings/advanced/costs/`
+(now an older-name page), `/settings/advanced/`, `/admin/agent-ai/`, `/admin/agent-rules/`,
+`/admin/ai-providers-and-lanes/`, `/admin/budget/`, `/setup/budget/`, `/start/glossary/`.
+
+- **Settings › Advanced › Your own AI** holds eight parts: Models, A private AI company, ChatGPT
+  sign-in, Own AI key, AI of this box, Costs in detail, Which AI providers may see your data, Keys
+  for installed agents. The topic "AI key, data and costs" is gone; its old links open this page.
+  Own AI key, AI of this box, A private AI company, ChatGPT sign-in and Keys for installed agents
+  show their fields only while "Show expert fields" is on.
+- **Own AI key** has two buttons: "Use your own AI key" (OpenAI, Anthropic, Mistral or OpenRouter,
+  with the one data question per AI company; a yes can loosen the data rule) and "Change AI
+  provider" (the full provider page). With an own key the first button also reads "Change AI
+  provider". The Settings page "The AI and costs" has no key button.
+- **Agent rules** (Owner policy, autonomy levels, schedule rule, standing approvals form) sit in a
+  hidden holder: an administrator cannot open them. The company rules start as the recommended
+  rules; one agent gets a declined line with "Allow for" on its settings page. Standing approvals
+  are granted on the agent's settings page, part "Allowed without asking". Gaps G28, G32 and G33
+  rewritten.
+- **The AI and costs**: the month (or "Starter credit"), one row per agent, the monthly limit (an
+  own-key box stops at the box's estimate too), What happened, More credit with "Ask for more
+  credit", and Web search (Brave Search keeps queries up to 90 days). The "Top up" block is hidden
+  while the AI ledger is off (`COMPANY_OS_AI_LEDGER` false in the release): top-ups only in NotYet
+  (gap G44). No budget per agent (gap G45).
+- **KEY1**: the two lines on The AI and costs, "could not be sealed" and "no longer opens on this
+  computer". The box's line still says "Settings > Advanced > AI". "Prepare for shipping" is not in
+  the portal, so the pages do not name it.
+- **Agent AI**: Team, the agent's card, Settings for this agent, Subscription and AI. The card's AI
+  line names the model and who pays, for example "AI: Kimi K2.6 · billed to the box's OpenRouter
+  key". "Open AI settings" and "Choose another AI for ..." are on the agent's card.
+
+Notes from the box's code, not changed in the pages:
+- The box still names "Settings > Advanced > Agent rules" (hint under What it may do) and
+  "Settings > Advanced > AI" (ChatGPT and key messages). The pages quote them as the box shows them
+  and give the real place next to them.
+- `docs/settings-places.json` is the older copy: it still has the topic `costs`. Not synced in this
+  part; `/settings/advanced/costs/` keeps its four anchors so the box's links still land.
+- Still naming the removed panels (Agent rules, Owner policy, Autonomy levels, Settings › Advanced ›
+  AI, Model lanes): `/admin/autonomy-levels/`, `/admin/packages/`, `/admin/chatgpt-subscription/`,
+  `/use/approvals-and-checks/`, `/agents/*`, `/setup/first-agent/`, `/setup/first-run/`,
+  `/start/roles/`, `/troubleshooting/` and others. Not rechecked in this part.
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
