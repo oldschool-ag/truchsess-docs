@@ -439,20 +439,26 @@ go only to the worker's own branches and pull requests.
 
 ## 14. Administration, Remote access (admin only)
 
+Rechecked in docs part 10 (section 24e) against release 2026.12.11-99ea4b8: the place is **Settings** ›
+**People and access**, part **Reach the box from home**.
+
 | Label | What it does | Undo |
 | --- | --- | --- |
-| Disclosure text "Remote access runs through Cloudflare. ..." | What passes through the remote access service. | n/a |
-| "Remote access code (from the operator; it is entered once and never shown again)", checkbox "I have read what passes through Cloudflare", "Switch on" | Switches remote access on. The code comes from the vendor. | "Switch off". |
-| State "Off", "Connecting", "Connected"; "Address", "Last contact", "Switched on by" | Remote access state. | n/a |
-| "Switch off" (two clicks) | "Remote access stops for everyone and the stored code is deleted. A new code from the operator is needed to switch it on again." | Needs a new code. |
-| Note on the remote address: "You are on the remote address. Secrets, SSH and updates can only be changed in the office, on the local address." | Shown to everyone on the remote address. | n/a |
+| Disclosure "What passes through Truchsess": "Reaching your box from home goes through our remote service. ..." | What passes through the remote service (Cloudflare, "Who runs the connection"). | n/a |
+| "Code from Truchsess support", tick "Settings can also be opened from home", tick "I have read what passes through Truchsess.", "Switch on" | Switches remote access on. The code comes from support. | "Switch off". |
+| Tag "Off", "Connecting", "On"; "Your people sign in from anywhere at ... with a code sent to their e-mail."; "Last contact", "Last error" | Remote access state. | n/a |
+| "Switch off", then "Yes, switch off" or "Cancel" | "From home, nobody can sign in any more. In the office everything stays the same. Switching on again needs a new code from support." | Needs a new code. |
+| "Settings can also be opened from home." or "Settings opens only in the office. From home, administrators see Home, Chat and Agents." with "Change" (office only) | Whether an administrator may open Settings from home after the box password. | "Change". |
+| Note on the remote address: "You are on the remote address. Secrets, SSH and rolling back can only be changed in the office, on the local address." | Shown to everyone on the remote address. | n/a |
 
 On the remote address a person enters their e-mail, types the one-time code that arrives by
 e-mail, and is in the portal as themselves. Only e-mails of accounts on the box get in
 ("Your e-mail is not a member of this Truchsess. Ask your admin."). Refused on the remote
-address: sign-in with a password, password change, AI provider, adding users, SSH, store
-enrolment, publishers, switching remote access on, Connections, Knowledge, System (updates and
-backups).
+address: every password and secret (sign-in with a password, password change, one-time passwords and
+invitations, the AI provider, own AI keys, the web search key, API keys, GitHub App keys, mailbox
+passwords and client secrets), SSH, store enrolment and trusting publishers, switching remote access on
+and the Settings-from-home choice, safety copies and restore, rolling back, old assistant conversations,
+the V1 import.
 
 ## 15. Gaps: what people would expect but cannot do yet
 
@@ -467,14 +473,15 @@ its card, #141), G19 (store installs update, #85 and #134), G22 (updates at nigh
 part 7a: G37 to G40 (mail and calendars). Closed in docs part 7b: G34 and G35 (the box activates
 with the code from the card and gets its starter credit in the guided first setup, #143 and #147).
 Closed in docs part 7c: G25 (PDF, Word, Excel, PowerPoint and pictures as Chat attachments, #164;
-an agent still cannot see pictures, which /use/attach-files/ says).
+an agent still cannot see pictures, which /use/attach-files/ says). Added in docs part 10 (section 24e): G42
+(MEM4 not active in the release) and G43 (the SSH switch does not say yet what support can read).
 
 | # | Area | Gap | Workaround today | Who to ask |
 | --- | --- | --- | --- | --- |
 | G3 | Accounts and roles | Making a member an administrator, or an administrator a member, after they were added. | Remove the person and add them again with the other role. | Support. |
 | G6 | Accounts and roles | See other people's runs as a member, or share a run. | Members see own runs only. Share the result file or text another way. | Administrator (sees all runs). |
 | G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only the CEO administrator decides. | Administrator. |
-| G11 | Knowledge, workboard and products | See, search or edit the company knowledge in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). | Administrator. |
+| G11 | Knowledge, workboard and products | See, search or edit a product's documents in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). The company memory is searched and its facts deleted under Settings > Your company > What the box knows. | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
 | G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit" and "Details (update log)"; send them with a description to support. | Support. |
@@ -500,6 +507,8 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
+| G42 | Knowledge, workboard and products | Every agent of the built-in publisher searches the company memory as part of the box, without asking. | An agent searches the company memory only when its package asks for "Search the company memory" and the company rules or an administrator allow it. | Administrator. |
+| G43 | The box | The SSH switch for support says on the box that support can read everything while it is on, private tasks included. | Switch SSH on only for a call with support, and switch it off when the call ends. It switches itself off after 24 hours. | Administrator. |
 
 ## 16. Workers (store functions)
 
@@ -773,6 +782,59 @@ Notes from the box's code, not changed in the pages:
   pages do not name that heading.
 - Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
   use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
+
+## 24e. Docs part 10: Privacy and security
+
+Checked against release 2026.12.11-99ea4b8 (truchsess master `99ea4b8`): PRIV1 (#457 in Train U5 #670, and
+#695), SEP1 (#663 in Train U6 #700), OCSEC1b (#674 in #700), YC1 (#651 in #670), YC2 (#680 in Train U5b #689),
+MEM2 (#343), Train 14 (#324), MEM3 and WB1 (#424), MEM5 (#454), MEM6 (#462), MEM7 (#466), MEM10 (#496), MEM4
+(#453 in #689), MIC1 (#432), EGR1 (#469), SSH0 (#499), AT1b (#317). New page `/start/privacy-and-security/`
+(in the sidebar under Start, and a fixed page). Glossary: new entries **Company memory** and **Private task**.
+
+- **Private tasks:** what makes a task private (private mailbox, chats, own memory, another private task's
+  answer), "A private task by ..." for everyone else, the person's own check ("Waiting for your check" against
+  "Waiting for the owner's check"), the Yes card ("This task is private. Yes sends exactly this, once. Not now
+  sends nothing.", **Yes**, **Not now**; Home "Sent once, as shown." or "Nothing was sent."), the model rule
+  line.
+- **Reader or internet:** the Home item "... is set aside: it would read private messages and reach the
+  internet." with **Keep reading messages** and **Keep the internet**; hand-offs with private content on
+  the Yes card with **Show everything**.
+- **Company memory:** **Remember this for the company** unticked for every message (the first-use line, the
+  failed-send line), the true line under the message (MEM5 `company_os_memory_statement.LINES`), the Home
+  question (**Keep it for the company**, **Keep it only for me**, **Do not keep it**), **Undo** then
+  **Confirm forget** (the "Forget this" button is gone), **Fact** or **Rule for every agent** on the approval
+  card, **Delete** on a fact under Settings > Your company > What the box knows, what an agent may search.
+  Rewritten: `/use/start-a-task/#what-truchsess-remembers` (it said the company remembers by default),
+  `/use/knowledge/` (Advanced > Box and Recent results places), `/use/what-truchsess-learned/` (the
+  company-memory parts and the administrator's places: the Knowledge panel of Advanced is in the hidden
+  old holder; Learning limits are on Memory health).
+- **SSH for support:** off when the box arrives, only an administrator switches it on, 24 hours, the Home
+  line; while it is on, support can read everything on the box, private tasks included (#695, a design doc
+  line; no box text says otherwise). `/settings/advanced/support/` says so.
+- **Remote access:** `/admin/remote-access/` rewritten where the release differs: the tick
+  **Settings can also be opened from home** and its **Change** (was "Allow Settings on the remote address"),
+  **Yes, switch off** with its line (was "Confirm switch off"), the state tag Off, Connecting, On, no Home
+  tile, the support place (**For support**, the **SSH** switch), and the table of what works on the remote
+  address (from `LOCAL_ONLY_*` and `REMOTE_ALLOWED_POST_PATHS` in `company-os-portal.py`).
+
+Not in the pages, and why:
+
+- MEM4: `OLD_SCHOOL_KEY_IDS` is empty in `services/faivr-marketplace/app/company_os_activator.py`, so no
+  agent gets memory search as part of the box and **Switch off for this agent** never shows. Gap G42.
+- The follow-up that makes the SSH switch say what support can read (truchsess#694) is not merged. Gap G43.
+- OCSEC1b has no words on the box; the page says what it does in one short section.
+- "Only you see your lessons; administrators do not." (quoted on `/use/what-truchsess-learned/`) is not in
+  the release; the box says "Only you see what Truchsess learns from you." The page now quotes that.
+
+Found while checking (for the box side or other parts):
+
+- The **Import documents** panel says "Only in the office, on the local address.", while the portal
+  allows the knowledge upload, review, import and discard on the remote address (T147
+  `REMOTE_ALLOWED_POST_PATHS`). The remote-access table leaves importing documents out.
+- `/admin/products-and-knowledge/` (Look after the company memory, Search by meaning) still names
+  Settings > Advanced > Box, panel Memory; the release has it on Memory health under Settings > Your company.
+  `/settings/company/` says **Find** and **Ask the memory** change nothing, but a fact found there has
+  **Delete** with **Undo**. Not changed in this part (Settings and admin pages).
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 

@@ -6,7 +6,7 @@ import NotYet from '~/components/NotYet.astro';
 
 Every agent learns from how you work with it. When you send a result back with a note, refuse an approval with a reason, hide a routine's Home item with a reason, change a mail draft before you send it, or use **Teach the agent**, Truchsess writes that down as short lessons. The agent's next tasks for you follow them.
 
-You see and change your lessons on **Your account** › **What Truchsess has learned**. Open **Your account** with your initials at the top right (on a computer, then **Your account**). The page says: "Only you see your lessons; administrators do not. A lesson applies at once; Undo takes the last change back."
+You see and change your lessons on **Your account** › **What Truchsess has learned**. Open **Your account** with your initials at the top right (on a computer, then **Your account**). The page says: "Only you see what Truchsess learns from you." A lesson applies at once, and **Undo** takes the last change back.
 
 ## Who can do this
 
@@ -64,7 +64,7 @@ Truchsess notices what you changed: how you greet, how you sign off, how long yo
 
 An agent can propose to remember something about you. It shows under **Waiting for you**: "An agent proposed to remember these. Nothing here is used until you keep it." It also shows on your **Home**.
 
-1. Read the proposal. "from a task that read mail or web pages: check it" means it may come from someone outside.
+1. Read the proposal. A line ending in ": check it" says why it waits, for example that the task read mail or a web page: it may come from someone outside. Your own typed sentence never counts as outside content.
 2. Press **Keep** to let it count, or **Delete** to throw it away.
 
 ### Answer your memory checks
@@ -83,21 +83,26 @@ Nothing is deleted unless you choose it.
 
 ### Facts an agent proposes for the company
 
-An agent can propose a fact for the company memory. The proposal waits on the task's card in the agent's chat, under the answer: "Waiting for your approval:" with the fact in quotes, why it waits, and **Approve**, **Edit** and **Refuse**. Members read "Waiting for an administrator's approval:" and have no buttons. After **Approve**, the line "Kept for the company · Undo" stays under the answer. See [Decide a fact an agent proposes](/use/approvals-and-checks/#decide-a-fact-an-agent-proposes).
+An agent can propose a fact for the company memory, for example from a message you sent with **Remember this for the company** ticked. The proposal waits on the task's card in the agent's chat, under the answer: "Waiting for your approval:" with the words in quotes and why it waits. Members read "Waiting for an administrator's approval:" and have no buttons.
+
+1. Choose **Fact** for a statement about the world, or **Rule for every agent** for how every agent should work.
+2. Press **Approve**. Or press **Edit**, change the words and press **Keep these words**. Or press **Refuse**.
+
+After **Approve**, the line "Kept for the company · Undo" stays under the answer. An administrator's **Undo** takes it out again; the line then says "Not kept for the company" with **Keep it**. A rule for every agent also has **Change it in What the company has learned**. A fact the company already knows is not proposed again. See [Decide a fact an agent proposes](/use/approvals-and-checks/#decide-a-fact-an-agent-proposes) and [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers).
 
 ### For the administrator
 
-1. Open **Settings**, press **Advanced (for experts)** at the bottom, then go to **Knowledge**, panel **What Truchsess has learned**.
-2. To add to the company mail standard, write the rule under "Add to the company mail standard", for example *We answer in the language of the customer.* With several company mail domains, choose under **For** which mailboxes it is for. Press **Add**.
-3. Under each agent's lessons, press **Edit**, **Delete** or **Undo**.
-4. When two or more people taught an agent the same thing, it is proposed here for everyone, without names. Press **Keep for everyone** or **Delete**. **Home** shows it as a check: "... could learn something from ... people".
-5. Under **Rule change requests**, read what the box refused as a lesson. Change the rule yourself where it is needed, then press **Rule handled**, or press **Dismiss**.
+1. Open **Settings** › **Your company**, part **What the box knows**.
+2. Under **What the company has learned**: what agents learned for the whole company. Press **Change** to correct a lesson, or **Delete** to remove it ("Deleted.", with **Undo**).
+3. Under **Rule change requests** (shown only when there is one): what the box refused as a lesson. Change the rule yourself where it is needed, then press **Rule handled**, or press **Dismiss**.
+4. Under **The company mail standard**: "Every mail draft from a company mailbox follows it." Change the text and press **Save the standard**.
+5. To delete a fact from the company memory, type in "Find a fact or page", press **Find**, then **Delete** on the fact: "Deleted from company memory." **Undo** brings it back.
 
-The same overview without the details is on **Settings** › **Your company**, part **What the box knows**: **What the company has learned**, **Rule change requests** and **The company mail standard** (change it there and press **Save the standard**).
+When two or more people taught an agent the same thing, **Home** shows it as a check: "... could learn something from ... people". Press **Keep for everyone** or **Delete**.
 
 An agent may propose a line for the company mail standard. It applies only after you approve it on **Home**, **Needs you**.
 
-The limits for Learning are in **Settings** › **Advanced** › **Box**, panel **Memory**, form **Learning limits**: **Learning runs per day for the whole box** (20 when nobody changed it) and **Monthly limit for Learning, in US dollars (the AI provider's price)** (5 dollars). Press **Save limits**. When a limit is reached, the notes wait; nothing is lost.
+The limits for Learning are on **Memory health** (**Settings** › **Your company**, under **The company memory**), form **Learning limits**: **Learning runs per day for the whole box** (20 when nobody changed it) and **Monthly limit for Learning, in US dollars (the AI provider's price)** (5 dollars). Press **Save limits**. When a limit is reached, the notes wait; nothing is lost.
 
 ## What you see afterwards
 
@@ -118,7 +123,7 @@ The limits for Learning are in **Settings** › **Advanced** › **Box**, panel 
 | "This cannot be a lesson: it holds ... It went to the administrator as a rule change request." | Lessons only shape how the work reads. Addresses, recipients, sending, money, publishing and access are rules the administrator sets. Ask your administrator to change the rule. |
 | No lesson from your mail drafts | Learning from drafts works only with company mailboxes connected with server and password (IMAP). With Microsoft 365 or Google, use **Teach the agent**. |
 | "... of your notes wait for the next Learning run (once a day)." | Nothing to do. The lessons appear after the next Learning run. |
-| The notes keep waiting for days | A Learning limit is reached. The administrator looks at **Settings** › **Advanced** › **Box**, panel **Memory**, figure **Learning**, and the form **Learning limits**. |
+| The notes keep waiting for days | A Learning limit is reached. The administrator looks at **Memory health** (**Settings** › **Your company**), figure **Learning**, and the form **Learning limits**. |
 | A lesson is wrong | Press **Edit** and correct it, or **Delete** it. **Undo** takes your last change back. |
 | **Teach the agent** is missing | It shows only on your own tasks once they stopped working (under **More**), and on your own Home items from an agent. |
 
@@ -148,3 +153,4 @@ Truchsess does not yet learn from your changes to drafts in a Microsoft 365 or G
 - [Connect your company mailbox](/use/email/)
 - [Ask Truchsess](/use/ask-truchsess/)
 - [Products and knowledge](/admin/products-and-knowledge/)
+- [Privacy and security](/start/privacy-and-security/#company-memory)

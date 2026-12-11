@@ -6,6 +6,7 @@ export const REQUIRED_PAGES = [
   '/start/member/',
   '/start/roles/',
   '/start/glossary/',
+  '/start/privacy-and-security/',
   '/setup/unbox-and-connect/',
   '/setup/first-run/',
   '/setup/ai-providers/',
