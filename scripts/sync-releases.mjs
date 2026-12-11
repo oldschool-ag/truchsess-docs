@@ -6,9 +6,10 @@
 //   What is new:
 //   - **Update and grant**: When an update asks for a new permission, one Confirm installs it and grants it.
 //
-// Every release since `since` (tag date) with such lines gets an entry; a release whose body has
-// none (an older format, or a release whose notes are being written by hand) keeps the entry that
-// is already in the file. The page anchors each entry by its tag, the address the box links:
+// Every release since `since` (tag date) with such lines gets an entry. A release with nothing people
+// see has one plain line instead ("- Small fixes and improvements."), which becomes the entry's note.
+// A release whose body has neither (an older format, or notes being written by hand) keeps the entry
+// that is already in the file. The page anchors each entry by its tag, the address the box links:
 // /releases/#truchsess-iso-20261030-3a29f20.
 //
 // An entry already in the file is never rewritten: it may have been edited for readers (only what people
@@ -41,6 +42,16 @@ export function whatIsNew(body) {
     lines.push({ title: found[1].trim().replace(/[:.]$/, ''), text: found[2].trim() });
   }
   return lines;
+}
+
+// A release with nothing people see: the release job writes one plain line, "- Small fixes and improvements."
+export function noteOf(body) {
+  const text = String(body || '').replace(/\r\n/g, '\n');
+  const start = text.search(/^\s*(?:#+\s*)?what is new\s*:?\s*$/im);
+  if (start < 0) return '';
+  const first = text.slice(start).split('\n').slice(1).find(line => line.trim());
+  const found = first && !LINE_RE.test(first) && first.match(/^\s*[-*+]\s+(.+)$/);
+  return found ? found[1].trim() : '';
 }
 
 export function version(tag) {
@@ -78,8 +89,11 @@ export function merge(doc, releases) {
     if (!found || release.draft || `${found[1]}${found[2]}${found[3]}` < since) continue;
     if (kept.has(release.tag_name)) continue;
     const lines = whatIsNew(release.body);
-    if (!lines.length) continue;
-    kept.set(release.tag_name, { tag: release.tag_name, version: version(release.tag_name), publishedAt: release.published_at || release.created_at, lines });
+    const note = lines.length ? '' : noteOf(release.body);
+    if (!lines.length && !note) continue;
+    const entry = { tag: release.tag_name, version: version(release.tag_name), publishedAt: release.published_at || release.created_at, lines };
+    if (note) entry.note = note;
+    kept.set(release.tag_name, entry);
   }
   const entries = [...kept.values()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   return { ...doc, releases: entries };

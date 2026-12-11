@@ -53,6 +53,7 @@ async function main([beforePath]) {
     out.push('');
     out.push(`Release: https://github.com/oldschool-ag/truchsess/releases/tag/${entry.tag}`);
     for (const line of entry.lines) out.push(`- **${line.title}**: ${line.text}`);
+    if (entry.note) out.push(`- ${entry.note}`);
     if (!older) continue;
     const compare = await api(`/compare/${older.tag}...${entry.tag}`);
     const numbers = [...new Set(compare.commits.map(commit => (commit.commit.message.split('\n')[0].match(/\(#(\d+)\)\s*$/) || [])[1]).filter(Boolean))];
