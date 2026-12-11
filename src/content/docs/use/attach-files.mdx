@@ -1,18 +1,18 @@
 ---
-title: Attach files in Chat
-description: Give an agent a PDF, a Word, Excel or PowerPoint file, a text file or a picture with your message. What the box reads, how much, and what happens to the file.
+title: Attach files in a chat
+description: Give an agent a PDF, a Word, Excel or PowerPoint file, a text file, a picture or a zip with your message. What the box reads, how much, and what happens to the file.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-You can attach files to a message in **Chat**: PDF, Word, Excel, PowerPoint, text files and pictures. The box reads the text of each file itself, and the agent gets that text with your message. No file goes to an outside service to be read.
+You can attach files to a message in an agent's chat: PDF, Word, Excel, PowerPoint, text files, pictures and zips of files. The box reads the text of each file itself, and the agent gets that text with your message. No file goes to an outside service to be read. A picture goes to the agent's AI only when that AI can see pictures.
 
 ## Who can do this
 
-Administrators and members, in a chat with an installed agent. Files go only to installed agents: with no agent chosen, Chat says "Files go to installed agents only; choose an agent."
+Administrators and members, in a chat with an installed agent. Files go only to installed agents.
 
 ## What you need
 
-- An installed agent, chosen under **Agent** in **Chat**. See [Start a task](/use/start-a-task/).
+- A chat with an installed agent: on **Team**, click its card and press **Start a chat**. See [Start a task](/use/start-a-task/).
 - The file in one of these formats:
 
 | Kind | Formats |
@@ -23,8 +23,9 @@ Administrators and members, in a chat with an installed agent. Files go only to 
 | PowerPoint | `.pptx` |
 | Text | `.txt`, `.md`, `.csv`, `.json` |
 | Pictures | `.png`, `.jpg`, `.webp` |
+| Zips of files | `.zip` |
 
-- At most 25 MB a file, 10 files a message, and 50 MB for all files of one message together.
+- At most 25 MB a file, 10 files a message, and 50 MB for all files of one message together. A picture for the AI can be at most 20 MB.
 - An older `.doc`, `.xls` or `.ppt` file: open it in Word, Excel or PowerPoint and save it in the new format (`.docx`, `.xlsx`, `.pptx`) first.
 
 ## Steps
@@ -42,9 +43,23 @@ Administrators and members, in a chat with an installed agent. Files go only to 
 - The task card lists the files under "Attachments:".
 - When the box could not give the agent everything, one line says so, under the chat and on the task card. The lines are below.
 
+### Pictures
+
+When the agent's AI can see pictures, the box cleans each picture first (it removes data such as the place where it was taken, and makes a large picture smaller) and sends it with your message. When the AI cannot see pictures, the agent does not see it, and one line says so: "... is a picture, and ...'s AI cannot see pictures. Paste the text you need instead." An administrator can choose another AI for the agent: see [Choose an agent's AI](/admin/agent-ai/).
+
+### Zips
+
+The box unpacks a zip itself. The agent gets the list of its files and the text of its text files.
+
+- A zip can hold at most 500 files and 200 MB unpacked. A zip that breaks a rule is refused whole, with one line.
+- The folders `.github/` and `.git/`, and the macOS extras `__MACOSX/` and `.DS_Store`, are left out, each with one line.
+- A zip inside the zip is left out: "Archives inside the zip were left out: the box cannot check the files in them for keys or passwords."
+- The files go to an agent that builds something (for example Bob) only through a hand-off the owner says yes to. The zip is deleted with the hand-off, or after a day at the latest.
+- An agent that does not take zips says "... is a zip; this agent does not take zips."
+
 ### How much the agent reads
 
-The agent reads as much of your files as its AI reads at once, together with your message: a long typed message leaves less room for the files. How much that is depends on the agent's AI; the line under the message box names it for long texts, for example "... reads about 107 pages at once". Files are read in the order you attached them, page by page.
+The agent reads as much of your files as its AI reads at once, together with your message: a long typed message leaves less room for the files. How much that is depends on the agent's AI; the line under the message box names it for long texts, for example "About 120 pages (3400 lines). Penn's AI reads about 107 pages at once: send the part you need, or attach it as a file." Files are read in the order you attached them, page by page.
 
 When a file does not fit whole, a line says which part the agent read, for example "The agent read pages 1 to 12 of 40 of report.pdf; the rest did not fit into one task." or "The agent read the first 40 percent of notes.txt; the rest did not fit into one task." For the rest, send another message about the later pages, or attach a shorter extract.
 
@@ -53,9 +68,11 @@ When a file does not fit whole, a line says which part the agent read, for examp
 | "The agent read pages ... of ... of ...; the rest did not fit into one task." | Only these pages of a PDF or Word file reached the agent. For Excel it names the sheets, for PowerPoint the slides. |
 | "The agent read the first ... percent of ...; the rest did not fit into one task." | Only the beginning of a text file reached the agent. |
 | "The agent did not get ...: the files before it filled the task." | The files before this one used all the room. Send this file in a new message. |
-| "... is a picture; the agent's model reads text only, so it did not see it." | The picture is attached and named, but the agent cannot see it. |
+| "... is a picture, and ...'s AI cannot see pictures. Paste the text you need instead." | The picture is attached and named, but the agent's AI cannot see it. |
+| "Could not read ...: a picture for the AI can be at most 20 MB." | Make the picture smaller and attach it again. |
 | "... has no text the box can read (scanned pages?)." | The PDF holds only pictures of pages, for example a scan. |
 | "Could not read ...: reading it took longer than 30 seconds." | The file is too complex to read in time. Attach a shorter extract or a simpler version. |
+| "Could not read ...: the files before it took all the reading time of one message." | Send this file in a new message. |
 | "Could not read ...: ..." with another reason | The file is damaged or not readable. The rest of your message still goes to the agent. |
 
 ### Your files are yours
@@ -64,22 +81,22 @@ When a file does not fit whole, a line says which part the agent read, for examp
 - The file itself is deleted once the agent has its text. The text stays with the task and is deleted with it.
 - A file you attached but never sent is deleted after a day.
 - Nothing from your files goes into the company knowledge. **Teach the agent** on a task keeps only the sentence you write yourself, never the text of a file. See [What Truchsess has learned](/use/what-truchsess-learned/).
-- The box checks the text of your files like your message: a password or a key in a file stops the message.
+- The box checks the text of your files like your message: a password or a key in a file stops the message, and the line names the file.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| "... cannot be attached. Chat takes PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), text (.txt, .md, .csv, .json) and pictures (.png, .jpg, .webp)." | Save the file in one of these formats. An old `.doc`, `.xls` or `.ppt`: save it as `.docx`, `.xlsx` or `.pptx`. |
+| "... cannot be attached. Chat takes PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), text (.txt, .md, .csv, .json), pictures (.png, .jpg, .webp) and zips of files (.zip)." | Save the file in one of these formats. An old `.doc`, `.xls` or `.ppt`: save it as `.docx`, `.xlsx` or `.pptx`. |
 | "...; a file can be at most 25 MB." | Attach a smaller file, or split it. |
-| "A message can carry at most 10 files; ... was not attached." | Send the other files in a second message. |
-| "The files of one message can be at most 50 MB together; ... was not attached." | Send the other files in a second message. |
+| "A message can carry at most 10 files; this one has ...." | Send the other files in a second message. |
+| "The files of one message can be at most 50 MB together; these are ...." | Send the other files in a second message. |
 | "... is empty." | Check the file and attach it again. |
 | "... is not a PDF, although its name says so." (or another kind) | The file's name does not match what is in it. Save it again in the right format. |
 | "One of the files is no longer on the box; attach it again." | Attach the file again, then send. |
-| "Files go to installed agents only; choose an agent." | Choose an installed agent under **Agent**. |
-| "This looks like a key or password. It was not sent to the AI. ..." | Remove the password or key from the file, or attach another file. |
-| "This conversation is too long for one message to the AI. ..." | See [When a task fails](/use/follow-a-run/#when-a-task-fails). |
+| "Files go to installed agents only; choose an agent." | Open the chat from an installed agent's card on **Team**. |
+| "The file ... looks like it holds a key or password. ..." | Remove the password or key from the file, or attach another file. |
+| "This conversation is too long for the AI model. Start a new conversation with a shorter text. Nothing was charged." | See [When a task fails](/use/follow-a-run/#when-a-task-fails). |
 
 ## Your choices
 
@@ -89,7 +106,7 @@ When a file does not fit whole, a line says which part the agent read, for examp
 | **Remove** | Takes one file off the message. | You attached the wrong file. | Attach it again. |
 
 <NotYet>
-An agent cannot see pictures yet: today's models on the box read text only. Describe the picture in your message, or attach a PDF or Word file with the text. An agent also cannot open the original file, only its text.
+An agent cannot open the original file, only its text, and the box does not read text inside a picture or a scanned PDF. Workaround: paste the text you need into your message, or attach a file with real text.
 </NotYet>
 
 ## Related pages

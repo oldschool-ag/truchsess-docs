@@ -78,7 +78,7 @@ export default defineConfig({
             { label: 'Home', slug: 'use/home' },
             { label: 'Team', slug: 'use/team' },
             { label: 'Start a task', slug: 'use/start-a-task' },
-            { label: 'Attach files in Chat', slug: 'use/attach-files' },
+            { label: 'Attach files in a chat', slug: 'use/attach-files' },
             { label: 'Follow a run', slug: 'use/follow-a-run' },
             { label: 'Let an agent read a website', slug: 'use/websites' },
             { label: 'Use it on your phone', slug: 'use/phone-and-voice' },
