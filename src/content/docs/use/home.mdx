@@ -30,12 +30,13 @@ From top to bottom:
 1. The date and the greeting: "Good morning", "Good afternoon" or "Good evening" with your first name, then how many things need you, for example "1 thing needs you." or "Nothing needs you."
 2. The morning line: what Truchsess found when it last checked the box, for example "Truchsess checked the box at 07:30. All 6 agents work." See [The morning line](#the-morning-line).
 3. Warnings and notices, only when they apply, each with its button. See [Warnings and notices](#warnings-and-notices).
-4. **Set up your box** (administrators, only on an older box that has no AI yet). See [Set up your box](#set-up-your-box).
-5. **Needs you**, "Only a person can unblock these.": everything that waits for your decision or your answer. When nothing waits: "Nothing needs you. Your agents tell you here when they need a decision."
-6. **Today**, "Meetings, tasks and mail your agents found for you." When there is nothing: "Nothing for today."
-7. **Overdue**: follow-ups with your customers that are past their date. It shows only when there are some.
-8. The Customers card, and a card for each product you may use.
-9. **Talk to Truchsess**: opens your chat with Truchsess.
+4. **Chats**, "Only you see these.": only when chat messages reach your box, for example "Anna wrote you on Telegram", with **Draft a reply** and **Not now**. Your box has no page to connect a chat app yet, so most boxes do not show this block.
+5. **Set up your box** (administrators, only on an older box that has no AI yet). See [Set up your box](#set-up-your-box).
+6. **Needs you**, "Only a person can unblock these.": everything that waits for your decision or your answer. When nothing waits: "Nothing needs you. Your agents tell you here when they need a decision."
+7. **Today**, "Meetings, tasks and mail your agents found for you." When there is nothing: "Nothing for today."
+8. **Overdue**: follow-ups with your customers that are past their date. It shows only when there are some.
+9. The Customers card, and a card for each product you may use.
+10. **Talk to Truchsess**: opens your chat with Truchsess.
 
 ### The morning line
 
@@ -58,7 +59,15 @@ One line each, at the top, with its button:
 
 Each item shows the agent with its face, a tag and one line. The tags include **Approval**, **Check**, **Request**, **Question**, **Plan**, **Meeting**, **Customer**, **Updates**, **Update**, **Important**, **Permission**, **Limit**, **Set aside** and **Problem**. Hold the pointer over an item to see since when it waits, for example "Waiting since" or "Asked at" with the time.
 
-Members see the questions agents ask them, the websites an agent wants to read for their own tasks, their own tasks that need something, and the questions the box asks them. Administrators also see approvals, checks, members' requests, the box's update questions and a product owner's plans (see [A product owner's plan](/use/plans/)). An item leaves **Needs you** once it is decided. It has no **Hide**.
+Members see the questions agents ask them, the websites an agent wants to read for their own tasks, their own tasks that need something, and the questions the box asks them. Administrators also see approvals, checks, members' requests, the box's update questions and a product owner's plans (see [A product owner's plan](/use/plans/)).
+
+Some items belong to the task's own person only, member or administrator, and nobody else sees or decides them:
+
+- A [private task](/use/start-a-task/)'s text to send out. The item shows the exact text, with **Yes** ("Sent once, as shown.") and **Not now** ("Nothing was sent."), right on Home. An administrator cannot say yes for someone else's private task: "Only the person this private task is for can say yes to what it sends out."
+- The check of a private task's result, with **Accept** and **Send back**.
+- A card that would give your private content to an agent that reaches the internet, for example "Your mail would go to an agent that reaches the internet". **Open in chat** opens it.
+
+An item leaves **Needs you** once it is decided. It has no **Hide**.
 
 A short question on its row: when an agent asks you something and gives choices, the choices are buttons right on the item. Press one: "Answer received: ..." shows, and the agent goes on. To read the whole conversation first, press the question itself: it opens the task in the agent's chat. A question without choices has **Answer in chat**. See [Answer an agent's question](#answer-an-agents-question).
 
@@ -69,7 +78,7 @@ For administrators, since release 2026.10.25-3161da0:
 - **An update is ready**: one item with **Update now**. Home has no other **Update now**. When the box last checked for updates more than 15 minutes ago, the button says "Checking for updates…" first. Then either "The box is up to date." shows and the item leaves, or **Settings** › **Updates and safety copies** opens and shows where the update stands.
 - An agent's new version that asks for more waits here, with the yellow tag **Update**, for example "Penn's new version also wants to ... Allow?". **Allow** updates it, **Not now** keeps the old version.
 - After the box moved to new hardware: see [After a hardware change](#after-a-hardware-change).
-- While SSH for support is on, the first line on Home says until when, for example "Truchsess support can reach your box until 18:00.", with **Switch off**. SSH is off when your box arrives. Only an administrator switches it on, under **Settings** › **Advanced** › **For support**, when support asks. It switches itself off after 24 hours. See [For support](/settings/advanced/support/#ssh).
+- While SSH for support is on, the first line on Home says until when, for example "Truchsess support can reach your box until 18:00.", with **Switch off**. **Switch off** works only in the office; on the remote address the box says "For safety, SSH access can only be changed in the office." SSH is off when your box arrives. Only an administrator switches it on, under **Settings** › **Advanced** › **For support**, when support asks. It switches itself off after 24 hours. See [For support](/settings/advanced/support/#ssh).
 
 Home always loads: an item that cannot be shown reads "This item could not be shown", and everything else is there.
 
@@ -114,8 +123,10 @@ Each product you may use has its own card with its lead ("led by ..."), the agen
 | --- | --- |
 | **Approval** | **Open in chat** opens the task's card in its chat, with everything your yes approves. Decide there. When the action needs a written reason, **Decide** opens the task in its chat. |
 | **Approval** with website changes | **Review 1 change** (or **Review ... changes**) opens the task's card in its chat. |
-| An agent wants to read a website | **Allow** or **Refuse**, here on Home. Every website is listed on the item. This is the only approval Home decides in place. |
-| **Check** (a result to check) | **Accept**, or **Send back** (it opens the task in its chat). |
+| An agent wants to read a website | **Allow** or **Refuse**, here on Home. Every website is listed on the item. |
+| Your private task wants to send text out (only you see it) | The exact text, then **Yes** or **Not now**, here on Home. **Open in chat** shows the task. |
+| "... would go to an agent that reaches the internet" (only you see it) | **Open in chat**, and decide on the card there. |
+| **Check** (a result to check) | **Accept**, or **Send back** (it opens the task in its chat). A private task's result is checked by its own person, not by the administrator. |
 | **Question** | A choice on the row, or **Answer in chat**. See [Answer an agent's question](#answer-an-agents-question). |
 | "... needs something to go on" | **Open the task** or **Dismiss**. |
 | **Meeting**: "... ended" | **Tell Penn how it went** opens your chat with Penn, ready for your words. **Not now** hides it. |
