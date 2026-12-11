@@ -7,10 +7,12 @@ import NotYet from '~/components/NotYet.astro';
 The box stops an agent at three points, depending on the [autonomy level](/admin/autonomy-levels/) of the action:
 
 - **Approval** ("Asks you first", "Always asks, with a reason"): the agent asks before it acts. Every [protected action](/start/glossary/#protected-action) asks by default: publish, send messages outside, spend money, chain actions, use credentials, deploy.
-- **Check** ("Waits for your check"): the run finishes, but its result is held until the administrator accepts it.
+- **Check** ("Waits for your check"): the run finishes, but its result is held until the administrator accepts it. A private task's result is checked by its own person instead.
 - **Notice** ("Tells you after"): the agent acts, and the administrator reads a notice afterwards.
 
 A protected action is carried out by Truchsess itself, once, exactly as the card you approved showed. No protected action is supported this way yet. So an agent that asks for one is told no on its task, and nothing waits for you, for example: "Truchsess cannot carry out publishing for an agent yet, so it was not asked for and nothing was done."
+
+The approval steps below therefore cover what still waits for a yes: a held write, a held hand-off, a fact for the company memory, website changes, a website to read, and a private task's text to send out.
 
 Everything that waits for the administrator is on [Home](/use/home/), in the section **Needs you** ("Only a person can unblock these."). The number next to the Truchsess logo in the top bar (on a phone, next to **Home**) counts what waits. You can also decide in the task's chat, on the run's card. There is no separate approvals page any more.
 
@@ -34,7 +36,12 @@ On **Home**:
 2. Read the title: what the agent wants to do.
 3. Press **Open in chat**. The run card opens in the task's chat, with everything your yes approves. Decide there, as below.
 
-Home decides in place only what it can show whole: an agent that wants to read a website, with every website listed. There you press **Allow** or **Refuse** on Home. Everything else opens its card in the chat: an action, a held write, a fact for the company memory, a hand-off.
+Home decides in place only what it can show whole:
+
+- an agent that wants to read a website, with every website listed: **Allow** or **Refuse**;
+- a [private task](/use/start-a-task/)'s text to send out, shown exactly: **Yes** ("Sent once, as shown.") or **Not now** ("Nothing was sent."). Only the task's own person sees and decides this item, members included. An administrator cannot say yes for them: "Only the person this private task is for can say yes to what it sends out."
+
+Everything else opens its card in the chat: a held write, a fact for the company memory, a hand-off. A card that would give someone's private content to an agent that reaches the internet ("... would go to an agent that reaches the internet") goes to the task's own person only.
 
 An approval with website changes shows **Review 1 change** (or **Review ... changes**): it opens the run card in its chat.
 
@@ -143,7 +150,7 @@ Older requests for a new product or another agent, made with the request forms o
 ## What you see afterwards
 
 - **Approve**: the agent continues with exactly what the card showed. Under **More**, the run card lists the decision with your name and the time, for example "Approved by Anna · 15:52".
-- **Refuse**: for a protected action, the run fails with "Refused by ...: ...". For a held write, nothing is written and the run goes on.
+- **Refuse**: for a held write, nothing is written and the run goes on; for a held hand-off, nothing starts. **Not now** on a private task's text sends nothing: "Nothing was sent."
 - **Accept**: the run shows "Finished" and "Result accepted" with your name. A member now sees the result and the files.
 - **Send back**: the card shows "Sent back for one rework turn" with your name and note, and the run works again.
 - A decided item leaves **Needs you**, and the number next to **Home** goes down by one.
@@ -161,7 +168,7 @@ A check holds the result, not what the agent already did. Files in its workspace
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
 | **Approve** | The agent does the action, or the held write is written. | You agree with exactly what is shown. | No. |
-| **Refuse** | Nothing is done. A refused protected action fails the run. | You do not agree, or the description is unclear. | No. Start a new task. |
+| **Refuse** | Nothing is done: a held write writes nothing, a held hand-off starts nothing. | You do not agree, or the description is unclear. | No. Start a new task. |
 | **Accept** | Releases the held result. | The result is right. | No. |
 | **Send back** | One rework turn with your note. | The result needs a change. Once per run. | No. |
 | **Allow** (a member's ask) | The member gets the agent, or the agent gets the permission. | The ask is needed. | Yes: change **Who may use it** on the agent's card, or the permission on the agent's page. |
