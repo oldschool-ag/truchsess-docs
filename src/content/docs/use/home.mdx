@@ -78,7 +78,7 @@ Home always loads: an item that cannot be shown reads "This item could not be sh
 
 - **Meetings** from your calendars: "From your calendar. Nothing prepared.", or the briefing an agent prepared, with a link to open it. **Join the meeting** opens an online meeting.
 - **Tasks** an agent found for you. A tag says "Due today" or "Overdue ... days". Each task has **Done** and **Hide**.
-- **Mail**: drafts the agents wrote (tag **Drafts**, link **Open Drafts**), follow-ups (tag **Follow-up**, link **Open draft**) and warnings about suspicious mail (tag **Warning**, red): "Do not open the link. Delete it in your mailbox." Each mail item has **Hide**. With several mailboxes, an item shows the address the mail came to. Agents only read mail and write drafts; they never send. See [Connect your company mailbox](/use/email/).
+- **Mail**: drafts the agents wrote (tag **Drafts**, link **Open the drafts**), follow-ups (tag **Follow-up**, link **Open draft**) and warnings about suspicious mail (tag **Warning**, red): "Do not open the link. Delete it in your mailbox." Each mail item has **Hide**. With several mailboxes, an item shows the address the mail came to. Agents only read mail and write drafts; they never send. See [Connect your company mailbox](/use/email/).
 - On your own items from an agent, **Teach the agent** lets you write how the agent should work next time. See [What Truchsess has learned](/use/what-truchsess-learned/).
 
 ### Overdue
@@ -142,8 +142,10 @@ Tasks have **Done** and **Hide**; mail items have **Hide**; meetings have neithe
 ### Open a draft or a mail
 
 1. In **Today**, press the mail row to open it.
-2. Press **Open Drafts** (a drafts item) or **Open draft** (a follow-up). Your webmail opens in a new tab, at your Drafts folder.
-3. Read the draft and send it yourself from your mailbox, or delete it.
+2. Press **Open the drafts** (a drafts item) or **Open draft** (a follow-up). The task opens in Truchsess, with the drafts as cards under the answer.
+3. Read the draft, change it with **Edit** if you like, press **Copy**, and send it yourself from your mail app. **Not now** sets it aside. See [Your drafts](/agents/company-mail/#your-drafts).
+
+An item from before release 2026.12.11-99ea4b8 still says **Open Drafts**: its drafts are in your mailbox, and the link opens your Drafts folder in your webmail, in a new tab.
 
 For a warning, press **Why ... thinks so** to read the agent's reason in the item. Do not open the link in that mail; delete the mail in your mailbox.
 
@@ -192,7 +194,7 @@ When every step is done, the section disappears. A new box gets the guided first
 | "Could not load your Home: ..." | Reload the page. If it stays, see [Report a problem](/use/report-a-problem/). |
 | "Could not load this. The box's run service did not answer; try again in a minute." | Wait a minute. The other parts of Home still work. |
 | "Could not load your mail items. The box cannot reach your mailbox." | Open **Connections** and connect your mailbox again. |
-| "Your administrator has not set the webmail address for ... yet." instead of **Open Drafts** | Ask your administrator to enter the Drafts folder address (see [Company mail](/admin/company-mail/)). Until then, open your Drafts in your mail app. |
+| "Your administrator has not set the webmail address for ... yet." instead of **Open Drafts** on an older item | Open your Drafts in your mail app. Or ask your administrator to enter the Drafts folder address (see [Company mail](/admin/company-mail/)). |
 | "... · private" and "Open it in your own mail app." | The mail is in your private mailbox. Open it in your own mail app. |
 | A routine failed, or a task nobody started. | Administrators see a line at the top of Home with **Open the task**. The run history is in **Settings** › **Advanced** › **Activity and audit trail**, filter **Failed or cancelled** or **Routines**. See [Follow a run](/use/follow-a-run/#in-the-run-history-administrators). |
 | You cannot find **Hide** on a **Needs you** item | Decide it: it leaves Home once decided. |
