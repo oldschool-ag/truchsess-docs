@@ -110,22 +110,23 @@ The run card also shows each notice under **More**, as "Told you after: ...".
 
 ### Grant a standing approval
 
-A [standing approval](/start/glossary/#standing-approval) lets one installed agent do one protected action without asking, up to a limit. It is a setting for experts: **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+A [standing approval](/start/glossary/#standing-approval) lets one installed agent do one protected action without asking, up to a limit. It is set on the agent's own settings page.
 
-1. Open **Settings** › **Advanced** › **Agent rules**, panel **Grant a standing approval**.
-2. Choose the **Agent** (the installed agent).
-3. Choose the **Action**: **Publish**, **Send messages outside**, **Spend money** or **Chain actions**.
-4. Enter the **Limit per calendar month**: a number of times, or an amount for **Spend money**.
-5. Choose **Expires on**. The box suggests three months from today.
-6. Optional: write a **Note (optional)**.
-7. Press **Grant**.
+1. Open **Team**, press the agent's card, then **Settings for this agent**.
+2. Find the part **Allowed without asking**. It lists the agent's standing approvals, or says, for example, "Penn asks first every time."
+3. Open **Allow one more action without asking**.
+4. Choose the **Action**: **Publish**, **Send messages outside**, **Spend money** or **Chain actions**.
+5. Enter the **Limit per calendar month (times)**, or for **Spend money** the **Limit per calendar month (CHF, whole amount)**.
+6. Choose **Expires on**. The box suggests three months from today.
+7. Optional: write a **Note (optional)**.
+8. Press **Grant**.
 
-"Using credentials and deploying always ask, with a reason": they have no standing approval. An agent whose action you raised to "Always asks, with a reason" is not covered by a standing approval either.
+"Using stored passwords or keys and deploying always ask, with a reason; a yes given here never covers them." An agent whose action is at "Always asks, with a reason" is not covered by a standing approval either.
 
 ### Revoke a standing approval
 
-1. In **Settings** › **Advanced** › **Agent rules**, table **Standing approvals**, press **Revoke**.
-2. Press **Confirm revoke**. "Revocation takes effect immediately."
+1. On the agent's settings page, part **Allowed without asking**, press **Revoke** on the approval.
+2. The box asks "Revoke it? ... asks again from now on." Press **Confirm revoke**. It takes effect at once.
 
 ### Decide what a member asks for
 
@@ -138,7 +139,7 @@ A member asks for an agent with **Add this agent** on its card, under **More age
 | "... asks: ..." (something a task needs) | **Accept** takes you to what is needed, for example the store. **Not now** tells the member. |
 | "... asks: ... is paused, budget used up" | **Open The AI and costs** opens **Settings** › **The AI and costs**. **Not now** keeps the budget as it is. |
 
-Older requests for a new product or another agent, made with the request forms of earlier versions, also show on Home with **Allow** and **Refuse**. They are listed in **Settings** › **Advanced** › **Activity and audit trail**, panel **Requests**: on a pending request press **Approve** or **Deny**, keep or change the reason, then **Confirm approve** or **Confirm deny** within 10 seconds.
+Older requests for a new product or another agent, made with the request forms of earlier versions, also show on **Home**. No page in this release decides them: add the product yourself under **Settings** › **Your company**, or ask the member to press **Add this agent** on the agent's card.
 
 ## What you see afterwards
 
@@ -148,7 +149,7 @@ Older requests for a new product or another agent, made with the request forms o
 - **Send back**: the card shows "Sent back for one rework turn" with your name and note, and the run works again.
 - A decided item leaves **Needs you**, and the number next to **Home** goes down by one.
 - An action covered by a standing approval shows "covered by a standing approval" and does not wait.
-- **Standing approvals** lists each grant with **Agent**, **Action**, **Limit**, **Used**, **Expires**, **Granted by** and **Status**. A grant for an action that always asks shows "not used: this action always asks".
+- **Allowed without asking** on the agent's settings page lists each grant: the action, the limit, until when, and how much is used. A grant for an action that always asks says "Not used: this action always asks".
 
 ## Checks
 
@@ -171,7 +172,7 @@ A check holds the result, not what the agent already did. Files in its workspace
 A standing approval covers one installed agent. A second install of the same package needs its own standing approval.
 
 <NotYet>
-Members and product owners cannot decide approvals or checks, and the box sends no e-mail or chat message when something waits: the administrator looks at **Home** and the number next to the logo (on a phone, next to **Home**).
+Members and product owners cannot decide approvals or checks (a member decides only when an agent wants to read a website for the member's own task), and the box sends no e-mail or chat message when something waits: the administrator looks at **Home** and the number next to the logo (on a phone, next to **Home**).
 </NotYet>
 
 ## Related pages

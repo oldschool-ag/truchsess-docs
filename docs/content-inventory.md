@@ -479,20 +479,21 @@ its card, #141), G19 (store installs update, #85 and #134), G22 (updates at nigh
 part 7a: G37 to G40 (mail and calendars). Closed in docs part 7b: G34 and G35 (the box activates
 with the code from the card and gets its starter credit in the guided first setup, #143 and #147).
 Closed in docs part 7c: G25 (PDF, Word, Excel, PowerPoint and pictures as Chat attachments, #164;
-an agent still cannot see pictures, which /use/attach-files/ says). Added in docs part 10 (section 24e): G42
+in release 99ea4b8 an agent sees pictures when its AI does, and zips of files are taken too). Added in docs part 10 (section 24e): G42
 (MEM4 not active in the release) and G43 (the SSH switch does not say yet what support can read).
+Changed in docs part 14 (section 24k): G7, G14, G30, G31. Added: G65 to G69.
 
 | # | Area | Gap | Workaround today | Who to ask |
 | --- | --- | --- | --- | --- |
 | G3 | Accounts and roles | Making a member an administrator, or an administrator a member, after they were added. | Remove the person and add them again with the other role. | Support. |
 | G6 | Accounts and roles | See other people's runs as a member, or share a run. | Members see own runs only. Share the result file or text another way. | Administrator (sees all runs). |
 | G11 | Knowledge, workboard and products | See, search or edit a product's documents in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). The company memory is searched and its facts deleted under Settings > Your company > What the box knows. | Administrator. |
-| G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only an administrator decides. | Administrator. |
+| G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only an administrator decides. One exception: when an agent wants to read a website for a member's own task, that member decides. | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
 | G15 | Knowledge, workboard and products | Withdraw a request. | Ask the administrator to answer it with Not now on Home. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
 | G16 | Knowledge, workboard and products | Decide a product or agent request that a member sent with an older version (Home shows it with Open the request). | The administrator adds the product under Settings › Your company, or the member presses Add this agent on the agent's card. | Administrator. |
-| G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit", and the update log (Settings > Advanced > For support, Update log, Details); send them with a description to support. | Support. |
+| G14 | The box | Report a problem to support from the portal. | Ask Truchsess first. Then collect the task's Details (Settings › Advanced › Activity, part Tasks), the update log (Settings › Advanced › For support, Update log, Details) or Copy logs in the installer, and send them with a description to support. | Support. |
 | G17 | Agents and the store | A second copy of a store agent when the store does not sell copies. | When the store sells copies, the agent's settings offer Add another copy. Otherwise a signed package file can be installed several times. | Support. |
 | G18 | Agents and the store | Roll back an agent to an earlier version. | Not offered. Uninstall and install the earlier signed file (the workspace is lost). | Support. |
 | G20 | Agents and the store | Leave the store (undo enrolment). | Not offered in the portal. Cancel every subscription. | Support. |
@@ -503,8 +504,8 @@ an agent still cannot see pictures, which /use/attach-files/ says). Added in doc
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
 | G28 | Agents and the store | Change the company rules (owner policy) for every agent at once. | On each agent's settings page (Team, its card, Settings for this agent), press "Allow for" the agent on the line it needs, or "Remove" to take it back. Install answers change with "Change". | Administrator. |
 | G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
-| G30 | The box | A language other than English in the portal. | None. | Support. |
-| G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
+| G30 | The box | A language other than German or English, or every screen in German. | Choose Deutsch or English under Your account. Some screens stay in English. | Support. |
+| G31 | The box | Check the certificate fingerprint before the first account exists (the box's screen and the first page do not show it). | Do the first setup only on your own office network, and compare the fingerprint on the Sign in screen afterwards. The administrator also finds it under Settings › Advanced › For support, part Remote access for support (SSH). | Support. |
 | G32 | Approvals and autonomy | Change an autonomy level, for every agent or for one agent. | Every kind of action keeps its default level. To let one agent publish, send messages outside, spend money or chain actions without asking, grant a standing approval on its settings page (Allowed without asking). | Administrator. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions tell you after; their level cannot be changed. To approve each change, do not give the agent a repository and ask it to describe the change in its answer. | Administrator. |
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
@@ -525,6 +526,11 @@ an agent still cannot see pictures, which /use/attach-files/ says). Added in doc
 | G62 | Customers | Website facts for a company outside Switzerland. | The box reads only the Swiss commercial register. Add what you know as a note on the company's page. | Administrator. |
 | G63 | Customers | Messages from customers on WhatsApp, and a company WhatsApp number. | Not available yet. Tell Penn how the conversation went. | Support. |
 | G64 | Mail and calendars | Penn puts its drafts into your mailbox's Drafts folder. | Not any more: drafts wait in Truchsess, on the task. Copy one into a reply in your mail app. | Administrator. |
+| G65 | Getting help | Switch the AI of Ask Truchsess off or on. | No page has this switch in this release: Ask Truchsess is on for everyone. Ask support when your company does not want it. | Support. |
+| G66 | Tasks | Switch voice input (Tap to talk) off or on for the whole box. | No page has this switch in this release: voice input stays as it is, on for a new box. Ask support. | Support. |
+| G67 | Tasks | Switch work on a schedule off or on for the whole box, or change how often agents may work on their own. | A new box allows routines at most every 15 minutes. Each person switches their own routine, for example Penn's new-mail check, on or off on the agent's card. | Support. |
+| G68 | Mail and calendars | Truchsess learns from the mails you send from a Microsoft 365 or Google mailbox. | It learns only with a mailbox connected by IMAP. Use Teach the agent on the task instead. | Administrator. |
+| G69 | Getting help | Send a request for something the box cannot do to the team that builds Truchsess. | Ask for it to be built in Ask Truchsess saves the request in My requests, on the box only. Write to support what you need. | Support. |
 
 ## 16. Workers (store functions)
 
@@ -2271,3 +2277,50 @@ Notes from the box's code, not changed in the pages:
   Settings > Updates and safety copies or Home in this release; the pages do not quote them.
 - `/use/home.mdx` does not describe the item "This box's hardware changed" yet, nor the tag "Update" on an
   agent's version that asks for more.
+
+## 24k. Docs part 14: Getting help and Not possible yet
+
+Checked against release **2026.12.11-99ea4b8** (truchsess master `99ea4b8`). Pages: `/use/ask-truchsess/`,
+`/agents/truchsess/`, `/use/report-a-problem/`, `/troubleshooting/`, `/use/home/`, `/admin/remote-access/`,
+`/setup/first-run/`, `/setup/unbox-and-connect/`, `/use/what-truchsess-learned/`, `/start/member/`,
+`/use/approvals-and-checks/`, `/start/glossary/`, `/use/start-a-task/`, `/use/knowledge/`,
+`/use/phone-and-voice/`, `/agents/company-mail/`, and the gap table in section 15.
+
+- **Ask Truchsess** (the panel from the top bar): "Questions about this box, its settings and its tasks.
+  Truchsess answers from what the box knows and changes nothing by itself."; New conversation, Earlier
+  conversations, My requests, Delete with Undo, the cards "Truchsess asks first" and "Shall I do it?", and
+  "Ask for it to be built" (the request stays on the box: G69). A member's question about an administrator
+  topic gets the refusal with a text to copy.
+- **Truchsess's chat**: "Truchsess · included in your box"; the fix buttons (Restart the box, Try again,
+  Show why, Raise the limit), a member's request card for the administrator, Undo, and the owner's tick
+  "Truchsess asks me first before protected changes ...". Truchsess is "it" everywhere.
+- **Getting help**: the update log is under Settings › Advanced › For support, Update log, Details; a task's
+  steps under Settings › Advanced › Activity, part Tasks, Details. Old Advanced places (Box, Agents,
+  Connections, Knowledge, Agent rules, Activity and audit trail) are mapped to the six topics on every page
+  of this part.
+- **Home**: the item "This box's hardware changed" (administrator and each person), the Paused line, and the
+  yellow tag Update for an agent version that asks for more (closes the note at the end of section 24h).
+  Home's Update now: "Checking for updates…", then "The box is up to date." or Settings › Updates and safety
+  copies.
+- **Remote access**: Update now, Cancel update, Install updates automatically and Restart the box work
+  remotely; Go back to the version before is office only ("For safety, rolling back works only in the office.").
+- **Learning from drafts**: the draft waits in Truchsess; the box compares it with the reply you send in the
+  same thread within 7 days (IMAP mailboxes only: G68).
+- **Standing approvals**: on the agent's settings page, part "Allowed without asking".
+
+Gaps: G7 (a member decides website reads for their own tasks), G14 (new workaround with Ask Truchsess,
+Activity and the update log), G30 (Deutsch and English exist under Your account; some screens stay in
+English) and G31 (the console shows no fingerprint; compare it on Sign in) rewritten. Added G65 (Ask
+Truchsess switch), G66 (voice input switch), G67 (work on a schedule for the whole box), G68 (learning from
+Microsoft 365 or Google mail), G69 (requests reach nobody outside the box). G41, G70 and G71 belong to docs
+part 12.
+
+Notes from the box's code, not changed in the pages:
+- The old Advanced parts (Agent rules, Agents, Connections, Knowledge, Box, Support, Requests) are in a hidden
+  holder (`advancedOld`). Their switches (Ask Truchsess answers with AI, Voice input, Agents may work on a
+  schedule) are on no page: G65 to G67.
+- "Truchsess is switched off on this box, so he cannot answer. ..." (HELP_OFF_TEXT) says "he" and names
+  Settings > Advanced > Box. The pages do not quote it.
+- Some box lines still name old places, for example "... under Settings > Advanced > Connections." and
+  "Settings > Advanced > AI". The pages quote them as the box shows them and say where the place is now.
+- The remote note "Home, Chat and Agents" on the remote address names the old menu; the page quotes it.
