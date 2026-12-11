@@ -1,6 +1,6 @@
 ---
 title: Autonomy levels
-description: The five levels, the default for each kind of action, raising a level, and standing approvals.
+description: The five levels, the default for each kind of action, and what an agent may do without asking.
 ---
 import NotYet from '~/components/NotYet.astro';
 
@@ -8,8 +8,8 @@ An [autonomy level](/start/glossary/#autonomy-level) says how much an agent does
 
 ## Who can do this
 
-- The administrator sees and raises the levels.
-- Members see the level of their runs on the run card, and "Waiting for the owner's check" when a result is held.
+- The administrator lets an agent do a protected action without asking, on the agent's settings page.
+- Everyone sees the level of their tasks on the task's card.
 
 ## What you need
 
@@ -17,108 +17,100 @@ At least one agent is installed. See [First agent](/setup/first-agent/).
 
 ## The five levels
 
-Each level is shown as a colored label on run cards, approval cards and in the panel **Autonomy levels**.
+Each level is shown as a colored label on a task's card and on approval cards.
 
 | Level | Color | What happens |
 | --- | --- | --- |
 | **Runs on its own** | green | It runs and is recorded. |
-| **Tells you after** | blue | It runs. Afterwards you get a notice: on the run card ("Told you after: ...") and on **Home** › **Recent results**. |
-| **Waits for your check** | yellow | The run finishes, but its result is held until you press **Accept**, or **Send back** with a note, on **Home** › **Needs you**. See [Checks](/use/approvals-and-checks/#checks). |
+| **Tells you after** | blue | It runs. Afterwards you get a notice: on the task's card ("Told you after: ...") and on **Team** › **Recent results**. |
+| **Waits for your check** | yellow | The task finishes, but its result is held until you press **Accept**, or **Send back** with a note, on **Home** › **Needs you**. See [Checks](/use/approvals-and-checks/#checks). |
 | **Asks you first** | orange | You approve before the action happens. |
-| **Always asks, with a reason** | red | You approve before the action, every time, and your decision needs a reason. A standing approval never covers it. |
+| **Always asks, with a reason** | red | You approve before the action, every time, and your decision needs a reason. A yes given under **Allowed without asking** never covers it. |
 
 ## The default for each kind of action
 
-Each kind of action starts at its default, the floor. You can raise it for one package (every install of that package). You can never set it below the floor.
+Each kind of action has its default level. The box applies it to every agent.
 
-| Kind of action (as the panel names it) | Default | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised |
-| Renders web pages in its sandbox | Runs on its own | cannot be raised |
-| Reads repositories | Runs on its own | cannot be raised |
-| Reads test results | Runs on its own | cannot be raised |
-| Reads company knowledge | Runs on its own | cannot be raised |
-| Reads the workboard | Runs on its own | cannot be raised |
-| Hands work to other packages | Runs on its own | Tells you after, Waits for your check, Asks you first, Always asks, with a reason |
-| Writes company knowledge | Tells you after | Waits for your check, Asks you first, Always asks, with a reason |
-| Changes the workboard | Tells you after | Waits for your check, Asks you first, Always asks, with a reason |
-| Comments on and reviews pull requests | Tells you after | Waits for your check |
-| Creates and updates issues | Tells you after | Waits for your check |
-| Pushes its own branches and opens pull requests | Tells you after | Waits for your check |
-| Reads the company mailbox of the person who gives the task | Runs on its own | cannot be raised |
-| Writes drafts in that mailbox (never sends) | Tells you after | cannot be raised |
-| Reads the calendars of the person who gives the task (never changes them) | Runs on its own | cannot be raised |
-| Publishes | Asks you first | Always asks, with a reason |
-| Sends messages outside the box | Asks you first | Always asks, with a reason |
-| Chains further actions | Asks you first | Always asks, with a reason |
-| Spends money (within its limit) | Asks you first | Always asks, with a reason |
-| Uses credentials | Always asks, with a reason | cannot be raised |
-| Deploys | Always asks, with a reason | cannot be raised |
+| Kind of action | Level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Renders web pages in its sandbox | Runs on its own |
+| Reads repositories | Runs on its own |
+| Reads test results | Runs on its own |
+| Reads company knowledge | Runs on its own |
+| Reads the workboard | Runs on its own |
+| Hands work to other packages | Runs on its own |
+| Writes company knowledge | Tells you after |
+| Changes the workboard | Tells you after |
+| Comments on and reviews pull requests | Tells you after |
+| Creates and updates issues | Tells you after |
+| Pushes its own branches and opens pull requests | Tells you after |
+| Reads your mailboxes (company and private) when you give it a task | Runs on its own |
+| Writes mail drafts in Truchsess (never sends) | Tells you after |
+| Reads the calendars of the person who gives the task (never changes them) | Runs on its own |
+| Publishes | Asks you first |
+| Sends messages outside the box | Asks you first |
+| Chains further actions | Asks you first |
+| Spends money (within its limit) | Asks you first |
+| Uses credentials | Always asks, with a reason |
+| Deploys | Always asks, with a reason |
 
-The panel lists only the kinds of action an agent actually has permission for.
+A mail draft never reaches a mailbox. It waits in Truchsess, on the task, for the person who gave the task.
 
-Some things are stronger than any level: spending above the agent's per-action limit is refused outright, and no agent can ever merge on GitHub.
+Some things are stronger than any level: spending above the agent's per-action limit is refused outright, and no agent can merge on GitHub by itself. A merge inside an approved plan is done by the box: see [Product rules](/admin/product-rules/#merges-inside-an-approved-plan).
 
 ## Steps
 
-### Raise a level
+### Allowed without asking
 
-1. Open **Settings** › **Advanced** › **Agent rules**. Advanced is the link **Advanced (for experts)** at the bottom of **Settings**.
-2. Go to the panel **Autonomy levels**. Each installed package has its own table, headed by the names of its agents: **What it does**, **Now**, **Level**, **Floor**.
-3. In the row you want to change, open the menu in the column **Level** and choose the new level. A row that shows "Fixed" cannot be changed.
-4. Press **Save levels** under that package.
+You can let one agent do one protected action without asking, within a monthly limit and until a date. This moves "Asks you first" to "Runs on its own" for that agent and that action.
 
-The box shows "Saved for" the package, with each change. The column **Now** shows the new level.
+1. Open **Team**, click the agent's card and press **Settings for this agent**.
+2. Go to the part **Allowed without asking**. It lists what the agent may already do without asking, or says "... asks first every time."
+3. Open **Allow one more action without asking**.
+4. Choose the **Action**: **Publish**, **Send messages outside**, **Spend money** or **Chain actions**.
+5. Enter the **Limit per calendar month (times)**. For **Spend money** it is an amount, for example "Limit per calendar month (CHF, whole amount)".
+6. Choose **Expires on**. The box suggests three months from today. A **Note (optional)** is kept with it.
+7. Press **Grant**.
 
-A level belongs to the package: every install of the same package gets the same levels.
+Over the limit, after the expiry, or after **Revoke**, the agent asks again. "Using stored passwords or keys and deploying always ask, with a reason; a yes given here never covers them." A grant for them made in an earlier release shows "Not used: this action always asks".
 
-### Go back to the default
+**Levels** on a running install, under **Its installs and subscription**, opens this same part.
 
-Choose the floor (the level in the column **Floor**) in the same menu and press **Save levels**.
+### Revoke it
 
-### Let an agent do one action without asking
-
-A standing approval moves "Asks you first" to "Runs on its own" for one agent and one action, within a monthly limit and until a date.
-
-1. Open **Settings** › **Advanced** › **Agent rules**, panel **Grant a standing approval**.
-2. Choose the **Agent**, the **Action** (**Publish**, **Send messages outside**, **Spend money** or **Chain actions**), the **Limit per calendar month (times)** and **Expires on**. A **Note (optional)** is kept with it.
-3. Press **Grant**.
-
-The panel **Standing approvals** below lists every grant, with **Revoke**. The agent's card on **Team** shows its own under **Allowed without asking** (read only). Over the limit, after the expiry, or after **Revoke**, the agent asks again. **Uses credentials** and **Deploys** always ask, so they cannot get a standing approval. A grant for them made in an earlier release shows "not used: this action always asks".
+1. In the part **Allowed without asking**, press **Revoke** next to the grant.
+2. Confirm: "Revoke it? ... asks again from now on."
 
 ### Make an agent do less
 
-- Raise a level, as above.
-- Or remove the permission in **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**, and press **Save policy**. This affects agents installed afterwards. For an installed agent, open **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, press **Change** on the agent, clear an optional install answer and press **Save and apply**, or uninstall it and install it again.
+- Press **Revoke** on what it may do without asking.
+- Press **Remove** on a line under "What ... may do" that you allowed for this agent alone. See [What an agent may do](/admin/packages/#what-an-agent-may-do).
+- Or open its install under **Its installs and subscription**, press **Change**, clear an optional install answer and press **Save and apply**. Or uninstall it.
 
 ## What you see afterwards
 
-- Each run card shows the highest level the run reached, as a colored label.
-- At "Tells you after": "Told you after: ..." on the run card, and a "Told you after" line on **Home** › **Recent results**. Press **Mark as seen** when you have read it.
-- At "Waits for your check": "Waiting for your check" on the run card, and a check on **Home** › **Needs you** with **Accept** and **Send back**.
+- Each task's card shows the highest level the task reached, as a colored label.
+- At "Tells you after": "Told you after: ..." on the task's card, and the tag **Told you after** on **Team** › **Recent results** for administrators. Press **Mark as seen** when you have read it. See [Read notices](/use/approvals-and-checks/#read-notices).
+- At "Waits for your check": "Waiting for your check" on the task's card, and a check on **Home** › **Needs you** with **Accept** and **Send back**.
 - At "Asks you first" or "Always asks, with a reason": an approval card with the level label in the chat, and an approval on **Home** › **Needs you**. A decision that needs a reason is made in the chat.
-- The audit trail of each run records each held result, each check decision, each approval decision and each level change.
+- **Settings** › **Advanced** › **Activity** records each held result, each check decision and each approval decision.
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Tells you after** | The agent acts, and you read a notice afterwards. | You trust it, but want to know. | Yes: choose the floor again. |
-| **Waits for your check** | You read every result before others see it. | A new agent, or important results. | Yes. |
-| **Asks you first** (knowledge and workboard writes) | Nothing is written before you approve. | Sensitive documents or boards. | Yes. |
-| **Always asks, with a reason** | Every time, with a reason in the audit trail. | The most sensitive actions. | Yes. |
-| Standing approval | One protected action without asking, within a limit. | A repeated action you trust. | Yes: **Revoke**. |
+| **Grant** under **Allowed without asking** | One protected action without asking, within a limit and until a date. | A repeated action you trust. | Yes: **Revoke**. |
+| **Revoke** | The agent asks again from now on. | You no longer want it to act alone. | Yes: **Grant** again. |
 
-Raising "Writes files in its own workspace" to "Waits for your check" holds every result of that agent, because every run writes its result file. Raising a repository action to "Waits for your check" also holds every run of that agent.
-
-A check holds the result, not what the agent already did: a pushed branch, a comment, an issue, a knowledge revision or a workboard change stays. To stop such writes before they happen, use "Asks you first" for knowledge and workboard writes, or remove the repository permission.
+A check holds the result, not what the agent already did: a pushed branch, a comment, an issue, a knowledge revision or a workboard change stays.
 
 For "Hands work to other packages": at "Tells you after" you get a notice each time work is handed over; at "Waits for your check" the result of a task that handed work over waits for your check; at "Asks you first" or "Always asks, with a reason" nothing is handed over before you approve. See [Hand-offs between agents](/use/follow-a-run/#hand-offs-between-agents).
 
 <NotYet>
-You cannot set a level for one install only (a level applies to every install of the package), lower a level below its floor, or make a repository action ask before it happens. To approve each repository change, remove the repository permission and ask the agent to describe the change in its answer.
+You cannot raise or lower a level in the portal, set a level for one install only, or make a repository action ask before it happens. Workarounds: to approve each step yourself, keep the default levels and use the approvals on **Home**; to stop an agent from acting alone, **Revoke** it under **Allowed without asking**; to approve each repository change, remove the repository permission and ask the agent to describe the change in its answer.
 </NotYet>
 
 ## Related pages

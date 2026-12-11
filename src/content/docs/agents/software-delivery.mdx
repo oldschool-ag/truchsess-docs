@@ -18,15 +18,15 @@ Six agents for the way code gets delivered with a coding tool: one writes the is
 ## What you need
 
 - The box is connected to the store and the function is subscribed. See [Store](/admin/store/).
-- In **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**, allow the permissions marked "Tick it" or with a value below. A new box already allows several of them. Permissions with an install question are allowed by your answer. See [Owner policy](/admin/packages/#owner-policy). **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-- GitHub must be connected in **Settings** › **Advanced** › **Connections** and list the repository. See [Connections](/setup/connections/).
+- The permissions in the tables below. The column "On a new box" says which ones a new box allows, which ones your install answer allows, and which ones you allow for the agent after the install: on its settings page, press **Allow for** and the agent's name on the line under "What ... may do". See [What an agent may do](/admin/packages/#what-an-agent-may-do).
+- GitHub must be connected and list the repository. The install's repository question offers **Connect GitHub** when it is not. See [Connections](/setup/connections/).
 
 Facts on this page come from the packages' published definitions (checked on 8 October 2026). Your box shows the same facts on the function's card in **Team** › **Store**, under "What it may do".
 
 ## One Bob per product
 
 - **Its own name.** When you install Bob, give it a name or keep the proposal, for example "Bob (Catering)". Its roles carry the name before their role, for example "Bob (Catering) - QA Reviewer". You can rename it later on its card: see [Name and rename an agent](/admin/packages/#name-and-rename-an-agent).
-- **A second Bob for a second product.** One Bob works for one product. For another product, press **Add another copy** on Bob's card: the lead and its six roles come together, at the function's price again. Each Bob reaches only its own repositories and hands work only to its own roles. See [A second Bob](/admin/packages/#a-second-bob-for-a-second-product).
+- **A second Bob for a second product.** One Bob works for one product. For another product, press **Add another copy** on Bob's settings page (or on the function's card in the **Store**): the lead and its six roles come together, at the function's price again. Each Bob reaches only its own repositories and hands work only to its own roles. See [A second Bob](/admin/packages/#a-second-bob-for-a-second-product).
 - **One GitHub organization.** All repositories of one Bob are in one GitHub organization. A product in another organization needs that organization connected first: see [Several GitHub organizations](/admin/connections/#several-github-organizations).
 - **The product's own rules.** If the product has a playbook (an `AGENTS.md` or a `SKILL.md`), every task of its Bob starts with it. The QA Reviewer, the Security Reviewer and the Merge Gate can be held to review only on an AI model of another company than the coding tool's. See [A product's own rules](/admin/product-rules/).
 
@@ -42,16 +42,16 @@ Turns a request into one GitHub issue that a coding tool can carry out: goal, co
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
 | Read one repository | *For which repository does it write issues?* | Allowed by your answer |
 | Create and update issues in one repository | *For which repository does it write issues?* | Allowed by your answer |
 | Read one product's knowledge | *Which product's knowledge may it read for context?* (optional) | Allowed by your answer |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -60,16 +60,16 @@ Turns a request into one GitHub issue that a coding tool can carry out: goal, co
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Creates and updates issues | Tells you after | Waits for your check |
-| Reads company knowledge | Runs on its own | cannot be raised (Fixed) |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Reads repositories | Runs on its own |
+| Creates and updates issues | Tells you after |
+| Reads company knowledge | Runs on its own |
 
 ### Bob - Instructions Keeper
 
@@ -79,14 +79,14 @@ Keeps the repository's instruction files for coding tools correct and short: che
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
 | Push its own branches and open pull requests on one repository, never merges (includes read) | *Which repository's coding-tool instructions does it keep?* | Allowed by your answer |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -94,14 +94,14 @@ Keeps the repository's instruction files for coding tools correct and short: che
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Pushes its own branches and opens pull requests | Tells you after | Waits for your check |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Pushes its own branches and opens pull requests | Tells you after |
 
 ### Bob - QA Reviewer
 
@@ -111,18 +111,18 @@ Gives an independent verdict that can be repeated on one pull request at one com
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
-| Open web pages and take screenshots with its own browser (needs its own tools and the allowed addresses) | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
+| Open web pages and take screenshots with its own browser (needs its own tools and the allowed addresses) | None | Allowed |
 | Read one repository | *Which repository's pull requests does it review?* | Allowed by your answer |
 | Read test results and logs in one repository | *Which repository's pull requests does it review?* | Allowed by your answer |
 | Comment on and review pull requests in one repository (never pushes, never approves, never merges; includes read) | *Which repository's pull requests does it review?* | Allowed by your answer |
 | Read one product's knowledge | *Which product's knowledge may it read for context?* (optional) | Allowed by your answer |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -131,18 +131,18 @@ Gives an independent verdict that can be repeated on one pull request at one com
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Renders web pages in its sandbox | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Reads test results | Runs on its own | cannot be raised (Fixed) |
-| Comments on and reviews pull requests | Tells you after | Waits for your check |
-| Reads company knowledge | Runs on its own | cannot be raised (Fixed) |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Renders web pages in its sandbox | Runs on its own |
+| Reads repositories | Runs on its own |
+| Reads test results | Runs on its own |
+| Comments on and reviews pull requests | Tells you after |
+| Reads company knowledge | Runs on its own |
 
 ### Bob - Security Reviewer
 
@@ -152,15 +152,15 @@ Gives an independent security verdict on one pull request at one commit: secrets
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
 | Read one repository | *Which repository's pull requests does it review for security?* | Allowed by your answer |
 | Comment on and review pull requests in one repository (never pushes, never approves, never merges; includes read) | *Which repository's pull requests does it review for security?* | Allowed by your answer |
-| Use one level of AI: **Frontier** (the strongest) | None | **Use one level of AI (cheap, standard or the strongest)**: choose `frontier` and press **Allow** |
+| Use one level of AI: **Frontier** (the strongest) | None | **Allow for** the agent |
 
 **Install questions**
 
@@ -168,15 +168,15 @@ Gives an independent security verdict on one pull request at one commit: secrets
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Comments on and reviews pull requests | Tells you after | Waits for your check |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Reads repositories | Runs on its own |
+| Comments on and reviews pull requests | Tells you after |
 
 ### Bob - CI Fixer
 
@@ -186,16 +186,16 @@ Finds out why the checks of one pull request fail: it separates infrastructure f
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
 | Read one repository | *Which repository's failing checks does it diagnose?* | Allowed by your answer |
 | Read test results and logs in one repository | *Which repository's failing checks does it diagnose?* | Allowed by your answer |
 | Comment on and review pull requests in one repository (never pushes, never approves, never merges; includes read) | *Which repository's failing checks does it diagnose?* | Allowed by your answer |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -203,16 +203,16 @@ Finds out why the checks of one pull request fail: it separates infrastructure f
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Reads test results | Runs on its own | cannot be raised (Fixed) |
-| Comments on and reviews pull requests | Tells you after | Waits for your check |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Reads repositories | Runs on its own |
+| Reads test results | Runs on its own |
+| Comments on and reviews pull requests | Tells you after |
 
 ### Bob - Merge Gate
 
@@ -220,20 +220,20 @@ Package id `faivr.agent.build-merge-gate`, version 1.2.0.
 
 Decides whether one pull request is ready for a person to merge (green checks, passed QA and security reviews on the current commit, scope that matches its issue) and drafts its release notes. It never merges.
 
-Coming with the Merge Gate's next store update: inside a plan an administrator approved, the box merges the plan's pull requests after a SHIP from another AI company on the reviewed commit and green checks. See [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan).
+Inside a plan an administrator approved, the box itself can merge the plan's pull requests after a SHIP from another AI company on the reviewed commit and green checks. Until the product's switch **Merge by itself** is on, the box only says "Would merge" and a person merges. See [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan).
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
 | Read one repository | *Which repository's pull requests does it gate?* | Allowed by your answer |
 | Read test results and logs in one repository | *Which repository's pull requests does it gate?* | Allowed by your answer |
 | Comment on and review pull requests in one repository (never pushes, never approves, never merges; includes read) | *Which repository's pull requests does it gate?* | Allowed by your answer |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -241,16 +241,16 @@ Coming with the Merge Gate's next store update: inside a plan an administrator a
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Reads test results | Runs on its own | cannot be raised (Fixed) |
-| Comments on and reviews pull requests | Tells you after | Waits for your check |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Reads repositories | Runs on its own |
+| Reads test results | Runs on its own |
+| Comments on and reviews pull requests | Tells you after |
 
 ## What every agent can never do
 
@@ -258,6 +258,8 @@ Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **
 - Reach hosts, repositories or products it was not given.
 - Merge on GitHub, push to the default branch, or create tags or releases.
 - Read a stored key or password.
+- Read private messages (mail, chats, customer records) and reach the internet: an agent does one or the other, never both.
+- Change the settings of the box's own assistant engine, or install add-ons to it.
 
 ## Example tasks
 

@@ -482,6 +482,9 @@ Closed in docs part 7c: G25 (PDF, Word, Excel, PowerPoint and pictures as Chat a
 in release 99ea4b8 an agent sees pictures when its AI does, and zips of files are taken too). Added in docs part 10 (section 24e): G42
 (MEM4 not active in the release) and G43 (the SSH switch does not say yet what support can read).
 Changed in docs part 14 (section 24k): G7, G14, G30, G31. Added: G65 to G69.
+an agent still cannot see pictures, which /use/attach-files/ says). Closed in docs part 16: G41 (the box
+merges the pull requests of an approved plan by itself, with dry runs and the switch Merge by itself, T151);
+pictures reach an agent whose AI sees pictures (IMG1).
 
 | # | Area | Gap | Workaround today | Who to ask |
 | --- | --- | --- | --- | --- |
@@ -503,11 +506,11 @@ Changed in docs part 14 (section 24k): G7, G14, G30, G31. Added: G65 to G69.
 | G26 | The box | Remote sign-in for secrets (passwords, keys, updates, knowledge import). | Do these in the office on the local address. | Administrator. |
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
 | G28 | Agents and the store | Change the company rules (owner policy) for every agent at once. | On each agent's settings page (Team, its card, Settings for this agent), press "Allow for" the agent on the line it needs, or "Remove" to take it back. Install answers change with "Change". | Administrator. |
-| G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
 | G30 | The box | A language other than German or English, or every screen in German. | Choose Deutsch or English under Your account. Some screens stay in English. | Support. |
 | G31 | The box | Check the certificate fingerprint before the first account exists (the box's screen and the first page do not show it). | Do the first setup only on your own office network, and compare the fingerprint on the Sign in screen afterwards. The administrator also finds it under Settings › Advanced › For support, part Remote access for support (SSH). | Support. |
 | G32 | Approvals and autonomy | Change an autonomy level, for every agent or for one agent. | Every kind of action keeps its default level. To let one agent publish, send messages outside, spend money or chain actions without asking, grant a standing approval on its settings page (Allowed without asking). | Administrator. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions tell you after; their level cannot be changed. To approve each change, do not give the agent a repository and ask it to describe the change in its answer. | Administrator. |
+| G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
@@ -515,7 +518,6 @@ Changed in docs part 14 (section 24k): G7, G14, G30, G31. Added: G65 to G69.
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G44 | AI and costs | Buy an AI top-up yourself that stays until it is used. | On Settings, The AI and costs, press "Ask for more credit", choose the amount and send the request. Truchsess answers on Home; you pay only when the credit is added. | Administrator. |
 | G45 | AI and costs | A budget for one agent or one member. | One monthly limit counts for the whole box. The rows of This month on Settings, The AI and costs show what each agent used. | Administrator. |
-| G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
 | G42 | Knowledge, workboard and products | Every agent of the built-in publisher searches the company memory as part of the box, without asking. | An agent searches the company memory only when its package asks for "Search the company memory" and the company rules or an administrator allow it. | Administrator. |
 | G43 | The box | The SSH switch for support says on the box that support can read everything while it is on, private tasks included. | Switch SSH on only for a call with support, and switch it off when the call ends. It switches itself off after 24 hours. | Administrator. |
 | G52 | Accounts and roles | Reset the password of the only administrator. | None in the portal. With a second administrator, support resets it over SSH after the second administrator switches SSH on under Settings › Advanced › For support. Add a second administrator in time. | Support. |
@@ -2324,3 +2326,56 @@ Notes from the box's code, not changed in the pages:
 - Some box lines still name old places, for example "... under Settings > Advanced > Connections." and
   "Settings > Advanced > AI". The pages quote them as the box shows them and say where the place is now.
 - The remote note "Home, Chat and Agents" on the remote address names the old menu; the page quotes it.
+## 24j. Docs part 16: Agents, store and hand-offs
+
+Checked against release 2026.12.11-99ea4b8 (code at `99ea4b8`): the portal's agent panel and the
+agent's own settings page (RD4a, T135), the Store (T99, T106, CP1, T129, T135 F275), the agent
+states (H11, SEP1), routines (SUP1, UXW2), plans (T130, T135 8e and 8h), product rules and the
+Merge Gate's dry mode (T131, T151), websites (T59, review P2-5, YC1), files in a chat (T123, IMG1,
+ZIP1), the activity record (T135 6f, PRIV1) and mail drafts in Truchsess (SD1a).
+
+Pages changed: `/admin/packages/`, `/admin/store/`, `/admin/autonomy-levels/`,
+`/admin/product-rules/`, `/agents/` and the eight function pages (not Company mail and Truchsess),
+`/use/plans/`, `/use/workboard/`, `/use/websites/`, `/use/attach-files/`, `/use/follow-a-run/`,
+`/use/agent-needs-something/`, `/setup/first-agent/`.
+
+What changed in the box, as the pages now say it:
+- **Agent settings.** The agent's card on Team opens its panel (Start a chat, Now, Routines, Recent
+  tasks, Your connections it uses, How it works with you, Its AI, Remove from my agents). An
+  administrator opens **Settings for this agent**: Version and update, What it may do, Owner rules,
+  Allowed without asking, Subscription and AI (Its installs and subscription), Who may use it,
+  Websites, Connections it uses, Its install answers, Name, Another copy, Uninstall.
+- **Old Advanced panels are gone.** Settings > Advanced > Agents and Agent rules no longer show; the
+  Owner policy, Autonomy levels, Agents may work on a schedule, Grant a standing approval, Store
+  connection (Refresh catalog) and Installed agents in detail panels are hidden. Standing approvals
+  are now "Allowed without asking" on the agent's settings page; files and publishers are in
+  Settings > Advanced > Agents from files; keys in Your own AI > Keys for installed agents.
+- **Updates.** No Update button on an agent or a Store card: a store agent's version installs with
+  the box. A version that asks for more is a Home item tagged Update with Allow and Not now.
+- **SEP1.** An agent reads private messages or reaches the internet, never both. An older agent that
+  would do both is "Set aside: messages and internet" with Keep reading messages / Keep the internet,
+  also on Home. OCSEC1b: no agent changes the assistant engine's settings or installs add-ons to it.
+- **Websites.** Every agent reads the company's websites (Settings > Your company > Your websites)
+  without asking; it may ask for another website (switch per agent and for every agent). Home decides
+  a website request in place (Allow / Refuse); website changes open the chat (Review 1 change).
+  The report downloads as PDF, Web page or Plain text.
+- **Files.** Zips are taken (500 files, 200 MB unpacked); pictures reach an AI that sees pictures.
+- **Plans and merges.** Home's plan item: Answer N questions, or Approve with "Works on it:".
+  Merge by itself (owner only) and "Would merge" in dry mode.
+- **Run history** is Settings > Advanced > Activity > Tasks, with Details and Download the audit.
+- **Mail drafts** wait on the task in Truchsess; "Open the draft" opens the task.
+
+Gap rows: G28, G32 and G33 rewritten; G41 closed; new:
+
+| G70 | Agents and the store | Switch work on a schedule off for the whole box, or change how often routines may run at most. | Each person switches their own routines off under Routines in the agent's panel on Team. A new box lets routines run at most every 15 minutes. | Support. |
+| G71 | Agents and the store | Refresh the store's catalog by hand. | Open Team: the catalog refreshes by itself, at most every 15 minutes. | Administrator. |
+
+Notes from the box's code, not changed in the pages:
+- The permission list's hint still says "The company rules (Settings > Advanced > Agent rules) stay the
+  default for every other agent." and several messages name "Settings > Advanced > AI" or
+  "Settings > Advanced > Connections"; those places moved. The pages quote such lines only where the
+  person must recognise them.
+- **Open the company rules** on the agent's settings page opens Your own AI, section Which AI
+  providers may see your data, which shows the data rule, not the owner policy.
+- "Refresh catalog" is still named in the Store's empty line, while the button is hidden.
+
