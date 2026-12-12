@@ -44,7 +44,13 @@ Before you connect, the card "What Penn may do with this mailbox" says: "Read yo
 
 What Penn reads at Microsoft 365: "Inbox includes Focused and Other. Shared mailboxes and the separate online archive are not read." Drafts wait in Truchsess, not in Outlook.
 
-The sign-in page at Microsoft, or at Google for a Google mailbox, still asks for more than reading: also for your drafts. The box asks for it so that you need not connect again later. Today it only reads, and it never sends.
+The sign-in page at Microsoft, or at Google for a Google mailbox, asks for more than the box uses. For your IT, these are the permissions the box asks for:
+
+- **Microsoft 365:** `Mail.ReadWrite` (read and change the mail in this mailbox, which includes writing drafts), `User.Read` (the mailbox address), `offline_access` (stay connected without a new sign-in), and the sign-in basics `openid`, `profile` and `email`. It never asks for `Mail.Send`. If the company's Microsoft app allows sending anyway (`Mail.Send`, `Mail.Send.Shared`, `Mail.ReadWrite.Shared` or `MailboxSettings.ReadWrite`), the box refuses the connection: "The Microsoft app registration lets apps send mail (Mail.Send). The box never sends; ask your administrator to remove that permission from the app, then connect again."
+- **Google Workspace:** `gmail.readonly` (read mail), `gmail.compose` (write drafts, and also send mail), and the sign-in basics `openid` and `email`.
+- **Calendars:** when you also connect your calendar, the sign-in adds read-only calendar access: `Calendars.Read` at Microsoft, `calendar.readonly` at Google.
+
+What holds the box back: only the box's accounts service holds the sign-in, and it sends Microsoft or Google only requests on a fixed list. It checks each request against the list before it connects. On the list are: read the mailbox address; list, search and read mails and their conversations; and list attachment names and sizes, never their content. Nothing on the list sends, replies, forwards, deletes, moves, marks as read, changes labels, writes a draft into the mailbox, or changes settings, rules or forwarding. So the box only reads. Drafts wait in Truchsess, and you send each mail yourself.
 
 ### Add another company mailbox
 

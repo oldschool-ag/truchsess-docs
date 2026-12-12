@@ -797,8 +797,10 @@ still say **Open Drafts** and open the webmail Drafts folder. Pages changed: `/a
 `/admin/company-mail/`, `/use/home/`, the glossary (new entry Customers). Gaps added: G61 to G64.
 
 Notes from the box's code, not changed in the pages:
-- Microsoft and Google still ask at sign-in for the right to write drafts (Mail.ReadWrite,
-  gmail.compose), although the box no longer writes into the mailbox. `/use/email/` says so.
+- Microsoft and Google still ask at sign-in for Mail.ReadWrite and gmail.compose (gmail.compose can
+  also send), although the box no longer writes into the mailbox. `/use/email/` names each permission
+  for the IT, the refused Mail.Send, and the fixed list of requests that keeps the box to reading
+  (`company_os_account_connect.py:61-69,396-399`, `company_os_mail_providers.py:12-17,43-62`).
 - **Brief me** leaves your private customer items out ("Your private items are not included in this
   brief."), although #358 says it uses them. The page follows the code.
 - Pages that still say drafts land in your mailbox or name old permission labels, not rechecked in this
