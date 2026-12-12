@@ -57,7 +57,7 @@ The page **The AI for your box** opens: "Every agent you allow uses this AI. Onl
 - After **Change AI provider**, the page **Starting the assistant** appears: "This page will continue automatically."
 - **Settings** › **The AI and costs**, part **Your AI**, names the AI with **In use**, for example "Your own key · OpenAI (ChatGPT)", and what that company keeps. See [The AI and costs](/settings/ai/#your-ai).
 - The box has filled the three model lanes (**Cheap**, **Standard**, **Frontier**) with the provider's models. You see them under **Settings** › **Advanced** › **Your own AI** › **Models**.
-- The key stays on the box, locked to the box's security chip. The page never shows it again. See [The AI key](/settings/advanced/ai/#own-key).
+- The key stays on the box, sealed to the box's security chip (TPM); on a box without one, encrypted with a key that only the box's system account holds. The page never shows it again. See [The AI key](/settings/advanced/ai/#own-key).
 
 ## If it does not work
 
@@ -72,7 +72,7 @@ The page **The AI for your box** opens: "Every agent you allow uses this AI. Onl
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Own key** | "You use your own key and pay your AI company directly. Old School does not count or charge this use". **Settings** › **The AI and costs** shows the box's estimate of what it used, marked **estimated**. Your monthly limit still stops your agents at that estimate. | You already pay an AI company. | Yes, change it any time. **Use the AI that came with the box again** on **The AI and costs** switches back without a code. |
+| **Own key** | "You use your own key and pay your AI company directly. Old School does not count or charge this use". **Settings** › **The AI and costs** shows the box's estimate of what it used, marked **estimated**. Your monthly limit still stops your agents at that estimate. The box does not meter **PHOENIQS (Switzerland)**, so the limit does not stop it. | You already pay an AI company. | Yes, change it any time. **Use the AI that came with the box again** on **The AI and costs** switches back without a code, while the box still has its copy of that AI; otherwise it answers "The box has no copy of the AI that came with it. Connect to the store again under Updates and safety copies; the store then delivers it again." Switching back also sets your data rule to "never kept, never trained on". |
 | **Managed by Old School** | "The key Old School gave this box (OpenRouter, with a monthly limit)." You get a warning on **Home** at 80 percent; at the limit new tasks wait. See [The AI and costs](/settings/ai/#limit). | You want one bill and a hard monthly limit. | Yes. |
 | OpenAI, Anthropic, Google Gemini, xAI / Grok, OpenRouter, Kimi / Moonshot, Mistral | Well-known AI companies. You need a key from the company. | You have an account there. | Yes. |
 | **PHOENIQS (Switzerland)** | "Open models hosted only in Switzerland. PHOENIQS states that it never keeps your data and never trains on it. Needs a PHOENIQS API key." The box does not meter it. | Your data must stay in Switzerland. | Yes. |
@@ -103,7 +103,7 @@ What else to know:
 - **Your data rule decides.** Every model request goes only to providers that meet the rule under **Which AI providers may see your data**. When no provider meets it, the box refuses the task before anything leaves the box. See [Which AI providers may see your data](/settings/advanced/ai/#data-rule).
 - **Your yes to the one question changes the rule.** Yes to OpenAI or Anthropic sets the rule to "never trained on" if it was stricter, because these companies keep data for up to 30 days. Yes to Mistral sets it to "any provider, may keep and train on your data". The box never makes the rule stricter by itself.
 - **"Never kept" means never kept.** A provider that keeps data for safety checks, for example Google's Vertex for Gemini, does not count as "never kept, never trained on".
-- **Ask Truchsess** goes through OpenRouter, always only to providers that keep nothing, whatever your data rule says. The box removes passwords and keys it finds in the text first.
+- **Ask Truchsess** goes through OpenRouter on the Standard lane, under your data rule, like the agents. When no provider of the Standard lane meets the rule, it answers from the manual only. A message that looks like a key or a password is not sent at all.
 - **Second opinions** get only the text the agent sends: no tools, no memory, no files. See [Choose an agent's AI](/admin/agent-ai/#give-an-agent-second-opinions).
 - **Web search** is off by default. When an administrator switches it on, search queries go to Brave Search, "which keeps them up to 90 days for billing and abuse checks". See [Web search](/settings/ai/#web-search).
 - **Stays on the box:** speech to text, and the search index of what the box knows. No AI company receives them.

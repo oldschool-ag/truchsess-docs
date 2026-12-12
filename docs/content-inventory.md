@@ -782,7 +782,7 @@ Checked against truchsess release `2026.12.11-99ea4b8` (#491 and the data-rule P
 for text, pictures and files, the floor "never trained on" for sensitive agents and private tasks;
 #458 AI1a: answer-size caps of 16,000 tokens, 32,000 on the Frontier lane, and providers that keep
 data for safety checks do not count as "never kept"; #463 KEY1: the AI key sealed to the box's
-security chip; #467 AI1c-1: the AI allowance and top-ups; #268: the efforts the AI engine takes).
+security chip, or without one encrypted with the box's own system key; #467 AI1c-1: the AI allowance and top-ups; #268: the efforts the AI engine takes).
 Pages: `/setup/ai-providers/` (new section "Where your data goes", anchor `#where-your-data-goes`,
 linked from the privacy page), `/settings/ai/`, `/settings/advanced/ai/`, `/settings/advanced/costs/`
 (now an older-name page), `/settings/advanced/`, `/admin/agent-ai/`, `/admin/agent-rules/`,
@@ -803,12 +803,12 @@ linked from the privacy page), `/settings/ai/`, `/settings/advanced/ai/`, `/sett
   are granted on the agent's settings page, part "Allowed without asking". Gaps G28, G32 and G33
   rewritten.
 - **The AI and costs**: the month (or "Starter credit"), one row per agent, the monthly limit (an
-  own-key box stops at the box's estimate too), What happened, More credit with "Ask for more
+  own-key box stops at the box's estimate too; PHOENIQS is not metered, so the limit does not stop it), What happened, More credit with "Ask for more
   credit", and Web search (Brave Search keeps queries up to 90 days). The "Top up" block is hidden
   while the AI ledger is off (`COMPANY_OS_AI_LEDGER` false in the release): top-ups only in NotYet
   (gap G44). No budget per agent (gap G45).
-- **KEY1**: the two lines on The AI and costs, "could not be sealed" and "no longer opens on this
-  computer". The box's line still says "Settings > Advanced > AI". "Prepare for shipping" is not in
+- **KEY1**: the four lines on The AI and costs, "could not be sealed", "no longer opens on this
+  computer", "could not be opened at this start" and "sealed, but the AI runtime did not start with it". The box's line still says "Settings > Advanced > AI". "Prepare for shipping" is not in
   the portal, so the pages do not name it.
 - **Agent AI**: Team, the agent's card, Settings for this agent, Subscription and AI. The card's AI
   line names the model and who pays, for example "AI: Kimi K2.6 · billed to the box's OpenRouter

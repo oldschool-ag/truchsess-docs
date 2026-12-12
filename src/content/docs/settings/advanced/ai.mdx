@@ -63,10 +63,12 @@ More: [Use a ChatGPT subscription](/admin/chatgpt-subscription/).
 
 The steps: [AI providers](/setup/ai-providers/#steps). A key is entered only in the office, on **https://truchsess.local/**.
 
-**Where the key is kept.** The box keeps the AI key encrypted and locked to its security chip. Nobody can read it on the page, and agents never see it. You enter or change it as before. Two lines can appear on **Settings** › **The AI and costs**, part **Your AI**:
+**Where the key is kept.** The box keeps the AI key sealed to the box's security chip (TPM); on a box without one, encrypted with a key that only the box's system account holds. Nobody can read it on the page, and agents never see it. You enter or change it as before. Four lines can appear on **Settings** › **The AI and costs**, part **Your AI**:
 
 - "The AI key could not be sealed to this computer's security chip. It stays in its old file and the box keeps working; the box tries again at its next start." Nothing to do: the box works on.
 - "The AI key no longer opens on this computer (its security chip changed). Enter the AI key again under Settings > Advanced > AI." This happens after the box's disk moved to other hardware. Enter your own key again here. If the box used the AI that came with the box, ask support.
+- "The AI key could not be opened at this start. The box tries again at its next start." Nothing to do: the box tries again at its next start.
+- "The AI key is sealed, but the AI runtime did not start with it. Its old file is kept until it does; the box tries again at its next start." Nothing to do: the box tries again at its next start.
 
 More: [AI providers and lanes](/admin/ai-providers-and-lanes/).
 

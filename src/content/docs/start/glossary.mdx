@@ -21,7 +21,7 @@ An agent comes in a [package](#package).
 ## AI key
 
 The key of your company's own account at an AI company, for example an OpenAI API key. With it, your agents use that AI company and it bills you directly. Without one, the box uses the AI that came with it.
-The administrator enters it in the office under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. The box locks it to its security chip; after a move to other hardware you enter it again.
+The administrator enters it in the office under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. The box seals it to its security chip (TPM); on a box without one, it is encrypted with a key that only the box's system account holds. A key sealed to the chip must be entered again after a move to other hardware.
 See [Own AI key](/settings/advanced/ai/#own-key) and [AI providers](/setup/ai-providers/).
 
 ## AI provider
@@ -50,7 +50,7 @@ Its address in the office is **https://truchsess.local/**.
 
 ## Budget
 
-The amount of money the box may spend on AI each month: the **Monthly limit** on **Settings** › **The AI and costs**. It counts with your own AI key too.
+The amount of money the box may spend on AI each month: the **Monthly limit** on **Settings** › **The AI and costs**. It counts with your own AI key too. The box does not meter **PHOENIQS (Switzerland)**, so the limit does not stop it.
 When most of it is used, the portal shows a warning. When it is used up, no new task starts until the next month or until the limit is raised.
 See [The AI and costs](/settings/ai/#limit) and [Budget](/admin/budget/).
 
