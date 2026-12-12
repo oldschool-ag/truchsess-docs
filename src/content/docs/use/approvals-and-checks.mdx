@@ -10,13 +10,15 @@ The box stops an agent at three points, depending on the [autonomy level](/admin
 - **Check** ("Waits for your check"): the run finishes, but its result is held until the administrator accepts it.
 - **Notice** ("Tells you after"): the agent acts, and the administrator reads a notice afterwards.
 
-Everything that waits for the administrator is on [Home](/use/home/), in the section **Needs you** ("Only a person can unblock these."). The number next to the Truchsess logo in the top bar (on a phone, next to **Home**) counts what waits. You can also decide in **Chat**, on the run's card. There is no separate approvals page any more.
+A protected action is carried out by Truchsess itself, once, exactly as the card you approved showed. No protected action is supported this way yet. So an agent that asks for one is told no on its task, and nothing waits for you, for example: "Truchsess cannot carry out publishing for an agent yet, so it was not asked for and nothing was done."
+
+Everything that waits for the administrator is on [Home](/use/home/), in the section **Needs you** ("Only a person can unblock these."). The number next to the Truchsess logo in the top bar (on a phone, next to **Home**) counts what waits. You can also decide in the task's chat, on the run's card. There is no separate approvals page any more.
 
 ## Who can do this
 
 - Only the administrator approves, refuses, accepts and sends back, and decides what members ask for.
 - When an agent wants to read a website for a member's own task, that member decides: **Allow** or **Refuse** on **Home**, in **Needs you**.
-- Members see on their run card: "Waiting for the CEO administrator to decide." or "Waiting for the owner's check". On their **Home**, under **Waiting for others**, they see what waits for an administrator.
+- Members see on their run card: "Waiting for the CEO administrator to decide." or "Waiting for the owner's check". On **Team**, under **Waiting for others**, they see what waits for an administrator.
 
 ## What you need
 
@@ -28,46 +30,70 @@ The agent must hold the permission for the action. An agent without it is refuse
 
 On **Home**:
 
-1. Open **Home**. In **Needs you**, an approval has the tag **Approval** and the line "Waiting since" with the time.
+1. Open **Home**. In **Needs you**, an approval has the tag **Approval**. Hold the pointer over it to see "Waiting since" and the time.
 2. Read the title: what the agent wants to do.
-3. Press **Approve** or **Refuse**. Home decides at once, without a reason field. Press **Open in chat** first if you want to read the whole run card.
+3. Press **Open in chat**. The run card opens in the task's chat, with everything your yes approves. Decide there, as below.
 
-An approval with website changes shows **Review ... changes**: untick the changes you do not want, then press **Approve ... changes** (or **Back**).
+Home decides in place only what it can show whole: an agent that wants to read a website, with every website listed. There you press **Allow** or **Refuse** on Home. Everything else opens its card in the chat: an action, a held write, a fact for the company memory, a hand-off.
 
-An action at "Always asks, with a reason" needs a written reason. Home then shows **Decide**: it opens the run in **Chat**. Decide there.
+An approval with website changes shows **Review 1 change** (or **Review ... changes**): it opens the run card in its chat.
 
-On the run card in **Chat**:
+An action at "Always asks, with a reason" needs a written reason. Home then shows **Decide**: it opens the run in its chat. Decide there.
+
+On the run card in the task's chat:
 
 1. Read the block "... asks to ...": the level label, what the agent wants to do, the limit if there is one, and what it wrote.
-2. Press **Approve** or **Refuse**.
-3. A reason field appears. For "Asks you first" it has a default text; change it if you want. For "Always asks, with a reason" the field says **Reason (required)** and you must write one: "This action always asks, and your decision needs a reason."
-4. Press **Confirm approve** or **Confirm refuse** within 10 seconds.
+2. Optional: open **Show everything**: "Everything the agent receives with your yes, as it will receive it."
+3. Press **Approve** or **Refuse**.
+4. A reason field appears. For "Asks you first" it has a default text; change it if you want. For "Always asks, with a reason" the field says **Reason (required)** and you must write one: "This action always asks, and your decision needs a reason."
+5. Press **Confirm approve** or **Confirm refuse** within 10 seconds.
 
 ### Decide a held write
 
 When "Writes company knowledge" or "Changes the workboard" is set to "Asks you first" or higher, the agent writes nothing until you decide. The approval card says "Nothing is written yet. Approve writes it exactly as shown; Refuse writes nothing." and shows what would be written.
 
-1. Open the run card in **Chat** (on **Home**, press **Open in chat**) and read what would be written.
+1. Open the run card in its chat (on **Home**, press **Open in chat**) and read what would be written.
 2. Press **Approve** (the box writes it now) or **Refuse** (nothing is written, the run goes on), then confirm.
 
 ### Decide a held hand-off
 
 When "Hands work to other packages" is set to "Asks you first" or "Always asks, with a reason", an agent that wants to hand part of its task to another agent waits for you. The approval card shows the other agent and the full task text, and the note "Nothing starts yet. Approve hands this task over exactly as shown (the other agent works with its own permissions); Refuse starts nothing."
 
-1. Open the run card in **Chat** and read the task text that would be handed over.
+1. Open the run card in its chat and read the task text that would be handed over.
 2. Press **Approve** (the other agent starts it) or **Refuse** (nothing starts), then confirm. "Always asks, with a reason" needs a reason.
+
+Often you decide after the agent has already answered. The hand-off then comes back into the same conversation:
+
+- **Approve**: the agent waits for the other agent. The card says who works on it and since when, for example "Ivy is working on it since 15:52". When the other agent is done, the agent gives one new answer with its result. The earlier answer is folded under "Earlier answer, replaced by the answer below".
+- **Refuse**: the agent goes on at once without the other agent and gives one new answer. The card says, for example, "Anna did not approve handing work to Ivy."
+- After 7 days without a result, the agent goes on without it, and the card says, for example, "Ivy did not finish within 7 days."
+
+Under **More**, the card names who decided and when, for example `Action "hand work to another package": Approved by Anna · 15:52`. Everyone who sees the card reads the person's name, never their sign-in address.
+
+### Decide a fact an agent proposes
+
+An agent can propose a fact for the company memory. Before anyone decides, the run card shows this one card:
+
+1. Read the title: "Waiting for your approval:", then the fact in quotes. One line under it says why it waits.
+2. Optional: open **Show everything** to see the whole request.
+3. When the card offers it, choose **Fact** or **Rule for every agent**.
+4. Press **Approve** to keep it, **Edit** to change the words first, or **Refuse**. After **Edit**, change the text and press **Keep these words** (or **Cancel**).
+
+After **Approve**, one line under the answer says "Kept for the company · Undo". **Undo** (administrators) takes the fact out again; the line then says "Not kept for the company" with **Keep it**. A rule for every agent also has the link **Change it in What the company has learned**.
+
+Members see the same card with the title "Waiting for an administrator's approval:" and the fact, without buttons. After the decision they read "Kept for the company".
 
 ### Check a finished result
 
-A run at "Waits for your check" shows "Waiting for your check" on its card. On **Home**, in **Needs you**, it has the tag **Check** and the line "Ready since" with the time.
+A run at "Waits for your check" shows "Waiting for your check" on its card. On **Home**, in **Needs you**, it has the tag **Check**. Hold the pointer over it to see "Ready since" and the time.
 
 On **Home**:
 
 1. Read the result: press **Read the report** if the item shows it.
-2. Press **Accept**. Home accepts it at once: "Accepted. The report is in Recent results."
-3. Or press **Send back**: it opens the run card in **Chat**. Continue there.
+2. Press **Accept**. Home accepts it at once: "Accepted. The report is in Recent results." **Recent results** is on **Team**.
+3. Or press **Send back**: it opens the run card in its chat. Continue there.
 
-On the run card in **Chat**:
+On the run card in the task's chat:
 
 1. Read the result and the files on the card.
 2. Press **Accept**. A field **Note (optional)** appears. Press **Confirm accept**. The run is finished, and its result is shown to everyone who may see the run.
@@ -77,10 +103,10 @@ A run can be sent back only once. The second time the card says "Sent back once 
 
 ### Read notices
 
-1. Open **Home**, section **Recent results** ("The last finished tasks, and what agents did on their own."). Each notice has the tag **Told you after**: writes to company knowledge and the workboard, and comments, issues and pushes in repositories.
+1. Open **Team**, section **Recent results** ("The last finished tasks, and what agents did on their own."). Each notice has the tag **Told you after**: writes to company knowledge and the workboard, and comments, issues and pushes in repositories.
 2. Press **Mark as seen** when you have read them.
 
-The run card also shows each notice as "Told you after: ...".
+The run card also shows each notice under **More**, as "Told you after: ...".
 
 ### Grant a standing approval
 
@@ -110,13 +136,13 @@ A member asks for an agent with **Add this agent** on its card, under **More age
 | "... asks to use ..." (an agent) | **Allow** adds the agent to the member's agents. **Not now** tells the member. |
 | "... asks: allow ... to ..." (a permission) | **Allow for** the agent, then confirm as on the agent's page. **Not now** keeps the rule as it is. |
 | "... asks: ..." (something a task needs) | **Accept** takes you to what is needed, for example the store. **Not now** tells the member. |
-| "... asks: ... is paused, budget used up" | **Open Plan and costs** opens **Settings** › **The AI and costs**. **Not now** keeps the budget as it is. |
+| "... asks: ... is paused, budget used up" | **Open The AI and costs** opens **Settings** › **The AI and costs**. **Not now** keeps the budget as it is. |
 
 Older requests for a new product or another agent, made with the request forms of earlier versions, also show on Home with **Allow** and **Refuse**. They are listed in **Settings** › **Advanced** › **Activity and audit trail**, panel **Requests**: on a pending request press **Approve** or **Deny**, keep or change the reason, then **Confirm approve** or **Confirm deny** within 10 seconds.
 
 ## What you see afterwards
 
-- **Approve**: the agent continues and carries out exactly the approved action. The run card lists the action as approved, with your name.
+- **Approve**: the agent continues with exactly what the card showed. Under **More**, the run card lists the decision with your name and the time, for example "Approved by Anna · 15:52".
 - **Refuse**: for a protected action, the run fails with "Refused by ...: ...". For a held write, nothing is written and the run goes on.
 - **Accept**: the run shows "Finished" and "Result accepted" with your name. A member now sees the result and the files.
 - **Send back**: the card shows "Sent back for one rework turn" with your name and note, and the run works again.
