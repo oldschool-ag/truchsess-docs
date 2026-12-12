@@ -21,7 +21,7 @@ A [function](/start/glossary/#function) groups one or more agents that you subsc
 
 Which functions your box can subscribe to is shown on the page **Team**: an administrator presses **Store** at the top. The Store lists every function as a card, the ones you subscribed to first. Each agent there shows what it may do, one line per permission, marked "granted", "not allowed by your rules" or "you choose at install". See [Store](/admin/store/).
 
-The installed agents are cards on the same page, in two rows: **Your agents** and **More agents on this box**. Each person has their own agents, and the box checks it before every task: a person gives tasks only to the agents in their own **Your agents**. Click a card to open its settings. An administrator chooses there **Who may use it**: **Everyone**, or **These people**. Members add an agent with its card's button **Add this agent**; when they may not add it alone, the button asks an administrator, once a day per agent. Updates show on the card ("Update available"). Each install in detail, files and the trusted publishers are in **Settings** › **Advanced** › **Agents**; **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. See [Install and manage agents](/admin/packages/#your-agents).
+The installed agents are cards on the same page, in two rows: **Your agents** and **More agents on this box**. Each person has their own agents, and the box checks it before every task: a person gives tasks only to the agents in their own **Your agents**. Click a card to open the agent's panel. An administrator presses **Settings for this agent** there and chooses **Who may use it**: **Everyone**, or **These people**. Members add an agent with its card's button **Add this agent**; when they may not add it alone, the button asks an administrator. Updates show on the card ("Update available") and install with the box. Agents from signed files and the trusted publishers are in **Settings** › **Advanced** › **Agents from files**; **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. See [Install and manage agents](/admin/packages/#your-agents).
 
 ## A function answers as one agent
 
@@ -30,24 +30,27 @@ The agents of one store function are one card, and you add, remove and allow the
 ## An agent knows its limits
 
 - Before it runs, an agent says what it still needs, for example your mailbox, a repository or a website, with one button. Nothing runs and nothing is charged until then. See [When an agent needs something first](/use/agent-needs-something/).
-- An agent reaches only the websites it was given. When a task tries another one, the run card shows "Opening ... … blocked by this Truchsess's rules". Add the website for the agent if it should reach it, for example with **Change** on the install.
-- "What ... may do" in the agent's settings lists everything the agent asks for, each with its state. See [What an agent may do](/admin/packages/#what-an-agent-may-do).
+- An agent reaches only the websites it may read: the company's own websites, the websites you name in a task, and the ones a person allows when it asks. Otherwise the run card says why, for example "... may reach only the websites it is set up for. This is a rule of this box, not a fault of the websites." See [Let an agent read a website](/use/websites/).
+- "What ... may do" on the agent's settings page lists everything the agent asks for, each with its state. See [What an agent may do](/admin/packages/#what-an-agent-may-do).
 
 ## Agents that work on a schedule
 
-Some agents offer a routine: work on a schedule, so the answer is ready before you ask. Penn, for example, checks new mail during office hours. An administrator allows routines in **Settings** › **Advanced** › **Agent rules**, panel **Agents may work on a schedule**. Each person then switches a routine on for themselves, under **Works on its own** in the agent's settings. A routine runs as that person only. See [Agents that work on a schedule](/admin/packages/#agents-that-work-on-a-schedule).
+Some agents offer a routine: work on a schedule, so the answer is ready before you ask. Penn, for example, checks new mail during office hours. A new box lets routines run at most every 15 minutes. Each person switches a routine on for themselves, under **Routines** in the agent's panel on **Team**. A routine runs as that person only. See [Agents that work on a schedule](/admin/packages/#agents-that-work-on-a-schedule).
 
 ## Rules every agent follows
 
 - It works only in its own closed workspace on the box.
-- It receives only the permissions it asks for that you allow: in the owner policy, or with your answer at install for one website, one repository or one product. See [Agent rules explained](/admin/agent-rules/).
+- It receives only the permissions it asks for that you allow: by the company rules, with **Allow for** for this agent alone, or with your answer at install for one website, one repository or one product. See [Agent rules explained](/admin/agent-rules/).
 - It reaches only the repositories, products and websites it was given at install.
 - It never sees a stored key or password.
-- It never merges on GitHub, never pushes to the default branch, and never creates tags or releases.
+- It either reads private messages (mail, calendars, chats, customer records) or reaches the internet, never both. An older agent that would do both is set aside until an administrator chooses which one it keeps. See [Set aside](/admin/packages/#set-aside-messages-or-internet).
+- It can never change the settings of the box's own assistant engine, or install add-ons to it.
+- It never sends mail. Its mail drafts wait in Truchsess, on the task, and you send them yourself.
+- It never merges on GitHub, never pushes to the default branch, and never creates tags or releases. Only the box merges, inside a plan you approved (see [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan)).
 - It works only for the people who have it in their own agents.
-- It works on a schedule only when your company allows it and a person switched its routine on for themselves.
+- It works on a schedule only when a person switched its routine on for themselves.
 - It asks the administrator before every protected action. The question waits on **Home**, section **Needs you**.
-- Each task is a run with an audit trail, in **Settings** › **Advanced** › **Activity and audit trail**.
+- Each task is a run with a record, in **Settings** › **Advanced** › **Activity**. A task someone kept private, or one that read a private mailbox, shows there only who, when, status and cost.
 
 ## Related pages
 
