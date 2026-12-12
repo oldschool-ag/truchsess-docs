@@ -808,6 +808,9 @@ managed-ai, costs and data-rule open `/settings/advanced/costs/` and agent-keys 
 - **Administrator password:** a shipped box has no console sign-in and SSH is off at arrival
   (SSH0, #499). The reset is support's `company-os-people reset-admin` over SSH after an
   administrator switches SSH on (G52).
+- **Support SSH (PRIV1 known limit, #695):** while SSH is on, support can read everything on the
+  box, including every person's private tasks. The switch does not say so yet (#694), so the
+  docs say it at the SSH switch (For support, Administrator password, Home, Remote access).
 - **Roles:** several administrators are possible; schedules and standing approvals are on the
   agent's settings page (Routines, Allowed without asking).
 - **Products and knowledge:** Add a product asks only for the name; Import from an older box is
