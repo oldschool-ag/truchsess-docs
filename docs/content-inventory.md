@@ -494,12 +494,16 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
 | G32 | Approvals and autonomy | A different autonomy level for one install of a package. | A level applies to every install of the package. Install a separate package if you need different levels. | Administrator. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions can be raised to "Waits for your check" only. To approve each change, remove the repository permission and ask the agent to describe the change in its answer. | Administrator. |
-| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Hold to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
+| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
-| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
+| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. The drafts wait in Truchsess, on the task; copy one into a reply in your mail app and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
+| G61 | Customers | Add a new company by hand on Companies. | Tell Penn about a meeting or a call, or confirm an agent's card for a new customer. | Administrator. |
+| G62 | Customers | Website facts for a company outside Switzerland. | The box reads only the Swiss commercial register. Add what you know as a note on the company's page. | Administrator. |
+| G63 | Customers | Messages from customers on WhatsApp, and a company WhatsApp number. | Not available yet. Tell Penn how the conversation went. | Support. |
+| G64 | Mail and calendars | Penn puts its drafts into your mailbox's Drafts folder. | Not any more: drafts wait in Truchsess, on the task. Copy one into a reply in your mail app. | Administrator. |
 
 ## 16. Workers (store functions)
 
@@ -652,10 +656,10 @@ The one-time administrator code (installer, "Code from the installer") and the a
 
 | Label | Who | What it does | Undo |
 | --- | --- | --- | --- |
-| "Hold to talk" (next to Send), "Release to stop · N s", "Making text…" | Both | Records up to 60 s; the box turns it into text in the message box ("Check the text, then tap Send."). Never sends, approves or accepts. Slide off to cancel. | Edit the text. |
+| "Tap to talk" (next to Send), "Tap to stop · 0:12 of 1:00", "Making text…" | Both | Records up to one minute (tap again to stop; Space while the key is selected). The box turns it into text and sends it at once, marked "Spoken" ("Sent as you said it."). Into the message box instead, for Send, when an agent waits for an answer or a message is still being sent. Never approves or refuses. Escape cancels ("Cancelled: nothing was sent to the box."). | n/a |
 | "Spoken": Auto, Deutsch, English | Both | The spoken language, kept per person. | Yes. |
 | "Read answers aloud", "Read aloud", "Stop reading" | Both | Reads an answer with a voice on the phone (local voices only): "No voice on this phone reads without the internet". | Yes. |
-| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off hides "Hold to talk" for everyone. | Yes. |
+| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off: "Voice input is off: nobody on this box sees "Tap to talk"." | Yes. |
 
 Audio goes only to the box ("Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored."). On the remote address: "On the remote address your recording passes through Cloudflare on its way to this box." Voice works on the remote address. Activity: one line per clip, never the text. Not offered: the phone's own speech recognition (gap G36).
 
@@ -753,6 +757,55 @@ Not checkable from the box's code, so left out of the pages:
 - GitHub and API keys still name **Settings** › **Advanced** › **Connections** on `/admin/connections/`
   and `/setup/connections/`; the box's list has no such topic any more (`/#advanced/connections` leads
   to Your own apps). Not rechecked in this part.
+
+## 24d. Docs part 9: Home and Team
+
+Checked against truchsess master `ae75e9e` (#305, #381 and #437 Home; RD7c: Your agents, Recent
+results, Waiting for others and Answers to your requests moved from Home to Team, and the Box tiles
+to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results; #464 hand-offs come
+back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
+Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
+this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
+sent at once as spoken (section 23). Home decides in place only an agent's website request (Allow or
+Refuse); every other approval opens its card in the chat (YC1, #651). A protected action is refused on
+the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
+
+Notes from the box's code, not changed in the pages:
+- **Your account** still says "use Remember this" in one line, while the rest of the box says
+  "Teach the agent". The pages use "Teach the agent".
+- The chart on Team carries the heading "Rooms" in the page's markup, while rooms are hidden. The
+  pages do not name that heading.
+- Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
+  use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
+
+## 24i. Docs part 14: Customers and Penn's mail
+
+Checked against truchsess release `2026.12.11-99ea4b8` (#229, #240, #248, #251, #253, #266, #275,
+#281, #296, #358, #366, #369, #370, #374, #376, #396, #426, #427, #436, #444, #461; SD1a, truchsess#652).
+New page `/use/customers/`: Companies, a company's page (facts, the Swiss commercial register, people,
+notes, follow-ups, engagements, Timeline), Pipeline, My follow-ups, Brief me, the meeting brief, the
+debrief ("Tell Penn how it went"), cards for your OK, correcting by hand, notes, export of your private
+customer records. Penn may update the pipeline from mail (#396): a clear mail in the company mailbox
+moves your own engagement, with Undo; an unclear one becomes one Yes or No question; a private mailbox
+changes nothing. The administrator switch is under **Settings** › **Your company** › **Company mail**.
+
+Penn's mail drafts (SD1a): drafts wait in Truchsess, on the task, as cards with **Edit**, **Copy** and
+**Not now**. Nothing is written into the mailbox, and a connected mailbox no longer has "Open your
+drafts". Home's drafts item says **Open the drafts** and opens the task; items from before this release
+still say **Open Drafts** and open the webmail Drafts folder. Pages changed: `/agents/company-mail/`
+(new part "Your drafts"), `/use/email/`, `/use/private-mailbox/`, `/use/connections/`,
+`/admin/company-mail/`, `/use/home/`, the glossary (new entry Customers). Gaps added: G61 to G64.
+
+Notes from the box's code, not changed in the pages:
+- Microsoft and Google still ask at sign-in for Mail.ReadWrite and gmail.compose (gmail.compose can
+  also send), although the box no longer writes into the mailbox. `/use/email/` names each permission
+  for the IT, the refused Mail.Send, and the fixed list of requests that keeps the box to reading
+  (`company_os_account_connect.py:61-69,396-399`, `company_os_mail_providers.py:12-17,43-62`).
+- **Brief me** leaves your private customer items out ("Your private items are not included in this
+  brief."), although #358 says it uses them. The page follows the code.
+- Pages that still say drafts land in your mailbox or name old permission labels, not rechecked in this
+  part: `/use/what-truchsess-learned/`, `/use/follow-a-run/`, `/admin/packages/`,
+  `/admin/autonomy-levels/`, `/start/member/` (Customers in the top bar opens Companies).
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 

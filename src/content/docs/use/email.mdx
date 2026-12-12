@@ -1,10 +1,10 @@
 ---
 title: Connect your company mailbox
-description: Let your agents read your company mail and write drafts. They never send. Connect one company mailbox or several on Connections, also Microsoft 365 with Connect with Microsoft.
+description: Let your agents read your company mail and write drafts that wait in Truchsess. They never send. Connect one company mailbox or several on Connections, also Microsoft 365 with Connect with Microsoft.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Your agents can read your company mail and write replies as drafts in your **Drafts** folder. They never send: you read each draft and send it yourself.
+Your agents can read your company mail and write replies as drafts. The drafts wait in Truchsess, on the task that wrote them; the box writes nothing into your mailbox. Agents never send: you copy each draft into your mail app and send it yourself. See [Your drafts](/agents/company-mail/#your-drafts).
 
 You connect your own mailbox on **Connections** › **My connections**, part **Mail and calendars**: "Penn reads your mail and writes drafts. Penn never sends; you send from your own mail." Only you see your connections. The administrator never reads your mail. See [Connections](/use/connections/).
 
@@ -30,7 +30,7 @@ For a mailbox only you should see, for example your private Gmail, see [Add a pr
    - Google Workspace with the Google sign-in: press **Connect with Google** and sign in at Google.
    - Another provider: type **Password of this mailbox**, or the **App password** the dialog asks for, and press **Connect**.
 
-Before you connect, the card "What Penn may do with this mailbox" says: "Read your mail and write drafts into your Drafts folder. Penn never sends, deletes or moves mail. Drafts follow the company mail standard." While the box tests a password, the button reads "Testing the connection".
+Before you connect, the card "What Penn may do with this mailbox" says: "Read your mail and write drafts for you in Truchsess. Penn never writes into your mailbox and never sends, deletes or moves mail. Drafts follow the company mail standard." While the box tests a password, the button reads "Testing the connection".
 
 ### Microsoft 365
 
@@ -42,7 +42,15 @@ Before you connect, the card "What Penn may do with this mailbox" says: "Read yo
 4. If Microsoft says an administrator must approve Truchsess first, the dialog says: "Microsoft asks an administrator of ... to approve Truchsess first. This happens once for the whole company." It shows the approval link with **Copy link**. Send this link to the person who manages Microsoft 365 for the company. If that is you, open it yourself and sign in as administrator. If Microsoft offers **Request approval**, send the request to your IT.
 5. When it is approved, press **Connect with Microsoft** again.
 
-What Penn reads at Microsoft 365: "Inbox includes Focused and Other. Shared mailboxes and the separate online archive are not read." Drafts go into your **Drafts** folder in Outlook.
+What Penn reads at Microsoft 365: "Inbox includes Focused and Other. Shared mailboxes and the separate online archive are not read." Drafts wait in Truchsess, not in Outlook.
+
+The sign-in page at Microsoft, or at Google for a Google mailbox, asks for more than the box uses. For your IT, these are the permissions the box asks for:
+
+- **Microsoft 365:** `Mail.ReadWrite` (read and change the mail in this mailbox, which includes writing drafts), `User.Read` (the mailbox address), `offline_access` (stay connected without a new sign-in), and the sign-in basics `openid`, `profile` and `email`. It never asks for `Mail.Send`. If the company's Microsoft app allows sending anyway (`Mail.Send`, `Mail.Send.Shared`, `Mail.ReadWrite.Shared` or `MailboxSettings.ReadWrite`), the box refuses the connection: "The Microsoft app registration lets apps send mail (Mail.Send). The box never sends; ask your administrator to remove that permission from the app, then connect again."
+- **Google Workspace:** `gmail.readonly` (read mail), `gmail.compose` (write drafts, and also send mail), and the sign-in basics `openid` and `email`.
+- **Calendars:** when you also connect your calendar, the sign-in adds read-only calendar access: `Calendars.Read` at Microsoft, `calendar.readonly` at Google.
+
+What holds the box back: only the box's accounts service holds the sign-in, and it sends Microsoft or Google only requests on a fixed list. It checks each request against the list before it connects. On the list are: read the mailbox address; list, search and read mails and their conversations; and list attachment names and sizes, never their content. Nothing on the list sends, replies, forwards, deletes, moves, marks as read, changes labels, writes a draft into the mailbox, or changes settings, rules or forwarding. So the box only reads. Drafts wait in Truchsess, and you send each mail yourself.
 
 ### Add another company mailbox
 
@@ -95,15 +103,15 @@ For Microsoft 365, **Disconnect** stops the box and deletes the box's copy of yo
 
 - The line "... is connected."
 - A row for the mailbox: the address, "Company mailbox" with the provider (for example "Company mailbox · Microsoft 365"), and **Connected**.
-- **Open your drafts** on the row of a Microsoft 365 or Google mailbox. It opens your Drafts folder on the web.
+- The row has no link to your Drafts folder: Penn's drafts wait in Truchsess, on the task that wrote them.
 
 With two or more company mailboxes, Penn works on them as one inbox. It replies from the mailbox a mail came to.
 
 ## What agents may do
 
-"Read your mail and write drafts into your Drafts folder. Penn never sends, deletes or moves mail."
+"Read your mail and write drafts for you in Truchsess. Penn never writes into your mailbox and never sends, deletes or moves mail."
 
-An agent reads your mailbox only for a task you give it. Before an agent reads your mail for the first time, it asks you: see [When an agent needs something first](/use/agent-needs-something/).
+An agent reads your mailbox only for a task you give it. The box only reads your mailbox: it writes nothing there. Before an agent reads your mail for the first time, it asks you: see [When an agent needs something first](/use/agent-needs-something/).
 
 ### Your company signature
 
@@ -134,7 +142,7 @@ When the administrator collects signature samples for the company standard, the 
 | **Share my signature** | Penn ends your drafts with your closing line. | The company builds one signature standard. | Yes: **Stop sharing my signature**. |
 
 <NotYet>
-Proton Mail and Tuta mail cannot be connected: their mail is end-to-end encrypted. Use a mailbox at your company's own mail server instead. Shared mailboxes and the online archive at Microsoft 365 are not read.
+Proton Mail and Tuta mail cannot be connected: their mail is end-to-end encrypted. Use a mailbox at your company's own mail server instead. Shared mailboxes and the online archive at Microsoft 365 are not read. Agents cannot send a mail or put a draft into your mailbox: copy the draft from Truchsess into your mail app.
 </NotYet>
 
 ## Related pages
