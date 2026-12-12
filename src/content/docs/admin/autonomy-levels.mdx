@@ -57,6 +57,8 @@ Each kind of action has its default level. The box applies it to every agent.
 | Uses credentials | Always asks, with a reason |
 | Deploys | Always asks, with a reason |
 
+Once a task has read outside content, for example a web page, its later writes of company knowledge, the workboard and repositories wait at least at "Asks you first", even where the table says "Tells you after". The task says, for example, "This write needs your explicit OK in this task after reading outside content." Mail drafts are the exception: they are not held, and the draft's card says "Written after reading web content".
+
 A mail draft never reaches a mailbox. It waits in Truchsess, on the task, for the person who gave the task.
 
 Some things are stronger than any level: spending above the agent's per-action limit is refused outright, and no agent can merge on GitHub by itself. A merge inside an approved plan is done by the box: see [Product rules](/admin/product-rules/#merges-inside-an-approved-plan).

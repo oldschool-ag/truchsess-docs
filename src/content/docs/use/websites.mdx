@@ -4,17 +4,19 @@ description: Which websites an agent reads, how you allow another website, send 
 ---
 import NotYet from '~/components/NotYet.astro';
 
-An agent reads websites, nothing more:
+An agent reads these websites, read only:
 
 - It reads the company's own websites without asking. The administrator lists them in **Settings** › **Your company**, section **Your websites**.
 - It reads the websites you name in your message, together with their www. form, only for this task.
 - For any other website it asks the person who gave the task, who allows it with one click, for that task only.
 
-It can open pages and read them, also with the box's own browser, and take screenshots. It never sends anything to a website: no forms, no logins, no cookies, no downloads. It never reads a local address or the box itself.
+On these websites it can open pages and read them, also with the box's own browser, and take screenshots. It sends nothing to them: no forms, no logins, no cookies, no downloads. It never reads a local address or the box itself.
+
+Some agents also have websites of their own: the website asked at install ("Reach one named host", for example the website Website care looks after) and "Reach the internet addresses your company allows". The box connects an agent to those directly, also with its browser, without the read-only limit: there the box does not stop it from sending forms, logins or cookies. Only private, local and box addresses are refused.
 
 When an agent has changes for one of your own websites, a card asks before anything goes to Website care. The result can be downloaded as a report.
 
-An agent that reads the internet never reads private messages (mail, chats, customer records) as well. Work that read such content reaches an internet agent only after the person says yes to the exact task text.
+An agent that reads the internet never reads private messages (mail, calendars, chats, customer records) as well. Work that read such content reaches an internet agent only after the person says yes to the exact task text.
 
 ## Who can do this
 
@@ -135,7 +137,7 @@ An agent that reads the websites a person names also asks at install for **Your 
 | **May ask to read other websites** (administrator) | The agent may ask for another website in a task. | The agent needs websites nobody named. | Yes: switch it off. |
 
 <NotYet>
-- An agent cannot log in, fill in a form, accept cookies or download a file on a website. For your own website, send the changes to Website care; for another website, send the report to its owner.
+- An agent cannot log in, fill in a form, accept cookies or download a file on a website named in a task, allowed on a card or listed under **Your websites**. For your own website, send the changes to Website care; for another website, send the report to its owner.
 - The box's browser shows pages at desktop size only, and a screenshot shows the part of the page on the screen. Phone-sized pages and whole-page screenshots are not possible: check the page on a phone yourself.
 - A website you named or allowed is not kept for the next task, and a task an agent starts on its own schedule reads no named websites. Name the website again in a new task, or add it to **Your websites**.
 </NotYet>

@@ -97,7 +97,7 @@ All hand-offs of one agent are one line, "Hand work to other agents", with **All
 
 Some things no agent gets, whatever you allow:
 
-- An agent either reads private messages (mail, chats, customer records) or reaches the internet, never both. See [Set aside: messages or internet](#set-aside-messages-or-internet).
+- An agent either reads private messages (mail, calendars, chats, customer records) or reaches the internet, never both. See [Set aside: messages or internet](#set-aside-messages-or-internet).
 - No agent can change the settings of the box's own assistant engine or install add-ons to it.
 - An agent never sends mail. Its mail drafts wait in Truchsess, on the task, and you send them yourself.
 
@@ -307,10 +307,10 @@ After every update each install keeps its name, answers and workspace. If the ne
 
 ## Set aside: messages or internet
 
-An agent either reads private messages or reaches the internet, never both. An older agent that would do both is set aside and does not run. Its install shows "Set aside: messages and internet", and **Home** says "... is set aside: it would read private messages and reach the internet." with "Choose which of the two it keeps; it runs again at once."
+An agent either reads private messages or reaches the internet, never both. Private messages are mail, calendars, chats and customer records. The internet side also covers the agent's own tools, its browser and its work on repositories (pushes, pull requests, reviews, issues). Reading a repository is on neither side. An older agent that would do both is set aside and does not run. Its install shows "Set aside: messages and internet", and **Home** says "... is set aside: it would read private messages and reach the internet." with "Choose which of the two it keeps; it runs again at once."
 
-- **Keep reading messages**: the agent reads mail and messages and no longer reaches the internet.
-- **Keep the internet**: the agent reaches the internet and reads no mail or messages.
+- **Keep reading messages**: the agent reads mail, calendars and messages. It no longer reaches the internet, and it loses its own tools, its browser and its work on repositories.
+- **Keep the internet**: the agent reaches the internet and keeps its tools, its browser and its repository work. It reads no mail, calendars or messages.
 
 Each asks you to confirm first. You find the same buttons on the install, under **Its installs and subscription**.
 

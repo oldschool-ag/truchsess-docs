@@ -2057,13 +2057,18 @@ What changed in the box, as the pages now say it:
   Settings > Advanced > Agents from files; keys in Your own AI > Keys for installed agents.
 - **Updates.** No Update button on an agent or a Store card: a store agent's version installs with
   the box. A version that asks for more is a Home item tagged Update with Allow and Not now.
-- **SEP1.** An agent reads private messages or reaches the internet, never both. An older agent that
+- **SEP1.** An agent reads private messages (mail, calendars, chats, customer records) or reaches the
+  internet (also its own tools, its browser and its repository writes), never both. An older agent that
   would do both is "Set aside: messages and internet" with Keep reading messages / Keep the internet,
   also on Home. OCSEC1b: no agent changes the assistant engine's settings or installs add-ons to it.
 - **Websites.** Every agent reads the company's websites (Settings > Your company > Your websites)
   without asking; it may ask for another website (switch per agent and for every agent). Home decides
   a website request in place (Allow / Refuse); website changes open the chat (Review 1 change).
-  The report downloads as PDF, Web page or Plain text.
+  The report downloads as PDF, Web page or Plain text. Named, allowed and company websites are read
+  only; an agent's own install website (Reach one named host) and the company's allowed addresses are
+  reached directly, without the read-only limit (private, local and box addresses refused).
+- **Autonomy after outside content.** Knowledge, workboard and repository writes then wait for an
+  explicit OK in the task; mail drafts are not held and say "Written after reading web content".
 - **Files.** Zips are taken (500 files, 200 MB unpacked); pictures reach an AI that sees pictures.
 - **Plans and merges.** Home's plan item: Answer N questions, or Approve with "Works on it:".
   Merge by itself (owner only) and "Would merge" in dry mode.
