@@ -1,134 +1,126 @@
 ---
 title: Updates
-description: Updates at night by themselves, or Update now. Find the exact version of your box, update your agents, and go back to the previous version.
+description: Updates at night by themselves, or Update now. Find the exact version of your box, update your agents, and go back to the version before.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Updates are on **Settings** › **Updates and safety copies**. Updates come from the store: a box gets them once it is connected to the store.
+Updates are on **Settings** › **Updates and safety copies**. They come from the store: a box gets them once it is connected to the store. Every line and button of that page is explained on [Updates and safety copies](/settings/updates/#updates); this page has the steps.
 
-Since release 2026.10.25-3161da0 that page has no **Check for updates** button (the box checks when you open it), one **Update now** for the box and its agents, and **Restart the box** and going back to the previous update under **If something goes wrong**. Each button is explained on [Updates and safety copies](/settings/updates/); where this page and that one differ, that one describes the box.
+The page has no **Check for updates** and no **Roll back** button: the box asks the store by itself when you open the page, **Update now** checks first when the last answer is older than 15 minutes, and going back is under **If something goes wrong**.
 
 ## Who can do this
 
-The administrator. **Check for updates**, **Update now** and **Cancel update** also work on the remote address when **Allow Settings on the remote address** is on. **Roll back** works only in the office.
+Administrators. **Update now**, **Cancel update**, **Install updates automatically** and **Restart the box** also work on the remote address, once you entered your box password there ([Remote access](/admin/remote-access/)). Going back to the version before works only in the office: "For safety, rolling back works only in the office."
 
 ## What you need
 
-- The box is connected to the store. Otherwise the box says: "Updates come through the store. Connect this box to the store (Agents > Store) to receive updates." See [Store](/admin/store/).
-- For an update by hand: no task is running. Truchsess restarts during the switch, and a running task may fail.
+- The box is connected to the store. See [Store](/admin/store/).
+- For an update by hand: a moment when no task is running. The box restarts its services during the switch.
 
 ## Steps
 
-### Let updates install at night
+### Let updates install at night [#let-updates-install-at-night]
 
 1. Open **Settings** › **Updates and safety copies**.
-2. Tick **Install updates automatically**.
+2. Switch on **Install updates automatically**. The line under it reads "On: the box installs updates at night, after the safety copy."
 
-The line under it reads "Box and agents update at night, between 02:00 and 05:00 your time." A new box has it on.
+The box and its agents then update between 02:00 and 05:00, box time. A new box has it on.
 
-An existing box keeps updating by hand until you answer the question on **Home**, **Needs you**: "Install updates automatically at night? Recommended." Press **Yes, install them at night** or **No, I update myself**. Either answer is kept, so it is not asked again.
+A box that existed before the switch keeps updating by hand until you answer the question on **Home**, **Needs you**: "Install updates automatically at night? Recommended." Press **Yes, install them at night** or **No, I update myself**. Either answer is kept, so it is not asked again. You can change it later on **Settings** › **Updates and safety copies**.
 
-To stop: untick the box. The line then reads "Nothing installs by itself. Home says when an update is ready; you press Update now."
+To stop: switch it off. The line then reads "Off: a new version waits for Update now."
 
-### Find the exact version of your box
-
-1. Open **Settings** › **Updates and safety copies**.
-2. Under **On this box** you see the update's name in bold, for example **October 2026 update**, and under it a line that starts with "Version", for example "Version 2026.10.21-84a4137, installed 21.10.2026, 10:15".
-
-Give that number to support. The same number is in the support bundle and on [Releases](/releases/).
-
-A box that was installed from the installer and never updated has no version line yet. It gets one with its first update.
-
-### Update by hand
+### Find the exact version of your box [#find-the-exact-version-of-your-box]
 
 1. Open **Settings** › **Updates and safety copies**.
-2. Press **Check for updates**. The page says "Checking for updates…" and shows the result as soon as the check is done. No reload is needed.
-3. If there is something new, **Newest** shows its name, its version and how much it downloads, for example "Version 2026.10.21-84a4137 · 2.2 MB to download, only what changed", then **What is new**: up to six plain lines about what changed for people. A release that brings only small changes says "Small fixes and improvements."
-4. Press **Update now to the** and the update's name, for example **Update now to the October 2026 update**.
-5. Confirm. A question opens in its own row: "Update the box to the ...? Truchsess restarts during the switch; the box keeps the previous version, so it can go back." Press **Yes, update**, or **Cancel**. **Update now** cannot be pressed again while the question is open.
-6. Wait. "The update is running. It takes about 5 minutes; this page reconnects by itself."
+2. Read the first line, for example "The box has the December 2026 update.", and the small line under it, for example "2026.12.11-99ea4b8, installed 11 Dec · Last checked: Today, 14:05."
 
-**Update now** is there only when there is something to install. If **Home** shows "An update is ready", its **Update now** does the same.
+The first part of the small line, **2026.12.11-99ea4b8**, is the exact version. Give it to support. The same versions are listed on [Releases](/releases/). After an update, **Home** names it once: "What is new in the December 2026 update (version 2026.12.11-99ea4b8)".
 
-Before an update by hand, make a safety copy: **Settings** › **Updates and safety copies**, **Back up now**. An update makes no safety copy of its own.
+A box that was never updated says "The box has the version it came with."
+
+### Update by hand [#update-by-hand]
+
+1. Open **Settings** › **Updates and safety copies**. When a new version is ready, the page says so with its version, for example "2026.12.11-99ea4b8 is ready.", and up to three lines of what is new. **Show all** and **What is new** show the rest.
+2. Press **Update now: the box** (or **Update now: the box and 2 agents**).
+3. Confirm: "Update the box and 2 agents to the December 2026 update (2026.12.11-99ea4b8) now?". Press **Yes, update**, or **Cancel**.
+4. Wait. The page shows the download, then "Installing. The box restarts its services; this takes a few minutes." It comes back by itself.
+
+On **Home**, **An update is ready** has the same **Update now**. If you press it and the box was up to date after all, Home says "The box is up to date."; otherwise it opens **Settings** › **Updates and safety copies**, which shows where the update stands.
+
+Before a big update, you can press **Make a safety copy now** further down the same page.
 
 ### Update your agents
 
-- **With the switch on:** your agents update at night with the box.
-- **By hand:** under **Your agents** in **Settings** › **Updates and safety copies**, press **Update all**. Or press **Update** on an agent's card on **Team**.
+- **With Install updates automatically on:** your agents update at night with the box.
+- **By hand:** **Update now** on **Settings** › **Updates and safety copies** updates the box and the agents together. When only agents wait, the page says, for example, "The box is up to date; 3 agent updates are waiting." and the button names them, for example **Update now: Penn and Gideon**.
 
-An agent whose new version may do something more never updates at night. **Home**, **Needs you** asks you first, one agent at a time: "The new version of ... asks for more". See [Install and manage agents](/admin/packages/).
+An agent whose new version asks for more never updates at night or with **Update now**. **Home**, **Needs you** asks you first, for example "Penn's new version also wants to read your calendars. Allow?". **Allow** updates it: "Updating Penn to 1.4.0, about a minute.", then "Penn 1.4.0 is ready." **Not now** keeps the current version until a newer one comes. On the Updates page, such an agent has **Answer on Home**. See [Install and manage agents](/admin/packages/).
 
 ### Cancel an update
 
-**Cancel update** is shown while the update downloads and checks. Press it and confirm: "It stops before switching: nothing changes on the box, and what was downloaded is kept for the next Update now." After the switch has started, an update cannot be cancelled.
+**Cancel update** is shown while the update downloads. Press it and confirm: "Stop the update? It stops before switching: nothing changes on the box, and what was downloaded is kept." Press **Yes, stop**. Once the switch has started, it cannot be cancelled.
 
-### Go back to the previous version
+### Go back to the version before [#go-back]
 
-1. Open **Settings**, press **Advanced (for experts)**, go to **Box**, panel **Version and log**.
-2. Press **Roll back** and confirm: "Roll back to the previous system generation? The portal and the assistant restart during the switch."
+1. In the office, open **Settings** › **Updates and safety copies**, part **If something goes wrong**.
+2. Press **Go back to 2026.12.08-b0465b2 (the version before this one)** (the button names the version).
+3. Confirm: "Go back to 2026.12.08-b0465b2, the version before this one? Your company's data and chats stay as they are." Press **Yes, go back**.
 
-**Roll back** is greyed out when there is no previous version, for example on a box that was never updated.
+The button is there only when there is an older version to go back to. It is not there on a box that was never updated, nor after the box went back by itself.
 
 ## What you see afterwards
 
-- **On this box**: the new update's name and "Version ..., installed ...".
-- **Newest**: "You have the newest version." and "Checked ..." with the date and time.
-- "The last update worked" with the time.
-- **Home** shows "What is new in the October 2026 update (version ...)" once, with a few plain lines about what changed. **Close** hides it. The lines come from the changes in that release; a release with only small changes says "Small fixes and improvements." The build's own technical text is never shown.
+- "The box has the December 2026 update." and the new version in the small line.
+- **Home** shows "What is new in the December 2026 update (version 2026.12.11-99ea4b8)" once, with a few plain lines. **Close** hides it.
 - An open page shows "A new version of Truchsess is running." Press **Reload**.
-- "A restart finishes it: Settings > Advanced > Box, Restart the box." Restart when convenient.
+- Sometimes: "The update is installed. A restart finishes it: Restart the box, under If something goes wrong." Restart when convenient.
+- **Settings** › **Advanced** › **For support**, **Update log**, for example "Installed 11 December 14:02 · updates at night, 02:00 to 05:00". See [For support](/settings/advanced/support/#update-log).
 
 ## What happens by itself
 
-- **Small downloads.** The box downloads only what changed since its version, when the release carries it: "only what changed".
-- **If an update does not start correctly,** the box goes back to the previous version by itself. Nothing is lost. After a night update, **Home** says the next morning: "Last night's update did not start correctly." and "Your box went back to the previous version, the ...".
-- That update is not tried again the next night. After a second failure it waits for **Update now** or a newer release.
-- **With the switch off,** or when the box was off at night for 7 nights in a row, **Home** shows "An update is ready" with **Update now**.
-- **A security fix** is marked "It fixes a security problem." If it waits 14 days, **Home**, **Needs you** reminds you once: "An important update has waited ... days".
-- The box keeps the three newest versions and never restarts the computer during an update.
-- An older release is never offered.
+- **If a new version does not start correctly,** the box goes back to the version before by itself. Nothing is lost. The Updates page says, for example, "The update of 2 December did not pass its check, so the box went back to the November 2026 update by itself. Nothing was lost." After a night update, **Home** says the next morning: "Last night's update did not start correctly." and "Your box went back to the previous version, the November 2026 update (version ...). Nothing is lost."
+- That update is not tried again the next night. After its second failure it waits for **Update now** or a newer release.
+- **With the switch off,** while the box holds back an update that did not start correctly, or when the box was off at night for 7 nights in a row, **Home** shows **An update is ready** with **Update now**.
+- **A security fix** says "It fixes a security problem." If it waits 14 days, **Home** reminds you once: "An important update has waited 14 days", with **Update now** and **Not now**.
+- **A frozen box comes back.** A box that hangs restarts by itself, and a network card that stops answering is connected again. Nothing is lost. Ask Truchsess "Why did the box restart?" to learn how the last start ended.
+- An older release is never offered, and the box keeps the three newest versions.
 
-## The company name
-
-The company name is now on **Settings** › **Your company**: **Company name**, then **Save**. It is shown on the sign-in page ("Sign in to the Truchsess box of" and the name).
-
-### After the update that brings the new address
+### After the update that brings the new address [#after-the-update-that-brings-the-new-address]
 
 The office address is **https://truchsess.local/**; `myai.local` keeps working on a box set up before October 2026. After the update that brought the new address:
 
-- The box renewed its certificate once, to cover both names. Each browser warns once more: compare the fingerprint with "Certificate fingerprint of this Truchsess" on the box's screen, then accept.
+- The box renewed its certificate once, to cover both names. Each browser warns once more: compare the fingerprint with "Certificate fingerprint of this Truchsess", then accept.
 - Sign in once more on `truchsess.local`. A password saved in the browser for `myai.local` may need to be typed once.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| **Newest**: "The last check did not work" | Press **Check for updates** again later. |
-| **Newest**: "Not checked yet" | Press **Check for updates**. |
-| "The check did not finish within two minutes. Try Check for updates again later." | Press **Check for updates** again later. |
-| "Updates come through the store. Connect this box to the store (Agents > Store) to receive updates." | Connect the box to the store: [Store](/admin/store/). |
-| "The last update did not work. The box went back to the version before; Settings > Advanced > Box has the details." | Nothing is lost. Send **Details (update log)** from **Settings** › **Advanced** › **Box** to support. |
-| "A newer update came out after this page showed the last one. Nothing was installed. ..." | Press **Update now** again to install the newest one. |
-| "The session ended while the update ran; sign in again to see the result." | Sign in again. |
+| "The last check for updates did not work: ... Try again in a moment; if it keeps failing, the box may be offline." | Press **Try again** later. Check the box's network. |
+| "The box cannot reach the Truchsess store since ..." | Read the reason on the page. See [When the box cannot reach the store](/settings/updates/#store). |
+| "A newer release came out since this was shown. Check it here." | Nothing was installed. Press **Update now** again for the newer release. |
+| "From the remote address, Update now installs only a release that is newer than the running one." | Update in the office, or wait for a newer release. |
+| "For safety, rolling back works only in the office." | Go back from the office, on the box's local address. |
+| An update did not pass its check | Nothing is lost. If it keeps failing, send the update log (**Settings** › **Advanced** › **For support**, **Update log**, **Details**) to support. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Install updates automatically** | Box and agents update at night, 02:00 to 05:00 your time. | Recommended. | Yes: untick it. |
-| **Check for updates** | Asks the store for the newest release. | Any time. | Not needed. |
-| **Update now** | Installs the newest release now. | The switch is off, or you want it today. | Yes: **Roll back**. |
-| **Update all** | Updates every agent that waits. | Agent updates wait. | Not offered. |
+| **Install updates automatically** | Box and agents update at night, 02:00 to 05:00 box time. | Recommended. | Yes: switch it off. |
+| **Update now** | Installs the new version now, with the agents' new versions. | The switch is off, or you want it today. | Yes: **Go back to** the version before. |
+| **Allow** on Home | Updates an agent whose new version asks for more. | You agree with what it also wants. | Not offered. |
 | **Cancel update** | Stops before the switch. | You started at a bad time. | Press **Update now** again later. |
-| **Roll back** | Returns to the previous version. | The new version causes a problem. | Yes: update again. |
+| **Go back to** the version before | Returns to the version before. | The new version causes a problem. | Yes: update again. |
 
 <NotYet>
-You cannot choose an older release or the night time. To go back, use **Roll back** (one step back). For anything else, ask support. What changed in each release is listed on [Releases](/releases/).
+You cannot choose an older version than the one before, or the time of the night update. For anything else, ask support. What changed in each release is listed on [Releases](/releases/).
 </NotYet>
 
 ## Related pages
 
+- [Updates and safety copies](/settings/updates/)
 - [Releases](/releases/)
 - [Install and manage agents](/admin/packages/)
-- [Backup and restore](/admin/backup-and-restore/)
+- [Safety copies and restore](/admin/backup-and-restore/)

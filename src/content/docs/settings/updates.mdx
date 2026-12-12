@@ -1,38 +1,69 @@
 ---
 title: Updates and safety copies
-description: "Help for Settings > Updates and safety copies: Update now, updates at night, the nightly safety copy, restoring a copy, the recovery sheet, Restart the box and going back to the previous update."
+description: "Help for Settings > Updates and safety copies: the update your box has, Update now, updates at night, your agents' new versions, safety copies, restoring a copy, the recovery sheet, Restart the box and going back to the version before."
 ---
+import NotYet from '~/components/NotYet.astro';
 
-**Settings** › **Updates and safety copies** keeps the box and its agents up to date, makes and restores safety copies, and has the two buttons for a bad day: **Restart the box** and going back to the previous update.
+**Settings** › **Updates and safety copies** keeps the box and its agents up to date, makes and restores safety copies, and has the buttons for a bad day under **If something goes wrong**. The page's lead says: "What keeps the box up to date, and what brings it back if something is lost."
 
 **Who sees it:** administrators only. A member who opens the address sees "Only for administrators". On the remote address, an administrator enters the box password once before Settings open ([Remote access](/admin/remote-access/)).
 
-This page, as described here, came with release 2026.10.25-3161da0.
+This page describes release 2026.12.11-99ea4b8. Step-by-step help: [Updates](/admin/updates/) and [Safety copies and restore](/admin/backup-and-restore/).
 
 ## Updates [#updates]
 
-**What it is for:** the box's version, and one **Update now** for the box and its agents together.
+**What it is for:** the update the box has, the one that is ready, one **Update now** for the box and its agents, and the switch for updates at night.
 
-**When you need it:** a new version is ready, an agent's new version waits, or the box says it cannot check for updates.
+**When you need it:** a new version is ready, an agent's new version waits, you need the exact version for support, or the box says it cannot check for updates.
 
 **What you see:**
 
-- A version line: "The box has the October 2026 update." (or "The box has the version it came with.") and a tag: **Up to date**, **Ready to install**, **Downloading**, **Installing** or **Cannot check for updates**.
-- When a new version is ready: "The November 2026 update is ready." (the month of that release), with up to three lines of what is new under it. A small release says "Small fixes and improvements."
-- The box asks the store by itself when you open the page and its last answer is more than an hour old. There is no button to check.
+- The update the box has, by its month: "The box has the December 2026 update." A box that was never updated says "The box has the version it came with."
+- Under it, in small text, the exact version, the day it was installed and when the box last asked the store, for example "2026.12.11-99ea4b8, installed 11 Dec · Last checked: Today, 14:05." Give this version to support.
+- A tag: **Up to date**, **Ready to install**, **Downloading**, **Installing**, **Updating** (your agents), **Not updated** or **Cannot check for updates**.
+- There is no **Check for updates** button. When you open the page and the box's last answer from the store is more than an hour old, the box asks the store by itself. If that check did not work, the page says "The last check for updates did not work: ..." with the reason, then "Try again in a moment; if it keeps failing, the box may be offline.", and **Try again**.
+
+When a new version is ready:
+
+- The line names its exact version: "2026.12.11-99ea4b8 is ready."
+- Under it, up to three lines of what is new. A release without lines says "Small fixes and improvements."
+- **Show all** with the number, for example **Show all 12**, lists every line on the page, grouped by update and dated, newest first.
+- **What is new** opens a window, for example "What is new in the update of 11 Dec 2026", with the lines in their groups. When several updates wait, the window is called "What is new" and lists each one under its date. Under an update that this manual describes, **Release notes on the website** opens it on [Releases](/releases/). **Close** (or Escape) closes the window.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **What is new** | Opens a window with everything the new version brings, grouped. | **Close** (or Escape) closes it. Nothing changes on the box. |
-| **Update now** | Installs the new version of the box, and its agents' new versions right after it. | The page asks "Update the box and its agents to the November 2026 update now?". **Yes, update** starts it, **Cancel** keeps everything. The page shows the download ("Downloading: 40%"), then "Installing. The box restarts its services; this takes a few minutes." When only agents have new versions, the question names them. On the remote address, **Update now** installs only a version that is newer than the running one. |
+| **Update now** | Installs the new version of the box, and the agents' new versions right after it. The button says what it updates: **Update now: the box**, **Update now: the box and 2 agents**, or, when only agents wait, their names, for example **Update now: Penn and Gideon**. | The page asks, for example, "Update the box and 2 agents to the December 2026 update (2026.12.11-99ea4b8) now?". **Yes, update** starts it, **Cancel** keeps everything. If the box last asked the store more than 15 minutes ago, it checks first: the button says "Checking for updates…". See [What Update now does](#what-update-now-does). |
 | **Cancel update** | Stops an update that is still downloading. | The page asks "Stop the update? It stops before switching: nothing changes on the box, and what was downloaded is kept." **Yes, stop** stops it. |
-| **Install updates automatically** | On: "the box installs updates at night, after the safety copy." Off: "a new version waits for **Update now**." | Saved at once, without a question. Press it again to change it back. The night window is between 02:00 and 05:00, box time. |
-| **Your agents** | One line per agent that has a new version. "A new version installs with the box: tonight, or now with **Update now**." | An agent whose new version asks for more waits for your yes: its line says what it also wants, and **Answer on Home** opens the question on Home. |
-| **Connect to the store again** | Shown only while the box cannot reach the store: "Updates and new agents wait until it is connected again." | Enter the **Code from Truchsess support** (it works once) and press **Connect to the store again**. In the office only. |
+| **Install updates automatically** | On: "On: the box installs updates at night, after the safety copy." Off: "Off: a new version waits for Update now." | Saved at once. Press it again to change it back. The night is between 02:00 and 05:00, box time. A new box has it on. |
+| **Your agents** | One line per agent with a new version, for example "Version 1.4.0 to 1.5.0 installs with the box: tonight, or now with Update now." | An agent whose new version asks for more waits for your yes: "Penn's new version (version 1.4.0 to 1.5.0) waits for your yes: it also wants to ...". **Answer on Home** opens its question on **Home**, with **Allow** and **Not now**. |
+| **Connect to the store again** | Shown only when the store refused this box. | Enter the **Code from Truchsess support** ("Support gives it to you when you call or write. It works once.") and press **Connect to the store again**. In the office only. |
 
-Sometimes an update ends with "The update is installed. A restart finishes it: Restart the box, under If something goes wrong." Press **Restart the box** further down.
+### What Update now does [#what-update-now-does]
 
-More: [Updates](/admin/updates/).
+1. If the last check is older than 15 minutes, the box checks the store first. The same happens with **Update now** on **Home**.
+2. The download: "Getting the December 2026 update.", a bar and "Downloading: 40%. The box installs it when the download is done."
+3. The switch: "Installing. The box restarts its services; this takes a few minutes." The page loses the box for a moment and comes back by itself. If it still has no answer after 15 minutes: "The box has not answered for 15 minutes; reload the page."
+4. Open pages show "A new version of Truchsess is running." with **Reload**.
+
+What else can happen:
+
+- A newer release came out since the page showed the one you chose: nothing is installed, and the page says "A newer release came out since this was shown. Check it here." with its own **Update now**.
+- The box was up to date after all: "The box is up to date." (for ten minutes).
+- Only agents update: "Updating Penn and Gideon, about a minute.", then "Done: Penn and Gideon updated." If it did not work: "Penn and Gideon did not update: ... Press Update now to try again; nothing else changed."
+- Some updates end with "The update is installed. A restart finishes it: Restart the box, under If something goes wrong." Press **Restart the box** further down.
+- The new version did not start correctly: the box goes back by itself, and the page says, for example, "The update of 2 December did not pass its check, so the box went back to the November 2026 update by itself. Nothing was lost."
+
+On the remote address, **Update now** installs only a version that is newer than the running one.
+
+### When the box cannot reach the store [#store]
+
+The page says since when, for example "The box cannot reach the Truchsess store since 3 December.", and what the store answered:
+
+- "The store did not answer: the box may be offline, or the store is down. The box tries again by itself; if it lasts, check this box's network."
+- "The store answered with an error on its side (HTTP 503). Nothing is wrong on this box: it tries again by itself, nothing to do here."
+- "The store does not accept this box any more. Connect it again with a code from Truchsess support." Only then the page shows **Connect to the store again**.
+
+Updates and new agents wait until the box reaches the store again.
 
 ## Safety copies [#safety-copies]
 
@@ -42,35 +73,55 @@ More: [Updates](/admin/updates/).
 
 **What you see:**
 
-- "Last safety copy: last night, 03:30." (or "No safety copy yet; the first is made tonight."), then "The box makes one every night."
+- "Last safety copy: last night, 03:30." (or "No safety copy yet; the first is made tonight."), and "The box makes one every night."
 - Without storage outside the box: "Your copies are kept on this box. Download one now and then and keep it outside your office: a fire or a theft takes the box and its copies."
-- With storage outside the box: the tag **Also kept outside the box** and "Every night's copy is also kept outside the box, locked, in a data center in France."
-- The newest three copies, each with **Download**, then how many older ones there are. "The file is locked. Only your recovery sheet opens it."
+- With storage outside the box: the tag **Also kept outside the box** and "Every night's copy is also kept outside the box, locked, in a data center in France. If the box is lost, a new box brings everything back with your recovery sheet."
+- The newest three copies, for example "Today, 03:30", each with **Download**, then how many older ones there are ("and 4 older copies"), and "The file is locked. Only your recovery sheet opens it."
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **Make a safety copy now** | Makes a copy at once. "Useful before a big change." | "The box makes a safety copy now. It is in the list in a few minutes." It cannot be pressed without a recovery sheet. |
-| **Download** | Saves that copy as a locked file on your computer. | Nothing changes on the box. In the office only. |
-| **Restore a safety copy** | Brings the box back to a copy: one of the three shown, the newest copy outside the box, or **A file from this computer**. | Choose the copy, then enter **The key from your recovery sheet** or choose the recovery sheet file. The first **Restore** asks: "Restore this copy? Work done after it is replaced, the box restarts its services and everyone signs in again." Press **Restore** again to go on. Afterwards the window **Restored** says "The box is back as it was on" a date and time, and lists what to enter again (a safety copy never holds passwords), each line a link to its place. In the office only. This cannot be undone, except by restoring another copy. |
-| **Recovery sheet** | The key that opens your copies: "You need it to restore a copy, also on a new box." Without it the box makes no copy. | **Make the recovery sheet** shows the key once: **Copy**, **Download as a file**, then **I have saved it**. Keep it outside the box. **Make a new recovery sheet** asks first: "Older copies still need the old one: keep it as long as you keep them." In the office only. |
+| **Make a safety copy now** | Makes a copy at once. "Useful before a big change." | "The box makes a safety copy now. It is in the list in a few minutes." It cannot be pressed without a recovery sheet. In the office only. |
+| **Download** | Saves that copy as a locked file on your computer. | The line under it shows the progress, for example "Downloading: 1.2 GiB of 3.4 GiB (35%)". Nothing changes on the box. In the office only. |
+| **Restore a safety copy** | Brings the box back to a copy. | A window opens. Under "Which copy?" choose one of the three copies, the copy outside the box (when there is one, for example "The copy in France from 3 November, 03:30"), or **A file from this computer**. Enter **The key from your recovery sheet**, or choose the recovery sheet file. The first **Restore** asks: "Restore this copy? Work done after it is replaced, the box restarts its services and everyone signs in again." Press **Restore** again to go on. In the office only. See [Restore on the same box](/admin/backup-and-restore/#restore-on-the-same-box). |
+| **Recovery sheet** | The key that opens your copies. "Saved on 22 October. You need it to restore a copy, also on a new box." Without it: "No recovery sheet yet. Without it the box makes no safety copy." | **Make the recovery sheet** shows the key once, in the window "Your new recovery sheet": **Copy**, **Download as a file**, then **I have saved it**. **Make a new recovery sheet** asks first: "Make a new recovery sheet? Older copies still need the old one: keep it as long as you keep them." In the office only. |
 
-More: [Safety copies and restore](/admin/backup-and-restore/).
+After a restore, the window **Restored** says, for example, "The box is back as it was on 21 October, 03:30." It lists what to enter again, each line a link to its place: "A safety copy never holds passwords. Enter these again; each line opens the place." This means a copy holds no outside password or key. People's box passwords come back with the copy (the box keeps them only in a form nobody can read back), so everyone signs in with the password they had then. **Done** closes it.
+
+### After the box moved to new hardware [#new-hardware]
+
+When the box starts on other hardware, for example after a repair, it cannot open some of its stored sign-ins and keys. It sets them aside and deletes nothing.
+
+- **Home** shows "This box's hardware changed" to administrators, with one link per page where something is entered again. Each person enters their own sign-ins on their own **Home**. See [After the box moved to new hardware](/admin/backup-and-restore/#after-the-box-moved-to-new-hardware).
+- The copy outside the box pauses. This page shows the tag **Paused**, the line "The copy outside the box is paused: this box could not open its storage after the hardware change. Copies on the box continue every night. Old School sets the storage up again." and **Ask Truchsess**.
 
 ## If something goes wrong [#if-something-goes-wrong]
 
-**What it is for:** two actions when the box misbehaves.
+**What it is for:** help when the box misbehaves.
 
 **When you need it:** the box is slow or stuck, an update says a restart finishes it, or a new version does not work as it should.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **Restart the box** | Restarts the box's services. | The page asks "Restart the box now? It is back in about 2 minutes." **Yes, restart** restarts it; the page says "Restarting. This takes about 2 minutes." and then "The box has restarted and is back". It waits while an update or an agent's task is working, and says which. Also on the remote address. |
-| **Go back to the previous update** | Shown only when going back is possible; it names the version, for example **Go back to the October 2026 update**. | The page asks first: "Your company's data and chats stay as they are." **Yes, go back** installs the previous version again. In the office only. |
+| **Let Truchsess fix it** | Opens the page **Let Truchsess fix it**: "One cause, one step at a time. You approve steps that need administrator rights." | Nothing changes until you approve a step. |
+| **Restart the box** | Restarts the box. It also clears a damaged database of Truchsess's engine; the conversations stay. | The page asks "Restart the box now? It is back in about 2 minutes." **Yes, restart** restarts it. The page says "Restarting. This takes about 2 minutes." with the time, then "The box has restarted and is back". While an update or an agent's task is working, the box refuses and says which. Also on the remote address. |
+| **Go back to** the version before | Shown only when there is an older version to go back to. It names it: **Go back to 2026.12.08-b0465b2 (the version before this one)**, or **Go back to the version before this one**. | The page asks, for example, "Go back to 2026.12.08-b0465b2, the version before this one? Your company's data and chats stay as they are." **Yes, go back** installs it again. In the office only. |
 
-If the box does not come back after 10 minutes, the page says so: check that it is switched on and connected. Its screen shows its address.
+If the box does not come back after 10 minutes, the page says "The box has not come back for 10 minutes. Check that it is switched on and connected; its screen shows its address. Reload this page when it is back."
+
+A box that freezes comes back by itself: it restarts on its own, and a network card that stops answering is connected again. Nothing is lost. To learn why the box restarted, ask Truchsess "Why did the box restart?" (administrators).
+
+## The update log [#update-log]
+
+Support may ask for the update log. It is under **Settings** › **Advanced** › **For support**, **Update log**: the update's name and one line, for example "Installed 11 December 14:02 · updates at night, 02:00 to 05:00" (or "updates with Update now"). **Details** shows the log. See [For support](/settings/advanced/support/#update-log).
+
+<NotYet>
+You cannot choose an older version than the one before, the time of the night update, or the time of the nightly safety copy. The copy outside the box exists only where Truchsess has set up its storage. Ask support.
+</NotYet>
 
 ## Related pages
 
 - [Updates](/admin/updates/)
 - [Safety copies and restore](/admin/backup-and-restore/)
+- [Backup setup](/setup/backup/)
+- [Releases](/releases/)
 - [Settings](/settings/)

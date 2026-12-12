@@ -1,124 +1,115 @@
 ---
 title: Safety copies and restore
-description: The recovery sheet, nightly safety copies, downloading a copy, and restoring on the same box or a new one.
+description: The recovery sheet, nightly safety copies, the copy outside the box, downloading a copy, restoring on the same box or a new one, and what to do after the box moved to new hardware.
 ---
 import NotYet from '~/components/NotYet.astro';
 import { Aside } from '@astrojs/starlight/components';
 
-Safety copies (backups) are on **Settings** › **Updates and safety copies**, part **Safety copies**. Since release 2026.10.25-3161da0 that part has **Make a safety copy now**, the newest three copies with **Download**, **Restore a safety copy** in one window, and the recovery sheet shown once; each is explained on [Updates and safety copies](/settings/updates/#safety-copies). Where this page and that one differ, that one describes the box.
+Safety copies (backups) are on **Settings** › **Updates and safety copies**, part **Safety copies**. Each line and button of that part is explained on [Updates and safety copies](/settings/updates/#safety-copies); this page has the steps.
 
 ## Who can do this
 
-The administrator, in the office on **https://truchsess.local/**. Safety copies cannot be made, downloaded or restored from the remote address: "For safety, the recovery key, backups and restores work only in the office."
+Administrators, in the office on the box's local address (for example **https://truchsess.local/**). Safety copies cannot be made, downloaded or restored from the remote address: "For safety, the recovery key, backups and restores work only in the office."
 
 ## What you need
 
 - The recovery sheet (its key) that was current when the copy was made.
-- For a restore: a moment when nobody works on the box. Everyone is signed out afterwards.
+- For a restore: a moment when nobody works on the box. Everyone signs in again afterwards.
 
 ## The recovery sheet
 
-The box makes no safety copy until a recovery sheet exists: "No recovery sheet yet: the box makes no safety copy until it exists."
+The box makes no safety copy until a recovery sheet exists. In the guided first setup you made it in step 3, **Your recovery sheet**. To check it, or to make it on a box that has none, see [Backup setup](/setup/backup/).
 
-1. Open **Settings** › **Updates and safety copies**, section **Safety copies**, part **Recovery sheet**.
-2. Press **Make the recovery sheet**.
-3. Save the key: **Copy**, or **Download as a file**. "The box shows this only once. Save it now, away from the box (a password manager, or printed and locked away)."
-4. Press **I have saved it**.
-
-The box keeps only the key's public half.
-
-**Make a new recovery sheet** replaces the key. Press it, then **Confirm new key**: "Backups made before it can then only be opened with the old key; keep the old key as long as you keep those backups." The column **Recovery sheet** of **Copies on this box** shows which sheet each copy needs: "this sheet" or "an earlier sheet".
+**Make a new recovery sheet** replaces the key, for example when the old one may be known to someone else. It asks first: "Make a new recovery sheet? Older copies still need the old one: keep it as long as you keep them." Press **Yes, make it**. The window **Your new recovery sheet** shows the key once: **Copy** or **Download as a file**, then **I have saved it**.
 
 ## Nightly safety copies
 
-- Every night at 03:30 in your company's time zone (**Settings** › **Your company**, **Time zone**), the box makes a locked (encrypted) safety copy.
-- Nightly and manual copies together: the newest 7 are kept.
-- In a copy: tasks and their history, people (their passwords only in protected form), installed agents and their answers, settings, the owner policy, the agents' workspaces, the SSH keys.
-- Never in a copy: the AI provider key, connection secrets (GitHub, API keys), the store enrolment, the remote access code.
-- Tasks that are running when a copy starts are waited for up to 5 minutes. After that, the copy notes that their unfinished files may be incomplete.
+- Every night after 03:30 in your company's time zone (**Settings** › **Your company**, **Time zone**), the box makes a locked (encrypted) safety copy: "The box makes one every night."
+- Nightly copies and copies made with **Make a safety copy now** together: the newest 7 are kept on the box.
+- A copy holds the box's databases (tasks and their history, people, agents and their settings, the memory) and the files the box needs.
+- A copy holds no outside password or key: the AI key, the connections' keys and sign-ins, the store enrolment, the remote access code. After a restore, the box lists what to enter again.
+- People's box passwords come back with the copy (the box keeps them only in a form nobody can read back), so everyone signs in with the password they had then. If a copy file and its recovery sheet are lost together, have everyone change their box password.
+- While the box makes a safety copy, what you start waits for it: "Waits for the safety copy, about 2 minutes".
 
-**Back up now** (at the top of **Safety copies**) makes a copy at once, for example before an update.
+## The copy outside the box [#the-copy-in-france]
 
-## The copy in France
+When Truchsess has set up storage outside the box for your box, the box also sends each night's copy there, locked: in a data center in France. **Settings** › **Updates and safety copies** then shows the tag **Also kept outside the box** and "Every night's copy is also kept outside the box, locked, in a data center in France. If the box is lost, a new box brings everything back with your recovery sheet."
 
-Once your storage in France is set up, the box also sends each night's copy there, locked with the same recovery sheet. Until then nothing leaves the box: the part **Copy in France** says "Not set up yet: the copy outside the box starts once your storage in France is set up."
+- Only your recovery sheet opens these copies.
+- About once a month the box opens the newest copy there to test it.
+- **Restore a safety copy** then also offers it, for example "The copy in France from 3 November, 03:30".
 
-After the first copy there, the part says, for example, "Last safety copy: today, tested on 3 November" and "Stored encrypted at our data centre in France". About once a month the box opens the newest copy in France to test it.
-
-- Only your recovery sheet opens these copies: "without it nobody, Truchsess included, can open the copies."
-- If the copy could not be sent for two nights, the part says "Your safety copy could not be sent for two nights. Your data is still on the box."
-- If the monthly test did not pass: "The monthly test of your safety copy did not pass. Your data is still on the box."
-- If the space is nearly used up: "The space for your safety copies is almost full. Old copies are thinned on their own; ask us for more space if this stays."
+Without that storage, the page says "Your copies are kept on this box. Download one now and then and keep it outside your office: a fire or a theft takes the box and its copies." Then [download a copy](#download-a-safety-copy) regularly.
 
 ## Download a safety copy
 
-In **Copies on this box**, press **Download** on a copy. The progress shows under the link, in the form "Downloading: ... of ... (...%)". The browser saves the file when it is complete. The file is called `truchsess-backup-` plus the time, and ends in `.age`. It is encrypted with the recovery sheet's key. Keep it outside the box.
+1. On **Settings** › **Updates and safety copies**, part **Safety copies**, press **Download** next to a copy.
+2. Wait. The line under it shows the progress, for example "Downloading: 1.2 GiB of 3.4 GiB (35%)". The browser saves the file when it is complete.
 
-If the connection breaks, the line says "The download broke ..." and nothing is saved. Press **Download** again.
+The file is called `truchsess-backup-` plus the time, and ends in `.age`. "The file is locked. Only your recovery sheet opens it." Keep it outside the box, apart from the recovery sheet.
 
-## Restore on the same box
+If the connection breaks, the line says "The download broke ...: the connection to the box was lost. Nothing was saved." Press **Download** again.
+
+## Restore on the same box [#restore-on-the-same-box]
 
 <Aside type="caution">
-"A restore puts the box back to the copy's state: tasks, agents, people and settings made after it are gone, and everyone signs in again."
+"Restore this copy? Work done after it is replaced, the box restarts its services and everyone signs in again."
 </Aside>
 
-1. On **Settings** › **Updates and safety copies**, section **Safety copies**, part **Restore**, choose the **Safety copy**: one of the box's copies, the copy in France (for example **The copy in France from 3 November, 03:30**) once your storage there is set up, or **A backup file from this computer** and then the **Safety copy file**.
-2. Paste **The key from your recovery sheet**, or choose it under **or the recovery sheet file**.
-3. Press **Restore**, then **Confirm restore** within 10 seconds.
-4. Follow the steps: "Open the backup with the recovery key", "Check the release and every file", "Keep a safety copy of the box", "Stop the services", "Put the backup in place", "Update the database to this release", "Start the services", "Check that everything runs".
-5. The box signs everyone out: "The restore has finished its work and signed everyone out." Sign in again with an account from the copy.
-6. Read the table **Enter these again** and enter each secret where it says.
+1. In the office, open **Settings** › **Updates and safety copies** and press **Restore a safety copy**.
+2. Under "Which copy?", choose one of the copies, the copy outside the box (when there is one), or **A file from this computer**. For a file, choose it under **The safety copy file**.
+3. Paste **The key from your recovery sheet**, or choose the recovery sheet file.
+4. Press **Restore**. The window asks once more; it also says what the memory loses, when the memory changed since the copy. Press **Restore** again.
+5. Wait while the steps are ticked off, for example "Open the backup with the recovery key", "Check the release and every file", "Keep a safety copy of the box", "Put the backup in place" and "Check that everything runs".
+6. The box signs everyone out: "The restore has finished its work and signed everyone out. Sign in again (with an account from the copy) to see what to enter again."
+7. Sign in. The window **Restored** says, for example, "The box is back as it was on 21 October, 03:30." and lists what to enter again, each with its place, for example "Connections · My connections". Press a line to open its place. Press **Done** when you are finished.
 
 If a step fails, the box returns to how it was before.
 
 ## Restore on a new box
 
-Use this when you move to a new box or replace a broken one.
+To move to a new box, or to replace a broken one, use **I am moving from another Truchsess box** on the new box's first screen, before any account exists. The steps are on [Move to a new box](/setup/backup/#move-to-a-new-box).
 
-1. Install the new box. See [Unbox and connect](/setup/unbox-and-connect/).
-2. Open **https://truchsess.local/**. On "Welcome to your Truchsess box", press **I am moving from another Truchsess box**. Do not create an account first.
-3. If the page asks for it, enter the code (**Code from the card**, or **Code from the installer**).
-4. Choose the **Backup file**. If the new box already has your storage in France, you can tick **Use the newest copy in France instead of a file** instead.
-5. Paste the **Recovery key**, or choose it under **or the recovery key file**.
-6. Press **Restore**.
-7. When it is done, read **Enter these again** and press **Sign in**. Sign in with an account from the copy.
+On a box that is already set up this is refused: "This box is already set up: sign in and restore under Settings > Safety copies." Restore there under **Settings** › **Updates and safety copies** instead.
 
-On a box that is already set up this is refused. Restore there under **Settings** › **Updates and safety copies** instead.
+## After the box moved to new hardware [#after-the-box-moved-to-new-hardware]
 
-## What you see afterwards
+When the box starts on other hardware, for example after a repair, it cannot open some of its stored sign-ins and keys. It sets them aside and deletes nothing. Your data, agents and safety copies on the box stay.
 
-The table **Enter these again** lists only what this box does not hold. Enter each one here:
+- **Home** shows the administrators an item "This box's hardware changed", for example "This box's hardware changed. 3 sign-ins were set aside, nothing was deleted." Under "Enter again:" it lists one link per page, each with what to enter there, for example **My connections** or **Keys for installed agents**. Press each link and enter that item again. **Ask Truchsess** helps.
+- Each person enters their own sign-ins (their mailbox, their calendar) on their own **Home**: "This box's hardware changed. Enter 1 of your sign-ins again:" with **Open My connections**. Administrators see only the name and the count, for example "Ivy must enter 2 own sign-ins again and sees them on Home."
+- What the box can make itself, it makes again: "The box made ... again by itself."
+- The copy outside the box pauses until it is set up again. Home and **Settings** › **Updates and safety copies** show the tag **Paused** and "The copy outside the box is paused: this box could not open its storage after the hardware change. Copies on the box continue every night. Old School sets the storage up again." You cannot enter this storage yourself: press **Ask Truchsess**, or ask support.
 
-| What | Where to enter it |
-| --- | --- |
-| The AI provider key | **Settings** › **Advanced** › **AI**, panel **Own AI key**: **Change AI provider**. With the managed AI, use the panel **AI of this box**, **Switch to managed AI with an activation code** (see [AI providers and lanes](/admin/ai-providers-and-lanes/#switch-to-managed-ai-with-an-activation-code)). |
-| GitHub | **Settings** › **Advanced** › **Connections**, panel **GitHub**: **Connect GitHub** |
-| The API key for a service | **Settings** › **Advanced** › **Connections**, panel **API keys** |
-| The store enrolment | **Settings** › **Advanced** › **Agents**, **Store connection**: **Enrol** |
-| Remote access (it is switched off) | **Settings** › **People and access**, **Reach the box from home** |
-
-"Nothing: this box still holds every password and key the copy's box had." means there is nothing to enter.
+Until a sign-in is entered again, its page says, for example, "Enter again (this box's hardware changed)".
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Back up now** | A safety copy at once. | Before big changes. | n/a |
-| **Download** | Saves a copy as a file. | Regularly. | n/a |
-| **Restore** (same box) | Puts the box back to the copy. | After a mistake you cannot fix otherwise. | No. Make a copy first, so you can restore that one. |
+| **Make a safety copy now** | A safety copy at once. | Before big changes. | n/a |
+| **Download** | Saves a copy as a locked file. | Regularly, without storage outside the box. | n/a |
+| **Restore a safety copy** (same box) | Puts the box back to the copy. | After a mistake you cannot fix otherwise. | No. Make a copy first, so you can restore that one. |
 | **I am moving from another Truchsess box** (new box) | Moves a box's work to a new box. | New or replacement box. | No. |
+| **Make a new recovery sheet** | Replaces the key. Older copies still need the old one. | The key may be known to someone else. | No. Keep the old sheet as long as you keep its copies. |
 
 ## If it does not work
 
-- "This recovery key does not open this backup. Use the recovery key that was current when the backup was made. Nothing was changed."
-- "This backup comes from a newer release (...). Update this box first, then restore."
-- "The disk is full: the restore stopped and the box was put back. Free some space and try again."
+| What you see | What to do |
+| --- | --- |
+| "This recovery key does not open this backup. Use the recovery key that was current when the backup was made. Nothing was changed." | Use the sheet that was current when the copy was made. |
+| "That is not a recovery key. It is the line that starts with AGE-SECRET-KEY-1, from the file you saved when the key was created." | Type the key exactly as it is on the sheet, or choose the sheet's file. |
+| "This backup comes from a newer release (...). Update this box first, then restore." | Update the box ([Updates](/admin/updates/)), then restore. |
+| "The disk is full: the restore stopped and the box was put back. Free some space and try again." | Nothing changed. Ask support if you do not know what to remove. |
+| "For safety, the recovery key, backups and restores work only in the office." | Open the box's local address in the office. |
+| **Make a safety copy now** cannot be pressed | Make the recovery sheet first ([Backup setup](/setup/backup/#make-the-recovery-sheet)), or wait: a copy or a restore is running. |
 
 <NotYet>
-You cannot choose the time of the nightly copy or keep more than 7 copies on the box. The storage in France is set up for each box by Truchsess in a later update; until then, download your copies and keep them safe. A copy file can be up to 16 GiB for an upload.
+You cannot choose the time of the nightly copy or keep more than 7 copies on the box. Storage outside the box is set up by Truchsess for each box; you cannot set it up or enter it again yourself. Without it, download your copies and keep them safe. A copy file can be up to 16 GiB for an upload.
 </NotYet>
 
 ## Related pages
 
+- [Updates and safety copies](/settings/updates/#safety-copies)
 - [Backup setup](/setup/backup/)
 - [Updates](/admin/updates/)

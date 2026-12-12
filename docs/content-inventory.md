@@ -177,6 +177,9 @@ portal; neither can install, approve or administer.
 
 ### System
 
+Superseded since release 2026.10.25-3161da0: no "Check for updates" and no "Roll back" any more. What the release
+2026.12.11-99ea4b8 shows is in section 24h.
+
 | Label | What it does | Undo |
 | --- | --- | --- |
 | "Running release", "Newest available" | Shows the running and the newest signed release. | n/a |
@@ -208,6 +211,9 @@ Update facts:
   Nothing was changed. Try again later."
 
 ### Backups
+
+Superseded: the safety copies are on Settings > Updates and safety copies. What the release
+2026.12.11-99ea4b8 shows is in section 24h.
 
 | Label | What it does | Undo |
 | --- | --- | --- |
@@ -477,14 +483,14 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G11 | Knowledge, workboard and products | See, search or edit the company knowledge in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
-| G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit" and "Details (update log)"; send them with a description to support. | Support. |
+| G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit", and the update log (Settings > Advanced > For support, Update log, Details); send them with a description to support. | Support. |
 | G15 | Knowledge, workboard and products | Withdraw a request. | Deny pending requests. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
 | G16 | Knowledge, workboard and products | An approved request for another agent installs it. | Approval only records the request. The administrator installs the agent under Team. | Administrator. |
 | G17 | Agents and the store | A second copy of a store agent when the store does not sell copies. | When the store sells copies, the agent's settings offer Add another copy. Otherwise a signed package file can be installed several times. | Support. |
 | G18 | Agents and the store | Roll back an agent to an earlier version. | Not offered. Uninstall and install the earlier signed file (the workspace is lost). | Support. |
 | G20 | Agents and the store | Leave the store (undo enrolment). | Not offered in the portal. Cancel every subscription. | Support. |
 | G21 | The box | Change the box's name or address (always `truchsess.local`; `myai.local` also works). | None. | Support. |
-| G23 | The box | Choose the backup time or how many backups are kept, or back up to another place automatically. | Backups run at 03:30 and 7 are kept. Download a backup and keep it elsewhere. | Administrator. |
+| G23 | The box | Choose the time of the nightly safety copy or how many copies are kept, or set up (or enter again) the storage for the copy outside the box. | The box makes a copy every night after 03:30, box time, and keeps the newest 7. Truchsess sets up the storage outside the box for each box; without it, download a copy now and then and keep it outside your office. | Support. |
 | G24 | The box | A model running on the box ("On this box only"). | No local model ships yet; this choice refuses every run. Use PHOENIQS (Switzerland) for "Switzerland only". | Administrator. |
 | G26 | The box | Remote sign-in for secrets (passwords, keys, updates, knowledge import). | Do these in the office on the local address. | Administrator. |
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
@@ -494,12 +500,13 @@ an agent still cannot see pictures, which /use/attach-files/ says).
 | G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
 | G32 | Approvals and autonomy | A different autonomy level for one install of a package. | A level applies to every install of the package. Install a separate package if you need different levels. | Administrator. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions can be raised to "Waits for your check" only. To approve each change, remove the repository permission and ask the agent to describe the change in its answer. | Administrator. |
-| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Hold to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
+| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
 | G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
 | G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
+| G50 | The box | Go back more than one version, or choose the time of the night update. | Settings > Updates and safety copies offers only the version before (in the office). Updates at night run between 02:00 and 05:00, box time. | Support. |
 
 ## 16. Workers (store functions)
 
@@ -652,10 +659,10 @@ The one-time administrator code (installer, "Code from the installer") and the a
 
 | Label | Who | What it does | Undo |
 | --- | --- | --- | --- |
-| "Hold to talk" (next to Send), "Release to stop · N s", "Making text…" | Both | Records up to 60 s; the box turns it into text in the message box ("Check the text, then tap Send."). Never sends, approves or accepts. Slide off to cancel. | Edit the text. |
+| "Tap to talk" (next to Send), "Tap to stop · 0:12 of 1:00", "Making text…" | Both | Records up to one minute (tap again to stop; Space while the key is selected). The box turns it into text and sends it at once, marked "Spoken" ("Sent as you said it."). Into the message box instead, for Send, when an agent waits for an answer or a message is still being sent. Never approves or refuses. Escape cancels ("Cancelled: nothing was sent to the box."). | n/a |
 | "Spoken": Auto, Deutsch, English | Both | The spoken language, kept per person. | Yes. |
 | "Read answers aloud", "Read aloud", "Stop reading" | Both | Reads an answer with a voice on the phone (local voices only): "No voice on this phone reads without the internet". | Yes. |
-| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off hides "Hold to talk" for everyone. | Yes. |
+| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off: "Voice input is off: nobody on this box sees "Tap to talk"." | Yes. |
 
 Audio goes only to the box ("Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored."). On the remote address: "On the remote address your recording passes through Cloudflare on its way to this box." Voice works on the remote address. Activity: one line per clip, never the text. Not offered: the phone's own speech recognition (gap G36).
 
@@ -753,6 +760,26 @@ Not checkable from the box's code, so left out of the pages:
 - GitHub and API keys still name **Settings** › **Advanced** › **Connections** on `/admin/connections/`
   and `/setup/connections/`; the box's list has no such topic any more (`/#advanced/connections` leads
   to Your own apps). Not rechecked in this part.
+
+## 24d. Docs part 9: Home and Team
+
+Checked against truchsess master `ae75e9e` (#305, #381 and #437 Home; RD7c: Your agents, Recent
+results, Waiting for others and Answers to your requests moved from Home to Team, and the Box tiles
+to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results; #464 hand-offs come
+back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
+Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
+this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
+sent at once as spoken (section 23). Home decides in place only an agent's website request (Allow or
+Refuse); every other approval opens its card in the chat (YC1, #651). A protected action is refused on
+the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
+
+Notes from the box's code, not changed in the pages:
+- **Your account** still says "use Remember this" in one line, while the rest of the box says
+  "Teach the agent". The pages use "Teach the agent".
+- The chart on Team carries the heading "Rooms" in the page's markup, while rooms are hidden. The
+  pages do not name that heading.
+- Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
+  use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
@@ -2009,3 +2036,41 @@ The sections above, as in #188's body (its #182 text is a shorter part of #182's
 - **Building Truchsess from box 1:** P.O. Truchsess writes a plan, the CEO approves it once, Bob opens one issue per pull request, and Claude Code on GitHub builds each one.
 - **Who merges:** the CEO, during the pilot. Changes that touch sign-in, permissions, the network, keys, updates and installs, sandboxing, data migrations or the rules themselves always wait for the CEO.
 - **Updates:** box 1 updates only when the CEO presses **Update now**; customers get a release only when the CEO publishes it in the store.
+
+## 24h. Docs part 13: Updates and safety copies
+
+Checked against release **2026.12.11-99ea4b8** (truchsess master `99ea4b8`). Pages: `/settings/updates/`,
+`/admin/updates/`, `/admin/backup-and-restore/`, `/setup/backup/`. The Settings page explains each line and
+button; the three other pages give the steps and link to it.
+
+- **Updates** (T135, #202, #227, #260, H5, H6, H8): "The box has the December 2026 update." and the small
+  line "2026.12.11-99ea4b8, installed 11 Dec · Last checked: Today, 14:05." No "Check for updates": the page
+  asks the store when its last answer is older than an hour; a failed check shows its reason and "Try again".
+  A waiting release: "2026.12.11-99ea4b8 is ready.", three lines of what is new, "Show all N" lists every
+  line on the page (it replaced #202's "and N more"), "What is new" opens the window, and "Release notes on
+  the website" links the release's entry on `/releases/` when the manual has it. The button says what it
+  updates ("Update now: the box and 2 agents", "Update now: Penn and Gideon"); Update now checks first when
+  the last check is older than 15 minutes (Home's too). "Install updates automatically" (on: "the box
+  installs updates at night, after the safety copy"); an existing box asks once on Home. An agent's version
+  that asks for more: "Answer on Home", then Allow or Not now on Home.
+- **If something goes wrong**: "Let Truchsess fix it", "Restart the box" (also clears a damaged engine
+  database, #273), and "Go back to 2026.12.08-b0465b2 (the version before this one)" (#260 item 19 replaced
+  #202's "Go back to the update of <day>"; office only; hidden after the box went back by itself). No "Roll
+  back" button any more. A frozen box restarts by itself (#242); "Why did the box restart?" in Truchsess.
+- **Update log** (Settings > Advanced > For support): "Installed 11 December 14:02 · updates at night,
+  02:00 to 05:00" and Details.
+- **Safety copies**: "Make a safety copy now", the newest three copies with Download, "Restore a safety
+  copy" in one window, the window "Restored" with what to enter again, the recovery sheet shown once. The
+  copy outside the box ("Also kept outside the box") only where Truchsess set up its storage (its part 2,
+  the store handing out storage, is not built: G23).
+- **After a move to new hardware** (MB1b, #452): Home's item "This box's hardware changed" lists one link per
+  page; each person enters their own sign-ins on their own Home; the copy outside the box shows "Paused"
+  with the box's own line ("... Old School sets the storage up again.") and Ask Truchsess.
+
+Notes from the box's code, not changed in the pages:
+- The first screen's restore refusal still says "restore under Settings > Safety copies"; the page is
+  called Updates and safety copies. The pages quote it as the box shows it.
+- The off-box warnings (two nights not sent, the monthly test, the space) are built but not shown on
+  Settings > Updates and safety copies or Home in this release; the pages do not quote them.
+- `/use/home.mdx` does not describe the item "This box's hardware changed" yet, nor the tag "Update" on an
+  agent's version that asks for more.
