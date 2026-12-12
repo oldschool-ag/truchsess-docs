@@ -1,26 +1,22 @@
 ---
 title: Install and manage agents
-description: Install, update, change and uninstall agents from the store or from a signed package file, and set what they may do.
+description: Add, install, update, change and remove agents, from the store or from a signed file, and see what they may do.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-An [agent](/start/glossary/#agent) is the helper that does the work. It comes in a package: a signed file that ends in `.truchsess-bundle.tar`. Everyone sees the agents on the page **Team**, and each person has their own agents there. The administrator also adds agents from the **Store** there. Files, the store connection, each install in detail and the trusted publishers are in **Settings** › **Advanced** › **Agents**. The rules for every agent are in **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-
-**Settings** › **Advanced** › **Agents**, from top to bottom: **Update or install from files**, **Store connection**, **Installed agents in detail**, **One file in detail**, **Trusted publishers**.
-
-**Settings** › **Advanced** › **Agent rules**, from top to bottom: **Owner policy**, **Which AI providers may see your data**, **Autonomy levels**, **Agents may work on a schedule**, **Grant a standing approval**, **Standing approvals**. The panel **Autonomy levels** is explained on [Autonomy levels](/admin/autonomy-levels/). The data rule is explained on [AI providers and lanes](/admin/ai-providers-and-lanes/).
+An [agent](/start/glossary/#agent) is the helper that does the work. Everyone sees the agents on the page **Team**, and each person has their own agents there. The administrator adds agents from the **Store**, which is a button on **Team** and an entry in the initials menu. Each agent has its own settings page for administrators: on **Team**, click the agent's card, then press **Settings for this agent**. Agents from signed files are in **Settings** › **Advanced** › **Agents from files**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
 
 How the store checks publishers and packages before they reach you: [Trust](https://faivr.ai/docs/trust) in the store's documentation.
 
 ## Who can do this
 
-- **The administrator** installs, updates, changes and removes agents, adds copies, decides who may use an agent and what it may do, and allows work on a schedule. Trusting a publisher works only in the office, on the local address.
+- **The administrator** installs, updates, changes and removes agents, adds copies, decides who may use an agent and what it may do. Trusting a publisher works only in the office, on the local address.
 - **Everyone** has their own agents: adds an agent with its card's button (a member asks an administrator first), removes it from their own agents, asks to allow a permission, and switches an agent's routines on for themselves.
 
 ## What you need
 
 - For a store agent: the box is connected to the store and the function is subscribed. See [Store](/admin/store/).
-- For a signed file: the file ends in `.truchsess-bundle.tar` and its publisher is trusted on the box (see [Trusted publishers](#trusted-publishers)).
+- For a signed file: the file ends in `.tar` and its publisher is trusted on the box (see [Trusted publishers](#trusted-publishers)).
 
 ## Your agents
 
@@ -31,71 +27,79 @@ The page **Team** shows cards in two rows:
 - **Your agents**: the agents you may use. Truchsess, the agent that comes with the box, is always first.
 - **More agents on this box**: the other agents on the box. Each card has **Add this agent** (or **Add these agents** for a function with several agents).
 
-An agent you install from the store or from a file goes into your own **Your agents**. The other people add it themselves, or you add them under **Who may use it** on its card.
+An agent you install from the store or from a file goes into your own **Your agents**. The other people add it themselves, or you add them under **Who may use it** on its settings page.
 
 ### Add an agent to your agents
 
 1. Open **Team**.
 2. Under **More agents on this box**, press **Add this agent** on the agent's card.
 
-An administrator gets it at once: "Added. ... is in your agents." For a member, the button asks an administrator: "You see the answer here and on Home." The card then shows whom you asked and at what time. The administrator answers on **Home**, section **Needs you** ("... asks to use ..."), with **Allow** or **Not now**. The member sees the answer on the card and on **Home**: "... allowed .... It is in your agents now." or "... did not allow ... for now." A member can ask once a day per agent.
+An administrator gets it at once: "Added. ... is in your agents." For a member, the button asks an administrator: "Asked .... You see the answer here and on Home." The administrator answers on **Home**, section **Needs you**, with **Allow** or **Not now**. The member then reads on **Home**: "... allowed .... It is in your agents now." Asking again the same day gives "You asked already. You see the answer here and on Home."
 
 Adding an agent costs the person nothing. The company pays for its agents.
 
-### Open an agent's settings
+### The agent's panel
 
-Click a card to open the agent's settings: a panel beside the page, or the whole screen on a phone. Everyone sees:
+Click a card on **Team** to open the agent's panel: beside the page, or the whole screen on a phone. Everyone sees:
 
-- **Start a chat**;
-- **Recent tasks**: your last five tasks with this agent;
-- "What ... may do": every permission the agent asks for, in plain words, with its state (see [What an agent may do](#what-an-agent-may-do));
-- **Works on its own**, when the agent offers work on a schedule (see [Agents that work on a schedule](#agents-that-work-on-a-schedule));
+- **Start a chat**, which opens a chat with the agent;
+- **Now**: what it works on now;
+- **Routines**, when the agent offers work on a schedule (see [Agents that work on a schedule](#agents-that-work-on-a-schedule));
+- **Recent tasks**: your own last tasks with this agent, or "No tasks yet.";
+- "What ... may do", for members: every permission the agent asks for, with its state (see [What an agent may do](#what-an-agent-may-do));
 - "Your connections ... uses", when the agent uses one of your connections;
 - **How it works with you**: what the agent learned from you;
-- **Its AI**: the AI the agent works on, for example "AI: the box's level (Standard: Kimi K2.6)";
-- **Remove from my agents**, which takes it off your own row. You can add it again under **More agents on this box**. An agent that is open to everyone stays in your agents.
+- **Its AI**, for members: the AI the agent works on;
+- **Remove from my agents**, which takes it off your own row: "Remove ... from your agents? You can add it again under More agents on this box."
 
-An administrator also sees the part **For administrators**:
+An administrator also has **Settings for this agent**. More about the card and the panel: [Team](/use/team/).
 
-- **Name**: the agent's name and **Rename** (see [Name and rename an agent](#name-and-rename-an-agent)).
-- **AI for this agent**: the AI model and its reasoning, and up to three second opinions. See [Choose an agent's AI](/admin/agent-ai/).
-- **Who may use it**: choose **Everyone** or **These people**. **Everyone** also covers people you add later: "Every person on this box may use ..., also people you add later." With **These people**, the list shows each person with **Remove**; choose a person and press **Add** to add one. Truchsess is always for everyone: "Truchsess is for everyone on this box".
-- **Allowed without asking**: the agent's standing approvals, read only. They are changed in **Settings** › **Advanced** › **Agent rules**.
-- **Its install answers**: what you answered at install.
-- **Another copy** with **Add another copy**, when the store sells copies of the agent (see [Add another copy](#add-another-copy)).
-- **Remove from this box**, then **Confirm remove**: "Every binding is reversed and its workspace is removed; nobody can use it after that." For a store function, all of its agents are removed together. A paid copy beyond the first has **Stop this copy** instead (see [Add another copy](#add-another-copy)).
+### The agent's settings page (administrators)
 
-On the page **Team** an administrator also has the button **Store**. See [Store](/admin/store/).
+**Settings for this agent** opens the agent's own page. At the top, **Talk to** and the agent's name opens a chat with it. Then, from top to bottom:
+
+- **Version and update**: its version and a waiting update (see [Update](#update)).
+- "What ... may do": every permission with its state. For a function, its agents by role (see [Functions with several agents](#functions-with-several-agents)).
+- **Owner rules**: "The company rules apply to .... What you allow for ... alone is a line under What it may do." See [Owner policy](#owner-policy).
+- **Allowed without asking**: what the agent may do without asking you first, with **Grant** and **Revoke**. See [Autonomy levels](/admin/autonomy-levels/#allowed-without-asking).
+- **Subscription and AI**: part **Its installs and subscription** (see [Installed agents in detail](#installed-agents-in-detail)), and the agent's AI (see [Choose an agent's AI](/admin/agent-ai/)).
+- **Who may use it**: **Everyone** or **These people**. **Everyone** also covers people you add later: "Every person on this box may use ..., also people you add later." With **These people**, choose a person and press **Add**, or press **Remove** next to a person. Truchsess is always for everyone: "Truchsess is for everyone on this box."
+- **Websites**: which websites the agent may read. See [Websites](/use/websites/).
+- **Connections it uses**: the GitHub organisations it works in, and each key it needs, with **Open Advanced** (see [Keys for installed agents](#keys-for-installed-agents)).
+- One part per product with its repositories, each with **Change**, when the agent works on repositories.
+- **Its install answers**: what you answered at install, or "It asked nothing at install."
+- **Name**, with **Rename** (see [Name and rename an agent](#name-and-rename-an-agent)).
+- **Another copy** (see [Add another copy](#add-another-copy)).
+- **Uninstall**, with **Remove from this box** (see [Uninstall](#uninstall)).
 
 ### What a card shows
 
-- The agent's name and one line under it: the store function it belongs to. An agent installed from a file shows the store function its package belongs to, or the package's own title.
-- The agent's face: the picture of its store function, however the agent was installed. The box refreshes the store's list and its pictures once a day by itself; a picture that could not be loaded is fetched again the next day. Until then the card shows the agent's first letter.
-- An agent installed from a file says so on its card and at the top of its settings: "Installed from a file, not from the store: no updates from the store."
-- One grey line with the AI it works on, for example "AI: GPT-5.6 Sol on your ChatGPT plan, highest reasoning". See [Choose an agent's AI](/admin/agent-ai/).
-- A tag with its state, for example "Idle", or "Working on: ..." with what was asked while it works.
-- Its last line: when it last finished a task and what was asked, for example "Last task finished 13 Oct: Check example-bakery.ch". It never shows the agent's own answer. Open the task or **Home** › **Recent results** for that.
-- When your own last task with it failed: "Problem:" and the reason, with **Open the task** and **Ask Truchsess why**. A card shows only your own tasks, for administrators too; a colleague's failed task is not on your card. An agent you have not used yet has no tag.
-- For administrators: the agent's cost this month, "This month" and the amount in your budget's currency, or "No cost recorded". It is the same amount as in **Settings** › **Advanced** › **AI**, panel **Costs in detail**.
-- For administrators: what the agent needs from you, at most one line, for example a repository it cannot reach, with the buttons that fix it. The fix applies to every agent of the function that needs it.
-- For administrators: a question skipped at install, for example "Strategy has no website to look at yet. 1 question to answer." The button, for example **Choose Strategy's website**, opens the question on the card. Type the answer and press **Save**: "Saved. Strategy may use it now." The same question is in the agent's "What ... may do": "This question was skipped when the agent was installed. Answer it below to allow it." A member reads that an administrator chooses it.
+A card on **Team** shows the agent's name and function, its face, a tag with its state (for example "Idle", or "Working on:" and what was asked), its last finished task, and what needs you. An administrator also sees its cost this month ("This month" and the amount, or "No cost recorded"), a question skipped at install, for example "Strategy has no website to look at yet. 1 question to answer.", and what the agent needs from you, with the buttons that fix it. The full list is on [Team](/use/team/).
+
+An agent installed from a file says so: "Installed from a file, not from the store: no updates from the store."
 
 ### What an agent may do
 
-"What ... may do" in the agent's settings is the one place for what this agent may do. Each line has one state:
+"What ... may do" is the one place for what this agent may do. Each line has one state:
 
 | State | Meaning |
 | --- | --- |
 | "Allowed" | Your company rules allow it. |
 | "Allowed for this agent only" | An administrator allowed it for this agent alone. |
-| "Not allowed by your company rules" | The owner policy does not allow it. |
-| "Declined at install" | It was declined when the agent was installed, for example a skipped question. An administrator answers a skipped question right there. |
+| "Not allowed by your company rules" | The company rules do not allow it. |
+| "Declined at install" | It was declined when the agent was installed, for example a skipped question. An administrator answers a skipped question right there: "This question was skipped when the agent was installed. Answer it below to allow it." |
 | "Needs a connection" | It needs a connection first, for example your mailbox. |
 
-- **Administrator:** press **Allow for** and the agent's name on a line, then confirm. Only this agent gets it, at once. A protected permission (publishing, sending messages, spending, passwords and keys, deploying) asks you to tick a second line first: "I understand this and allow it for ... only." **Remove** takes it back: "The company rules apply to ... again."
+- **Administrator:** press **Allow for** and the agent's name on a line, then confirm. Only this agent gets it, at once. A protected permission (publishing, sending messages, spending, passwords and keys, deploying) asks you to tick a second line first: "I understand this and allow it for ... only." **Remove** takes it back.
 - **Member:** press **Ask to allow** on a line. The administrator decides on **Home**, section **Needs you**. You see the answer on the line and on **Home**.
 
-All hand-offs of one agent are one line, with **Allow all hand-offs for** and the agent's name. **Details** shows each agent it can hand work to, each with its own **Allow**. An agent that is not installed here is marked "(not installed)".
+All hand-offs of one agent are one line, "Hand work to other agents", with **Allow all hand-offs for** and the agent's name. **Details** shows each agent it can hand work to, each with its own **Allow for** and the agent's name. An agent that is not installed here is marked "(not installed)". How a hand-off looks in the chat: [Team](/use/team/) and [Hand-offs between agents](/use/follow-a-run/#hand-offs-between-agents).
+
+Some things no agent gets, whatever you allow:
+
+- An agent either reads private messages (mail, chats, customer records) or reaches the internet, never both. See [Set aside: messages or internet](#set-aside-messages-or-internet).
+- No agent can change the settings of the box's own assistant engine or install add-ons to it.
+- An agent never sends mail. Its mail drafts wait in Truchsess, on the task, and you send them yourself.
 
 ### Functions with several agents
 
@@ -103,65 +107,41 @@ Some store functions have several agents that work together, for example Bob for
 
 The card stays one card while some of its agents are missing. Administrators then see a line such as "5 of 7 installed. Install the rest". Click it to open the **Store** at that function.
 
-A function with a lead answers as one agent. You talk to the lead, for example Bob, and Bob decides which of his roles takes the task, and can hand it to several in turn. In **Chat** the function is one entry. The run shows the chain, for example "Bob → QA Reviewer → Merge Gate", what each role did and what it cost, and the total. A role that would change a repository still waits for your approval.
+A function with a lead answers as one agent. You talk to the lead, for example Bob, and Bob decides which of his roles takes the task, and can hand it to several in turn. The task shows the chain, what each role did and what it cost, and the total. A role that would change a repository still waits for your approval.
 
-The function's settings list its agents by role, each with its own "What ... may do". The lead may hand work to the roles of its own team; that comes with the install. In the lead's "What Lead may do", the line "Hand work to other agents" has **Details**: each hand-off is listed there with **Remove**. "It comes with ...: the lead hands work to the roles of its own team. Remove takes it away." After you remove one, it reads "An administrator took this away. Allow gives it back.", and **Allow for** gives it back. An update or **Apply the rules** keeps a removed hand-off away. Hand-offs to agents outside the team stay under your [agent rules](/admin/agent-rules/).
+The function's settings page lists its agents under "The agents in ...": "... is one function from the store. You talk to ...; ... decides which role takes the task and hands it on." Each role has its own "What ... may do". The lead may hand work to the roles of its own team; that comes with the install. In the lead's "What ... may do", the line "Hand work to other agents" has **Details**: each hand-off is listed there with **Remove**. "It comes with ...: the lead hands work to the roles of its own team. Remove takes it away." After you remove one, it reads "An administrator took this away. Allow gives it back.", and **Allow for** gives it back. An update or **Apply the rules** keeps a removed hand-off away.
 
-Only the lead has **Start a chat**. An administrator has **Test this role alone** on each other role: it opens **Chat** with that one role, for testing. A member who sends a task to one role reads "Ask ... decides which role takes the task and hands it on." and nothing starts.
+An administrator has **Test this role alone** on each role: it opens a chat with that one role, for testing. A member who sends a task to one role reads "Ask .... ... decides which role takes the task and hands it on." and nothing starts.
 
-A function has one lead per copy. Installing a second lead outside a new copy is refused with a sentence that names the first one, "... already has a lead: ...", and says to remove that lead from this box first.
-
-**Settings** › **Advanced** › **AI**, panel **Costs in detail**, part **Per agent this period**, lists the function's tasks one line each, with the chain and its cost.
+**Settings** › **Advanced** › **Your own AI**, section **Costs in detail**, lists the function's tasks one line each, with the chain and its cost.
 
 ### Installed agents in detail
 
-**Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, lists every install on the box with what you can do with it. There is one card per function you subscribed to and one card per package installed from a file, marked "Installed from a file".
+On the agent's settings page, part **Subscription and AI**, **Its installs and subscription** shows each install of the agent with what you can do with it. For a store function it also shows the subscription with **Cancel subscription** and **Manage subscription**. See [Store](/admin/store/#manage-a-subscription).
 
-A function's card shows its name, its monthly price, a badge with the subscription state and a line in words, for example "Subscribed, not installed yet". It also holds **Cancel subscription** and **Manage subscription**. See [Store](/admin/store/#manage-a-subscription).
-
-Inside the card, each agent of the function is listed with each of its installs. One install shows:
+One install shows:
 
 - its name, and the product it works for, if any;
-- its state in words, for example "Running";
+- its state in words, for example "Running" (see [What you see afterwards](#what-you-see-afterwards));
 - "Ready", or "Needs ... from the admin" with **Open Connections**, while it is a working install. See [Connections](/admin/connections/#what-ready-means);
-- its lane, for example "Standard lane";
-- how many permissions it was granted;
 - your install answers, one per line;
-- "What ... may do": each permission with its state. **Allow for** and the agent's name allows one line for this agent only;
-- only the buttons its state allows (see the table below);
+- "What ... may do": each permission with its state;
+- only the buttons its state allows;
 - **Details**: **Version**, **Model**, **Came from**, **State on record**, the lists "Granted:" and "Declined:", and under **Technical details** the **Package id**, **Install id**, **Agent id** and **Sandbox**.
-
-The page fits a screen from 360 px wide. Nothing scrolls sideways.
 
 ## Trusted publishers
 
-New to Agent rules? Read [Agent rules explained](/admin/agent-rules/) first: what decides what an agent may do, in plain words, with examples.
+An agent is installed only when its file is signed by a publisher the box trusts. For the store's own publisher you need no key: press **Allow agents from** and the publisher's name above the cards in **Team** › **Store**. See [Store](/admin/store/#the-publisher-is-not-trusted-here-yet).
 
-An agent is installed only when its package is signed by a publisher in this list. When the list is empty, it says "No publisher is trusted yet. Every install fails closed until one is registered."
-
-For the store's own publisher you need no key: press **Allow agents from** and the publisher's name above the cards in **Team** › **Store**. See [Store](/admin/store/#the-publisher-is-not-trusted-here-yet).
-
-For another publisher:
-
-1. Open **Settings** › **Advanced** › **Agents**, panel **Trusted publishers**.
-2. Paste the key under **Public key (PEM, from the .pub file)**, or choose the file under **Or upload the .pub file**.
-3. Enter a **Label**, for example the publisher's name.
-4. Press **Add publisher**.
-
-**Remove**, then **Confirm remove**, takes a publisher off the list: "Agents signed with it can no longer be installed or updated; installed agents keep running."
+For another publisher, use **Settings** › **Advanced** › **Agents from files**, section **Trusted publishers**: paste the key under **Public key (PEM, from the .pub file)**, enter a **Label** and press **Add publisher**. When the list is empty, it says "No publisher is trusted yet: every install from a file fails until one is added." Each step is on [Agents from files](/settings/advanced/files/#publishers).
 
 ## Owner policy
 
-How the owner policy combines with install answers, levels and the data rule: [Agent rules explained](/admin/agent-rules/).
+The company rules (the owner policy) are the list of permissions any agent may receive. An agent receives the permissions it asks for that are also on this list, plus what your install answers allow. Everything else is declined at install. How the rules combine with install answers, levels and the data rule: [Agent rules explained](/admin/agent-rules/).
 
-The owner policy is the list of permissions any agent may receive. An agent receives exactly the permissions it asks for that are also on this list, plus what your install answers allow. Everything else is declined at install. A new box starts with a recommended policy: an agent's own files and tools, reading the websites a person names in a task, the person's mail (read and draft), calendars, Home, the company memory, the company task list, the cheap and standard levels of AI, and publishing and sending messages (each still asks first).
+A new box allows: an agent's own files and tools, its own browser, reading the websites a person names in a task, the person's mailboxes (read, and drafts in Truchsess) and calendars, Home, the company memory, the company task list, your customers (read and suggest), the cheap and standard levels of AI, and publishing and sending messages (each still asks first). It does not allow: the internet addresses your company allows, the strongest level of AI, spending, stored passwords and keys, deploying, on-chain transactions and handing work to other agents.
 
-1. Open **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**.
-2. Read the families: **Workspace**, **Commands**, **Internet**, **Repositories**, **Knowledge**, **Workboard**, **Delegation**, **Protected actions**, **Model lane**, **Browser**, **Company mail**, **Calendars**, **Home**, **Company memory**.
-3. Tick a permission to allow it. For a permission with a value (a host, a repository, a product, an amount, a level of AI), enter or choose the value and press **Allow**. Press **×** on a value to remove it.
-4. Press **Save policy**. Next to the button you see "Saved ..." with the time, or "Not saved: ..." with the reason.
-
-To allow a permission for one agent only, open the agent's line under "What ... may do" and press **Allow for** and the agent's name. The owner policy then says "Also allowed for:" and the agent.
+To allow a permission for one agent, press **Allow for** and the agent's name on its line under "What ... may do" (see [What an agent may do](#what-an-agent-may-do)). The rest of your agents keep the company rules. On the agent's settings page, part **Owner rules**, **Open the company rules** opens **Settings** › **Advanced** › **Your own AI**, section **Which AI providers may see your data**.
 
 The words the portal shows, for example:
 
@@ -169,22 +149,24 @@ The words the portal shows, for example:
 | --- | --- |
 | Workspace | "Read its own files", "Create and change its own files" |
 | Commands | "Use its own tools, closed off from the rest of the box" (never on the box itself) |
-| Internet | "Reach the internet addresses your company allows", "Reach one named host", "Read the websites a person names in a task (only those, only for that task)" |
-| Repositories | "Read one repository", "Push its own branches and open pull requests on one repository, never merges (includes read)", "Read test results and logs in one repository", "Comment on and review pull requests in one repository", "Create and update issues in one repository" |
+| Internet | "Reach the internet addresses your company allows", "Reach one named host", "Read the websites a person names in a task (only those, only for that task)", "Search the web and read the pages it finds (read only)", "Ask to read other websites (the person allows each with one click, for that task only)" |
+| Repositories | "Read one repository", "Push its own branches and open pull requests on one repository, never merges (includes read)", "Read test results and logs in one repository", "Comment on and review pull requests in one repository (never pushes, never approves, never merges; includes read)", "Create and update issues in one repository" |
 | Knowledge | "Read one product's knowledge", "Write one product's knowledge" |
+| Plans | "Write plans for its product that an administrator approves once (a plan allows nothing before that)" |
 | Workboard | "Read the company task list", "Change the company task list" |
-| Delegation | "Hand work to one other installed agent" |
+| Hand-offs | "Hand work to one other installed agent" |
 | Protected actions | "Publish content outside (asks first)", "Send a message to a person or an external system (asks first)", "Spend money up to a per-action limit (asks first)", "Read or use a stored password or key (asks first)", "Deploy or release (asks first)", "Submit an on-chain transaction (asks first)" |
-| Model lane | "Use one level of AI (cheap, standard or the strongest)" |
+| Level of AI | "Use one level of AI (cheap, standard or the strongest)" |
 | Browser | "Open web pages and take screenshots with its own browser (needs its own tools and the allowed addresses)" |
-| Company mail | "Read the company mailbox of the person who gives the task", "Write drafts in the company mailbox of the person who gives the task (never sends)" |
+| Mail | "Read your mailboxes (company and private) when you give Penn a task", "Write mail drafts in Truchsess for your mailboxes (company and private) when you give Penn a task (never sends)" (the line names the agent) |
 | Calendars | "Read the calendars of the person who gives the task (never changes them)" |
 | Home | "Put items on Home for the person it works for (tasks, meetings, drafts, reports)" |
 | Company memory | "Search the company memory (company, its products, its own and the person's records)", "Propose what the company memory keeps (a person or the administrator decides what guides later work)" |
+| Customers | "Sees your customers and engagements", "Suggests new customers, engagements and follow-ups for your OK", "Updates the stage of your own engagements from clear mails, with Undo" |
 
-A repository, product or website chosen as an install answer is allowed by that answer. You do not have to list it in the owner policy.
+A repository, product or website chosen as an install answer is allowed by that answer. It does not have to be in the company rules.
 
-A saved owner policy applies to the next install, update or **Change**. Agents that are already installed keep their permissions until then. When your rules now allow something an install was installed without, its row in **Installed agents in detail** says so and offers **Apply the rules**.
+When your rules now allow something an install was installed without, its install offers **Apply the rules**.
 
 ## Install questions
 
@@ -192,8 +174,8 @@ Some agents ask questions at install, under "This agent asks you to choose:".
 
 | Kind | What you choose | Notes |
 | --- | --- | --- |
-| Repository | One repository from your GitHub connection, listed as `organization/repository`. Some agents, such as Bob's roles, take several: you tick the product's repositories, at most 10, all in one GitHub organization. | If GitHub is not connected, the box says so and offers **Open Connections**. GitHub is in **Settings** › **Advanced** › **Connections**. |
-| Product | One of the box's products. | If the list is empty, add a product first in **Settings** › **Your company**, part **Products and documents**, **Add a product**. |
+| Repository | One repository from your GitHub connection, listed as `organization/repository`. Some agents, such as Bob's roles, take several: you tick the product's repositories, at most 10, all in one GitHub organization. | If GitHub is not connected, the box says so and offers **Open Connections**. |
+| Product | One of the box's products. | If the list is empty, add a product first in **Settings** › **Your company**. |
 | Website | One website address, for example `www.example.com`. | The agent reaches exactly this host. Wildcards, IP addresses and local names are refused. |
 
 A required repository question starts with nothing chosen: "Choose one". An optional question offers **Skip (the permission is declined)**. The Install button stays greyed out until every required question is answered, and says why, for example "Choose an answer to each question above first." or "Enter the website first."
@@ -202,48 +184,31 @@ When you install all agents of a function at once with **Install all**, a questi
 
 ## Install from a package file
 
-You can choose many files at once, or look at one file closely first. Both are in **Settings** › **Advanced** › **Agents**.
+A developer can give you an agent as a signed file. It is installed in **Settings** › **Advanced** › **Agents from files**, section **Install from a file**:
 
-### Several files at once
+1. Choose the file under **Agent file (.tar)**. You can choose several files.
+2. Press **Upload and inspect**.
+3. For one file, read the inspection: the agent's name and version, **Publisher** ("trusted" or "NOT trusted on this box"), **Signature**, and "What it may do:". For several files, each line says whether the file is a "New agent", an update, or "Already up to date". A file from a publisher the box does not trust, or with a signature that does not match, "is not used".
+4. Enter the **Name for this install** and answer the install questions.
+5. Press **Install**. The box shows the steps, for example "Write the install record".
+6. If the box asks for a product mapping ("Product mapping needed for ..."), choose an existing product for each name or **Create a new product**, then press **Resume the install**.
 
-1. Open **Settings** › **Advanced** › **Agents**, panel **Update or install from files**.
-2. Press **Choose files** and choose the package files, for example everything in one folder.
-3. Read the list. Each file is one line: an agent the file updates, with its old and new version; "New agent" with **Install**; or "Already up to date". A file from another publisher, from a publisher the box does not trust, or with a signature that does not match "is not used".
-4. For a new agent, press **Install**. The file opens in detail. Go on with step 4 below.
-
-To update the agents the files are newer for, see [Update](#update).
-
-### One file in detail
-
-1. Open **Settings** › **Advanced** › **Agents**, panel **One file in detail**.
-2. Choose the **Bundle file** (up to 64 MB).
-3. Press **Upload and inspect**.
-4. Read the inspection: the agent's name and version, **Version**, **Publisher** ("trusted" or "NOT trusted on this appliance") and **Signature** ("verified"). **Technical details** holds the **Package id**, **Bundle file**, **Publisher key id** and **Package digest**.
-5. Read "What it may do:". Each permission is one line with a mark: "granted", "not allowed by your rules" or "you choose at install".
-6. Enter the **Name for this install**. The chat shows this name.
-7. Answer the install questions.
-8. Press **Install**.
-9. Follow the steps: "Write the install record", "Verify, unpack and bind the package".
-10. If the box asks for a product mapping ("Product mapping needed for ..."), choose an existing product for each name or **Create a new product**, then press **Resume the install**.
-
-The agent then appears in your own **Your agents** on the page **Team**, and in **Installed agents in detail**, marked "Installed from a file". Set who else may use it on its card, under **Who may use it**.
+The agent then appears in your own **Your agents** on **Team**, marked "Installed from a file". Set who else may use it on its settings page, under **Who may use it**. An uploaded file you did not install is listed under "Uploaded, not installed:". Press **discard** to delete it. More: [Agents from files](/settings/advanced/files/#install-from-file).
 
 A store agent is installed from the store instead. See [Store](/admin/store/#install-a-store-agent).
 
-An uploaded file that you did not install is listed under "Uploaded, not installed:". Press **discard** to delete it.
-
 ## Install the same package again
 
-A signed package file can be installed several times, for example one agent per website. Upload the file again in **One file in detail**. The inspection says "Already installed as ...". Enter another **Name for this install** and press **Install another**. Each install has its own answers, workspace and memory. All installs of the package are listed on its card in **Installed agents in detail**.
+A signed file can be installed several times, for example one agent per website. Upload the file again. The inspection says "Already installed as ...". Enter another **Name for this install** and press **Install another**. Each install has its own answers, workspace and memory.
 
 ## Name and rename an agent
 
-When you add an agent from the store, the form asks for its **Name** and proposes one, for example "Bob (Catering)" once you choose the product Catering. The name shows on **Home**, in **Chat**, on the card and in **Settings** › **The AI and costs**. The function, for example "Software delivery", stays the line under it.
+When you add an agent from the store, the form asks for its **Name** and proposes one, for example "Bob (Catering)" once you choose the product Catering. The name shows on **Home**, on **Team**, in the chat and in **Settings** › **The AI and costs**. The function, for example "Software delivery", stays the line under it.
 
 To rename it later:
 
-1. Open **Team** and click the agent's card.
-2. Under **For administrators**, part **Name**, type the new name.
+1. Open **Team**, click the agent's card and press **Settings for this agent**.
+2. Under **Name**, type the new name.
 3. Press **Rename**.
 
 "Renamed to .... Its memory, its work and its runs stay." Its permissions and its subscription stay too. Names are unique on the box. A function of several agents is renamed whole: "Each of its agents keeps its role after the name.", for example "Bob Truchsess - QA Reviewer".
@@ -259,193 +224,139 @@ A name you chose stays through every update. An agent whose name is still the pa
 
 ## Add another copy
 
-A second copy of a store agent works on its own: its own name, its own answers (for example another product or another website) and its own work. It costs the same price again. The box offers it only when the store sells copies of the agent's function. When the store does not, you do not see **Add another copy** at all. For a function of several agents, such as Bob, see [A second Bob](#a-second-bob-for-a-second-product).
+A second copy of a store agent works on its own: its own name, its own answers (for example another product or another website) and its own work. It costs the same price again. For a function of several agents, such as Bob, see [A second Bob](#a-second-bob-for-a-second-product).
 
-1. Open **Team** and click the agent's card.
-2. Under **For administrators**, part **Another copy**, press **Add another copy**.
+1. Open the agent's settings page. Or, on a subscribed function's card in the **Store**, press **Add another copy**: it opens the same place.
+2. Under **Another copy**, press **Add another copy**.
 3. Check **Its name**. The box proposes one, for example "Product Owner (second product)" or "Gideon (second website)".
 4. Answer the agent's install questions, for example which product or which website.
 5. Press **Next**.
-6. Read the price: "... costs ... per month more." and "Your monthly total becomes ...".
+6. Read the price, for example "A second Product Owner costs CHF 249 per month more." and "Your monthly total becomes ...".
 7. Press the button that names the price, for example **Pay CHF 249 per month and add it**. **Not now** leaves without paying.
 8. Press **Open the payment page** and pay on the store's payment page.
 
-The box waits ("Waiting for the payment …") and installs the copy as soon as the payment is confirmed: "Added. ... is in your agents." Press **Open** and the copy's name to see its settings. The copy is its own card on **Team** and **Home**, with its own name.
+The box waits ("Waiting for the payment …") and installs the copy as soon as the payment is confirmed: "Added. ... is in your agents." The copy is its own card on **Team**, with its own name.
 
-- If you stop before paying, nothing is installed: "If you stop here, nothing is installed and your answers are kept for the next try." **Add another copy** opens again with your answers.
-- A copy you paid for while the page was closed is installed the next time an administrator opens **Team**.
-- **Settings** › **The AI and costs** lists each paid copy as its own line, for example "Product Owner, second copy: CHF 249", and the agents' total per month.
+- If you stop before paying, nothing is installed: "If you stop here, nothing is installed and your answers are kept for the next try."
+- **Settings** › **The AI and costs** lists each paid copy as its own line, for example "Product Owner, second copy: CHF 249".
 
-To end a copy, open its card and press **Stop this copy** (the button names the price per month), then confirm. That copy stops working at once, its price ends with the period already paid for, and its finished work stays readable. The first copy is not touched.
+When no copy can be added, **Another copy** says why instead, for example "This agent was installed from a file. A second copy comes from the store." or "The store has no price for a second copy yet."
 
-A signed package file can be installed several times without the store: see [Install the same package again](#install-the-same-package-again).
+To end a copy, open its settings page and press **Stop this copy** under **Uninstall** (the button names the price per month), then confirm. That copy stops working at once, its price ends with the period already paid for, and its finished work stays readable. The first copy is not touched.
 
 ### A second Bob for a second product
 
-One Bob works for one product. For a second product, add another copy of the whole function: the lead and its six roles come together, as one card and one subscription.
+One Bob works for one product. For a second product, add another copy of the whole function: the lead and its roles come together, as one card and one subscription.
 
-1. Open **Team** and click Bob's card.
-2. Under **For administrators**, part **Another copy**, press **Add another copy**. "All ... agents of ... come with it, paid as one copy: ...".
+1. Open Bob's settings page.
+2. Under **Another copy**, press **Add another copy**. "All ... agents of ... come with it, paid as one copy: ...".
 3. Under **Its name**, give it a name. Choosing the product proposes one, for example "Bob (Catering)".
 4. Answer the questions under "Its agents ask you to choose:", each once for all of its agents: choose the product, and tick that product's repositories (at most 10, all in one GitHub organization).
 5. Press **Next**, check the price and the new monthly total, press the button that names the price, then **Open the payment page** and pay.
 
-After the payment the box installs the lead and every role one after the other: "Installing … ... more of its agents to go." If one agent cannot be installed, the others still are, and a line says why (see [An agent was not installed](/admin/store/#an-agent-was-not-installed)). The new Bob and its roles appear as one card, the roles named after it, for example "Bob (Catering) - QA Reviewer".
+After the payment the box installs the lead and every role one after the other, for example "Installing … 3 more of its agents to go." If one agent cannot be installed, the others still are, and a line says why (see [An agent was not installed](/admin/store/#an-agent-was-not-installed)). The new Bob and its roles appear as one card, the roles named after it, for example "Bob (Catering) - QA Reviewer".
 
 - Each Bob reaches only its own repositories, and hands work only to its own roles.
 - When an agent for a product hands work to Bob, it reaches the Bob of that product. If that is not clear, the person is asked.
-- **Settings** › **The AI and costs** shows one line per Bob with its name, for example "Bob (Catering): CHF ...".
-- To stop it, open its card and press **Stop this copy**: the subscription ends at the end of the paid period, and its finished work stays readable. The first Bob is not touched.
 
 The whole setup, with the GitHub organization and the product's rules, in order: [Set up a second product](/admin/second-product/).
 
 ## Agents that work on a schedule
 
-Some agents offer work on a schedule, a routine, so the work is ready before people ask. Penn, for example, checks new mail during office hours. A routine runs as one person: the person who switched it on, with their own connections, permissions and budget.
-
-### Allow work on a schedule (administrators)
-
-1. Open **Settings** › **Advanced** › **Agent rules**, panel **Agents may work on a schedule**.
-2. Choose **Off**, **On, at most every 15 minutes**, **On, at most hourly** or **On, at most daily**.
-3. Press **Save**.
-
-You see "Saved. People can switch routines on in their agents' settings." or, with **Off**, "Saved. No agent works on a schedule." A new box starts with **On, at most every 15 minutes**. A box that was set up with an older version starts with **Off**.
+Some agents offer work on a schedule, a routine, so the work is ready before people ask. Penn, for example, checks new mail during office hours. A routine runs as one person: the person who switched it on, with their own connections, permissions and budget. A new box lets routines run at most every 15 minutes.
 
 ### Switch a routine on for yourself
 
 1. Open **Team** and click the agent's card.
-2. Under **Works on its own**, tick the routine. Its line says what it does and when, for example "Check new mail every 15 minutes, Mon to Fri, 07:00 to 19:00".
+2. Under **Routines**, switch the routine on. Its line says what it does and when, for example "Check new mail every 15 minutes, Mon to Fri, 07:00 to 19:00".
 
-The line under it says what the last check found, for example "Checked 10:15, no new mail". A check that finds nothing starts no task and costs nothing. Below that, "This month:" shows the cost and the number of checks and runs.
+The line under it says what the last check found, for example "Checked 10:15, no new mail". A check that finds nothing starts no task and costs nothing. Below that, a line starting with "This month:" says how often the agent worked and what it cost.
 
 - **Run now** runs it at once.
-- **Pause until …** with **Tomorrow**, **Monday** or **A date …**, then **Pause**. **Let it run again** ends the pause.
-- **Change the schedule**: how often (never more often than the agent or your company rule allows), the days and the hours, then **Save the schedule**. Times are on the box's clock (**Settings** › **Your company**, **Time zone**).
+- **Pause until …** with **Tomorrow**, **Monday** or **A date …**. **Let it run again** ends the pause.
+- **Change the schedule**: how often (never more often than the agent or your company rule allows), the days and the hours, then **Save the schedule**. Times are on the box's clock (**Settings** › **Your company**).
 
-After 3 failed runs in a row the routine stops itself. Your **Home** then shows one line with **Turn it on again**. Routine runs carry the tag "Routine" in the run history, with their own filter **Routines**.
+After 3 failed runs in a row the routine switches itself off: "Off since ...: it failed 3 times in a row. Reason: ...". Your **Home** then shows one line with **Turn it on again**. Routine runs have their own filter **Routines** in **Settings** › **Advanced** › **Activity**.
 
 ## Update
 
-### From the agent's card
+A store agent's new version installs with the box: at night when **Install updates automatically** is on, or with **Update now** in **Settings** › **Updates and safety copies**. There is no Update button on an agent. See [Updates and safety copies](/settings/updates/#updates).
 
-When a newer version of an agent is ready, its card on **Team** says "Update available" and the version, with the first line of what is new.
+- The agent's card and its **Version and update** part say "Update available", the versions and the first line of what is new, then "Installs with the box (Settings > Updates and safety copies)."
+- A new version that asks for more waits for you: "It asks for more: decide on Home, under Needs you." On **Home**, the item, tagged **Update**, reads for example "Penn's new version also wants to read the calendars of the person who gives the task (never changes them). Allow?" with "Until you allow it, Penn keeps its current version." Press **Allow** to update it, or **Not now** to keep the current version until a newer one comes. **Review the update** opens the agent.
+- A protected permission is never given this way: "... stays off: it is protected. An administrator allows it on ...'s card, with its second line."
+- A failed update never stops the others; the agent keeps running on its version: "... could not be updated; it runs version ... as before."
 
-1. Press **Update** on the card.
-2. If the new version may do more than before, a window says what: "... may then also:" and each new permission in plain words. Nothing changes until you press **Allow and update**.
-3. **Not now** closes the window. The agent keeps its version.
-
-With two or more updates waiting, **Update all** at the top of **Team** updates every waiting agent one after the other; its window says **Allow and update all**. **Settings** › **Updates and safety copies** names the agents' updates too. See [Updates](/admin/updates/).
-
-When **Install updates automatically** is on in **Settings** › **Updates and safety copies**, "Box and agents update at night, between 02:00 and 05:00 your time." See [Updates](/admin/updates/).
-
-A progress line shows each agent. A failed update never stops the others; the agent keeps running on its version: "... could not be updated; it runs version ... as before."
-
-An agent keeps its name through an update. A name you chose stays. If the publisher renamed the agent and its name on the box is still the old package name, it takes the new name with the update. A new name that another agent on the box already has is not taken; the old one stays.
+An agent keeps its name through an update. A name you chose stays.
 
 An agent installed from a file whose package the store sells offers **Get updates from the store** on its card, once. Press it, then **Get updates from the store** in the window: "Its answers, what it may do, its files and its history stay."
 
-### From files
+An agent installed from a file is updated from a newer file in **Settings** › **Advanced** › **Agents from files**, with **Update all from these files**. A new version that may do more asks first: "... may then also:" and each new permission, with **Allow and update all** or **Not now**. A version that changes what the agent may do shows **Adds:** and **Removes:**, and new questions to answer, before **Update and grant**: "Update and grant allows each of these for this agent only; your company rules do not change." More: [Agents from files](/settings/advanced/files/#install-from-file).
 
-1. Open **Settings** › **Advanced** › **Agents**, panel **Update or install from files**.
-2. Press **Choose files** and choose the newer files.
-3. Press **Update all from these files**.
-4. If a new version may do more, the window lists it. Press **Allow and update all**, or **Not now** to keep the versions.
-
-Each line then says "... runs version ..." or why it was not updated.
-
-### One file, with every detail
-
-Upload the newer file of an installed agent in **One file in detail** and press **Upload and inspect**. What you see next depends on whether the new version changes what the agent may do.
-
-#### The same permissions
-
-The new version asks for the same permissions and the same questions. A question that is only worded differently counts as the same.
-
-1. The inspection offers **Update the install to version** and the version, or **Update all ... installs to version** and the version when there are several installs.
-2. Press it.
-
-#### Changed permissions
-
-The new version adds or removes a permission, or adds, removes or changes a question. Then the inspection first shows the change, once for all installs:
-
-- The note "Version ... changes what this package may do." and "The install keeps running ... until you press Update and grant."
-- **Adds:** each new permission in plain words, followed by what today's owner policy does with it.
-- **Removes:** each permission the new version no longer has.
-- A row for each new question. Answer it there.
-- When questions changed: "The questions of this package changed: an answer already given is kept where the question still exists."
-
-The update button then reads **Update and grant (the install)**, or **Update and grant (all ... installs)**. It stays greyed out until every required new question is answered.
-
-1. Read **Adds** and **Removes**.
-2. Answer the new questions, if any.
-3. Press **Update and grant**.
-
-Nothing changes until you press the button. Until then every install keeps running on its current version. To leave the update, do not press the button, or press **discard** next to the file under "Uploaded, not installed:".
-
-After the update each install receives what the owner policy allows plus its answers, as at a new install. A permission the owner policy does not allow stays declined. Earlier answers are kept.
-
-If the file changed after you read the change, the box refuses: "The bundle changed since you reviewed it. Open it again and review its permissions."
-
-**Settings** › **Advanced** › **Activity and audit trail**, **Recent activity**, records the confirmed change with the name of the administrator who pressed the button.
-
-### After every update
-
-Each install keeps its name, answers and workspace. If the new version adds a required question that is still open, that install waits: it shows "Waiting for your answers" and **Choose**. A failure in one install does not stop the others.
+After every update each install keeps its name, answers and workspace. If the new version adds a required question that is still open, that install waits: it shows "Waiting for your answers" and **Choose**.
 
 ## Change an install
 
-1. In **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, press **Change** on the install.
+1. Open the agent's settings page. Under **Its installs and subscription**, press **Change** on the install.
 2. Change the **Name** or the answers.
 3. Press **Save and apply**.
 
 "The install keeps its workspace, memory and identity; its grants, website, repository token and product knowledge follow the new answers."
 
-**Levels** on a running install opens **Settings** › **Advanced** › **Agent rules**, where you set its [autonomy levels](/admin/autonomy-levels/).
+**Levels** on a running install opens the part **Allowed without asking** on the same page. See [Autonomy levels](/admin/autonomy-levels/).
+
+## Set aside: messages or internet
+
+An agent either reads private messages or reaches the internet, never both. An older agent that would do both is set aside and does not run. Its install shows "Set aside: messages and internet", and **Home** says "... is set aside: it would read private messages and reach the internet." with "Choose which of the two it keeps; it runs again at once."
+
+- **Keep reading messages**: the agent reads mail and messages and no longer reaches the internet.
+- **Keep the internet**: the agent reaches the internet and reads no mail or messages.
+
+Each asks you to confirm first. You find the same buttons on the install, under **Its installs and subscription**.
+
+When work that read private content (mail, calendar, chats, customer records or your own notes) should go to an agent that reaches the internet, the box asks the person first and shows the exact task text. Otherwise the task says, for example, "Start a new task for the outside work, without that content."
+
+## Keys for installed agents
+
+Some agents need a company key for an outside service. The agent's settings page, part **Connections it uses**, shows a card for each key with **Open Advanced**. It opens **Settings** › **Advanced** › **Your own AI**, section **Keys for installed agents**: "Keys that installed agents need from the company. A key is attached only to the hosts the agent declared, by the box, and is never readable by the agent."
+
+Each key shows **Needed by**, **Hosts**, **Status**, **Key** and **Last used**, and **Where to get a key** when the publisher names it. Press **Add key**, paste the key and press **Save**. **Replace** changes it, **Remove** deletes it.
 
 ## Failed install: Retry or Remove
 
 A failed install never stays half installed. It shows "Install failed" and the error.
 
 - **Retry** runs the install again from the stored file.
-- **Remove**, then **Confirm remove**, closes it: "Nothing of it is active; what the failed attempt left behind is reverted and its record is closed."
+- **Remove**, then confirm, closes it: "Nothing of it is active; what the failed attempt left behind is reverted and its record is closed."
 
-After **Remove** the install leaves the list. For a store install the box also asks the store whether it still holds it. If the store still holds it, **Install** on the store card takes it over. See [Store](/admin/store/#an-install-the-store-still-holds). If the store could not be reached, the install stays in the list with **Check with the store again**. Press it when the box is online.
+After **Remove** the install leaves the list. For a store install the box also asks the store whether it still holds it. If the store still holds it, **Install** on the store card takes it over. See [Store](/admin/store/#an-install-the-store-still-holds). If the store could not be reached, the install stays with **Check with the store again**. Press it when the box is online.
 
 ## Uninstall
 
-To remove an agent for everyone, open its card on **Team** and press **Remove from this box** (see [Your agents](#your-agents)). To uninstall one install:
+To remove an agent for everyone, open its settings page and press **Remove from this box** under **Uninstall**. The box asks first: "Remove ... from this box? Every binding is reversed and its workspace is removed; nobody can use it after that." For a store function, all of its agents are removed together.
 
-1. In **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, press **Uninstall** on the install.
-2. Press **Confirm uninstall**.
-
-Every binding is reversed and the agent's workspace is removed. The box keeps a signed receipt and shows each checked effect as "verified". For a store agent the receipt goes to the store. See [Store](/admin/store/#what-happens-to-an-installed-agent).
-
-The uninstalled agent then leaves the list. It stays in the history in **Settings** › **Advanced** › **Activity and audit trail**.
+To uninstall one install, press **Uninstall** on it under **Its installs and subscription**, then confirm. Every binding is reversed and the agent's workspace is removed. The box keeps a signed receipt. For a store agent the receipt goes to the store. See [Store](/admin/store/#what-happens-to-an-installed-agent). The uninstalled agent stays in the history in **Settings** › **Advanced** › **Activity**.
 
 ### Finish an unfinished uninstall
 
-If an uninstall stopped halfway, the install stays in the list with "Uninstall not finished" and the note "This uninstall did not finish: the agent no longer runs, but its files may still be on the box and no receipt was signed. Finish uninstall completes it."
-
-1. Press **Finish uninstall**.
-2. Press **Confirm uninstall**.
+If an uninstall stopped halfway, the install shows "Uninstall not finished" and the note "This uninstall did not finish: the agent no longer runs, but its files may still be on the box and no receipt was signed. Finish uninstall completes it." Press **Finish uninstall**, then confirm.
 
 ## What you see afterwards
 
-Each install in **Installed agents in detail** shows its state in words, and only the buttons that state allows:
+Each install shows its state in words, and only the buttons that state allows:
 
 | State | Meaning | Buttons |
 | --- | --- | --- |
 | "Running" | The agent takes tasks. | **Change**, **Levels**, **Uninstall** (and **Apply the rules** when your rules now allow more) |
 | "Waiting for your answers" | A required install question is open. | **Choose**, **Change**, **Uninstall** |
 | "Waiting for a product mapping" | A product name in the package is not a product of the box yet. | **Map products**, **Change**, **Uninstall** |
+| "Set aside: messages and internet" | It would read private messages and reach the internet. | **Keep reading messages**, **Keep the internet**, **Change**, **Uninstall** |
 | "Being set up" or "Install not finished" | The install is running or was interrupted. | **Uninstall** |
-| "Stopped: the subscription ended" | The store subscription ended. It says "Files are kept until you uninstall." Subscribe again to bring it back. See [Store](/admin/store/#what-happens-to-an-installed-agent). | **Uninstall** |
+| "Stopped: the subscription ended" | The store subscription ended. "Files are kept until you uninstall." Subscribe again to bring it back. See [Store](/admin/store/#what-happens-to-an-installed-agent). | **Uninstall** |
 | "Install failed" | The install failed. | **Retry**, **Remove** |
 | "Uninstall incomplete" | An uninstall failed partway. | **Uninstall** |
 | "Uninstall not finished" | An uninstall stopped before its receipt. | **Finish uninstall** |
 | "Removed" | A removed store install the store could not be asked about. | **Check with the store again** |
-
-A working install also shows "Ready", or "Needs ... from the admin" with **Open Connections**. See [Connections](/admin/connections/#what-ready-means).
 
 Uninstalled agents and removed failed installs are not listed. They stay in the history.
 
@@ -453,14 +364,14 @@ Uninstalled agents and removed failed installs are not listed. They stay in the 
 
 | What you see | What to do |
 | --- | --- |
-| "... is not in your agents. Add it on the Agents page; an administrator may need to allow it first." | Add the agent under **More agents on this box** with **Add this agent**. A member waits for the administrator's **Allow**. |
-| "You asked already. You see the answer here and on Home." | The ask waits for an administrator. You can ask once a day per agent. |
-| No **Add another copy** in the agent's settings | The store does not sell copies of this function yet, the agent came from a file, or the function has several agents. See the box below. |
-| "Your store account does not allow a second subscription yet. Please contact Truchsess support." | Contact support. Your answers for the copy are kept. |
-| "The payment was not finished. Nothing was installed; your answers are kept for the next try." | Press **Add another copy** again when you are ready. |
-| "Your administrator has not allowed agents to work on a schedule." | An administrator chooses a setting other than **Off** in **Settings** › **Advanced** › **Agent rules**, panel **Agents may work on a schedule**. |
-| "Stopped after 3 failed runs in a row (...). Turn it on again to go on." | Read the reason in the brackets, fix it, then press **Turn it on again**. |
+| "... is not in your agents. Add it on the Agents page; an administrator may need to allow it first." | Add the agent under **More agents on this box** on **Team** with **Add this agent**. A member waits for the administrator's **Allow**. |
+| "You asked already. You see the answer here and on Home." | The ask waits for an administrator. |
+| **Another copy** says why there is no copy | Read the line. A copy comes only from the store, for a function the store sells as copies. See the box below. |
+| "The payment was not finished." | Press **Add another copy** again when you are ready. Your answers are kept. |
+| "Your administrator has not allowed agents to work on a schedule." | Routines are off on this box. Ask support. |
+| "Off since ...: it failed 3 times in a row. Reason: ..." | Read the reason, fix it, then switch the routine on again or press **Turn it on again** on **Home**. |
 | "Install failed" on an install | See [Failed install: Retry or Remove](#failed-install-retry-or-remove). |
+| "Set aside: messages and internet" | Choose **Keep reading messages** or **Keep the internet**. See [Set aside](#set-aside-messages-or-internet). |
 
 ## Your choices
 
@@ -470,28 +381,27 @@ Uninstalled agents and removed failed installs are not listed. They stay in the 
 | **Who may use it** | **Everyone**, or **These people**. | When only some people need the agent. | Yes: choose again. |
 | **Allow for** (one agent) | Gives one permission to this agent only. | One agent needs more than your company rules allow. | Yes: **Remove** on the line. |
 | **Add another copy** | A second copy of a store agent, with its own name and answers, at the same price again. | A second product or a second website. | Yes: **Stop this copy**. |
-| **Test this role alone** | Opens **Chat** with one role of a function, for testing. | You want to check one role without its lead. | Not needed. |
-| **Agents may work on a schedule** | Allows routines, and how often they may run at most. | Agents should prepare work before people ask. | Yes: choose **Off**. |
-| Tick a routine under **Works on its own** | Runs the routine for you on its schedule. | You want the work ready before you ask. | Yes: untick it. |
-| **Add publisher** | Trusts a publisher's signature. | Before the first install from that publisher. | Yes: **Remove**. |
-| **Save policy** | Sets what agents may receive. | Before installing. | Yes. Installed agents keep their permissions until their next update, **Change**, **Apply the rules** or a new install. |
-| **Install** / **Install another** | Installs an agent. | | Yes: **Uninstall** (the workspace is deleted). |
-| **Update** / **Update all** | Moves an agent to its new version. A new permission asks first: **Allow and update**. | "Update available" on a card. | No direct way back. Before you allow it, nothing has changed. |
+| **Test this role alone** | Opens a chat with one role of a function, for testing. | You want to check one role without its lead. | Not needed. |
+| Switch a routine on under **Routines** | Runs the routine for you on its schedule. | You want the work ready before you ask. | Yes: switch it off. |
+| **Keep reading messages** / **Keep the internet** | Lets a set-aside agent run again with one of the two. | An older agent was set aside. | Yes: **Change** and choose again. |
+| **Install** / **Install another** | Installs an agent from a file. | | Yes: **Uninstall** (the workspace is deleted). |
+| **Allow** on Home (an update) | Updates an agent whose new version asks for more. | You agree with what it also wants. | No direct way back. Before you allow it, nothing has changed. |
 | **Get updates from the store** | A file install gets its updates from the store from now on. | The store sells the agent's package. | No direct way back. |
-| **Update and grant** | Moves every install to the new version. Each install receives what the owner policy allows plus its answers. | You read **Adds** and **Removes** and agree with the change. | No direct way back. Before you press it, nothing has changed. |
 | **Change** | New answers or a new name. | An agent should work on another repository, product or website. | Yes: **Change** again. |
 | **Retry** / **Remove** | Repeats or closes a failed install. | After a failed install. | n/a |
 | **Remove from this box** / **Uninstall** / **Finish uninstall** | Removes the agent and its workspace. | The agent is no longer needed, or an uninstall stopped halfway. | No. Install again for a fresh start. |
 
 <NotYet>
-You cannot go back to an earlier version of an agent, add a second copy of a store function with several agents (for example Bob) or of an agent whose function the store does not sell as copies, schedule a task of your own, or change the permissions of an installed agent by saving the owner policy alone. Workarounds: to go back, uninstall and install the older signed file (its workspace is lost); for a second copy, ask the publisher for a signed package file and install it from the file; instead of your own schedule, use a routine the agent offers under **Works on its own**, or start the task in **Chat**; to apply a changed owner policy, press **Apply the rules** on the install in **Installed agents in detail**, or press **Change** and save.
+You cannot change the company rules (the owner policy) or the rule for work on a schedule in the portal, go back to an earlier version of an agent, or schedule a task of your own. Workarounds: to give one agent more, press **Allow for** on its line under "What ... may do"; for the company rules or the schedule rule, ask support; to go back, uninstall and install the older signed file (its workspace is lost); instead of your own schedule, use a routine the agent offers under **Routines**, or start the task in the agent's chat.
 </NotYet>
 
 ## Related pages
 
 - [Store](/admin/store/)
+- [Team](/use/team/)
 - [Agent rules explained](/admin/agent-rules/)
 - [Autonomy levels](/admin/autonomy-levels/)
+- [Agents from files](/settings/advanced/files/)
 - [Connections](/admin/connections/)
 - [Set up a second product](/admin/second-product/)
 - [AI providers and lanes](/admin/ai-providers-and-lanes/)

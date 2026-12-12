@@ -18,9 +18,9 @@ Administrators and members, through an agent that has permission to read the pro
 ## What you need
 
 - The administrator has imported documents for the product.
-- The agent has the permission "Read one product's knowledge" for that product. You see it under the link "... permissions · show" in **Chat**, or on the agent's card on **Team**.
-- To search the company memory, the agent has the permission "Search the company memory".
-- For search by meaning: it is switched on by itself. A new box first downloads its search model and reads through the memory; until then, the memory is found by the exact words. The administrator sees the state under **Settings** › **Advanced** › **Box**. See [Search by meaning](/admin/products-and-knowledge/#search-by-meaning).
+- The agent has the permission "Read one product's knowledge" for that product. You see it under the link "... permissions · show" in the agent's chat, or on the agent's card on **Team**.
+- To search the company memory, the agent has the permission "Search the company memory". Its search stays within what you may see: the company, the products you work on, your own records and the agent's own. See [What agents may search](/start/privacy-and-security/#what-agents-may-search).
+- For search by meaning: it is switched on by itself. A new box first downloads its search model and reads through the memory; until then, the memory is found by the exact words. The administrator sees the state on **Memory health** (**Settings** › **Your company**, under **The company memory**). See [Search by meaning](/admin/products-and-knowledge/#search-by-meaning).
 
 ## Steps
 
@@ -31,17 +31,20 @@ Administrators and members, through an agent that has permission to read the pro
 ## What you see afterwards
 
 - The agent searches and reads the documents and answers in its reply.
-- The run's audit trail lists every document the agent read or wrote, with the document's key. It does not copy the text into the audit. The administrator sees it with **Audit** in **Settings** › **Advanced** › **Activity and audit trail**, panel **Run history**.
+- The run's audit trail lists every document the agent read or wrote, with the document's key. It does not copy the text into the audit. The administrator sees it with **Details** on the task in **Settings** › **Advanced** › **Activity**, part **Tasks**.
 - An agent that may also write knowledge ("Write one product's knowledge") can save a new version of a document. The earlier version stays readable.
-- By default a knowledge write is at the level "Tells you after": the administrator gets a notice on **Home**, in **Recent results**. If the administrator raised it to "Asks you first", nothing is written until the administrator approves. See [Approvals and checks](/use/approvals-and-checks/#decide-a-held-write).
+- By default a knowledge write is at the level "Tells you after": the administrator gets a notice afterwards. If the administrator raised it to "Asks you first", nothing is written until the administrator approves. See [Approvals and checks](/use/approvals-and-checks/#decide-a-held-write).
 
 ## How Truchsess learns
 
-Since release 2026.10.25-af84ac2 the company memory learns by rules:
+The company memory learns by rules:
 
 - A fact an agent learns in a clean task goes into company memory at once, marked "not checked yet". It ranks below anything a person entered.
-- These wait for a person, on an approval card that says why: a fact from a mail, a web page, pasted text or an attached file; a fact that contradicts what a person entered; and a judgment about a person.
-- On Monday, administrators see "This week the company learned" so many facts on **Home**, with **Undo** for each.
+- These wait for a person, on an approval card that says why: a fact from a mail, a web page, pasted text or an attached file; a fact that contradicts what a person entered; and a judgment about a person. Your own typed sentence never counts as outside content.
+- A fact the company already knows is not proposed again.
+- Nothing from a [private task](/start/privacy-and-security/#private-tasks) becomes company memory.
+- On Monday morning, administrators see on **Home**, for example, "This week the company learned 34 facts." with "Nothing has to be approved: undo what is wrong." It opens the week's list.
+- A person decides what goes into the company memory from a chat: see [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers).
 
 ## Your choices
 
@@ -55,11 +58,12 @@ Since release 2026.10.25-af84ac2 the company memory learns by rules:
 An agent that reads or writes knowledge always uses an AI provider that never trains on your data.
 
 <NotYet>
-You cannot browse, search or read the knowledge yourself in the portal, see the list of older versions, or delete a document. Ask an agent to search, list or quote documents for you. To replace a document, the administrator imports a new version. A member cannot search the company memory in the portal either: ask an agent that may search it. You see your own memory under **Your account** › **What Truchsess has learned**; the administrator searches the whole memory under **Settings** › **Advanced** › **Box**, panel **Memory**, **Ask the memory**.
+You cannot browse, search or read the knowledge yourself in the portal, see the list of older versions, or delete a document. Ask an agent to search, list or quote documents for you. To replace a document, the administrator imports a new version. A member cannot search the company memory in the portal either: ask an agent that may search it. You see your own memory under **Your account** › **What Truchsess has learned**; the administrator searches the company memory under **Settings** › **Your company**, part **What the box knows**, with **Find** and **Ask the memory**, and deletes a fact there with **Delete** (**Undo** brings it back).
 </NotYet>
 
 ## Related pages
 
 - [Products and knowledge](/admin/products-and-knowledge/)
 - [What Truchsess has learned](/use/what-truchsess-learned/)
+- [Privacy and security](/start/privacy-and-security/)
 - [Workboard](/use/workboard/)

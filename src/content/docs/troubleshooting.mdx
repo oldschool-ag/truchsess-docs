@@ -14,13 +14,13 @@ Find the message you see, then follow the advice. If nothing helps, see [Report 
 | The browser warns that the connection is not private. | Normal once per device. Compare the fingerprint with the one on the **Sign in** screen, then accept. See [Check the certificate](/setup/unbox-and-connect/#check-the-certificate). |
 | "This appliance is currently using local HTTP. Use it only on the trusted office network until HTTPS is configured." | You opened the box without `https://`. Use **https://truchsess.local/**. |
 | "Truchsess is unavailable" | The portal cannot reach its own service. Wait a minute and reload. If an update is running, wait until it ends. |
-| "Starting the assistant" does not go away. | Wait two minutes and reload. If it stays, the AI provider key may be wrong: the administrator checks it with **Change AI provider** under **Settings** › **Advanced** › **AI**, panel **Own AI key**. |
+| "Starting the assistant" does not go away. | Wait two minutes and reload. If it stays, the AI provider key may be wrong: the administrator checks it with **Change AI provider** under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. Or ask Truchsess *Is everything working?* |
 
 ### The box is not reachable by name
 
 **https://truchsess.local/** or the box's own name does not open, opens the wrong box, or works only sometimes.
 
-Every box has its own name, `truchsess-` followed by four characters and `.local`. The box's screen shows it in the line "This box: ...", with its address in numbers under it. The first page, the **Sign in** page and **Settings** › **Advanced** › **Box**, panel **Version and log**, show "This box's own address: ..." and, next to it, "If the name does not open, use ..." with the address in numbers.
+Every box has its own name, `truchsess-` followed by four characters and `.local`. The box's screen shows it in the line "This box: ...", with its address in numbers under it. The first page and the **Sign in** page show "This box's own address: ..." and, next to it, "If the name does not open, use ..." with the address in numbers. An administrator can also ask Truchsess for the box's addresses.
 
 - **Use the address in numbers.** Open `https://` followed by the address in numbers on the box's screen and `/`. It works from every computer that reaches the box. Bookmark it.
 - **Two or more boxes.** Use each box's own name. `truchsess.local` opens whichever box took it first. When another box holds it, the page says "Another Truchsess box on this network already answers on ..." and names the address to use for this box. See [Two boxes in one office](/setup/unbox-and-connect/#two-boxes-in-one-office).
@@ -54,7 +54,7 @@ Every box has its own name, `truchsess-` followed by four characters and `.local
 | You are signed out after some hours. | A session lasts 12 hours. Sign in again. |
 | "Enter this in the office, on the local address." | You are on the remote address. Do this in the office on **https://truchsess.local/**. See [Remote access](/admin/remote-access/#what-works-where). |
 | "Enter your box password once to use Settings on the remote address." | You are an administrator on the remote address. Open **Home** and enter your box password under **Needs you**. Until then you work like a member. See [Settings on the remote address](/admin/remote-access/#settings-on-the-remote-address-administrator). |
-| "Settings are available in the office only." | **Allow Settings on the remote address** is off. On the remote address you work like a member. Manage the box in the office. |
+| "Settings are available in the office only." | **Settings can also be opened from home** is off. On the remote address you work like a member. Manage the box in the office. |
 | On the remote address, no one-time code arrives. | Look in spam. Wait a few minutes before asking again (repeated requests are slowed down). Then ask the administrator to check that your exact e-mail is on the remote access list: the sign-in page says a code was sent even for an address that is not allowed. See [If no code arrives](/admin/remote-access/#if-no-code-arrives). |
 | A pasted one-time or temporary password is refused. | Spaces before and after it are ignored. Copy the whole password again and nothing more, or type it. |
 | "Your e-mail is not a member of this Truchsess. Ask your admin." | The remote address lets in only active accounts of the box. Your account may be unknown, disabled or removed, or its e-mail address was changed. Ask your administrator. |
@@ -67,34 +67,32 @@ Every box has its own name, `truchsess-` followed by four characters and `.local
 | What you see | What to do |
 | --- | --- |
 | "No agent is installed, so there is nothing to give work to." | The administrator installs an agent with **Store** on **Team**. See [First agent](/setup/first-agent/). |
-| "This agent is not ready yet. Your admin needs to connect ... under Settings > Advanced > Connections." | The administrator adds the connection. See [Connections](/admin/connections/#what-ready-means). An agent that needs something from you says so with one button: see [When an agent needs something first](/use/agent-needs-something/). |
-| "This looks like a key or password. It was not sent to the AI." | Remove the key or password from the message. The administrator stores it under **Settings** › **Advanced** › **Connections**. |
+| "This agent is not ready yet. Your admin needs to connect ... under Settings > Advanced > Connections." | The box's line names an older place. The administrator adds the connection on the agent's settings page (**Team**, the agent's card, **Settings for this agent**), part **Connections it uses**. See [Connections](/admin/connections/#what-ready-means). An agent that needs something from you says so with one button: see [When an agent needs something first](/use/agent-needs-something/). |
+| "This looks like a key or password. It was not sent to the AI." | Remove the key or password from the message. A key an agent needs is stored by the administrator under **Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents**. |
 | "The AI starter credit is used up. New runs are paused. Request a top-up, or use your own AI key." | The administrator presses **Request top-up** or **Use my own AI key** in the banner. See [Budget](/admin/budget/). |
 | "The AI key of this box has no credit left. New runs are paused. ..." | The administrator presses **Request top-up** or **Use my own AI key** in the banner. Ask support. |
 | "The AI provider refused this box's key. Agents wait until it works again; the box checks it by itself." | Wait: the box checks the key again by itself. The administrator can press **Check the key again** in the banner. If it stays, ask support. |
 | "Budget exhausted: ..." and **Send** is greyed out. | Wait for the next period, or the administrator raises the **Monthly limit** in **Settings** › **The AI and costs**, or requests a top-up. See [Budget](/admin/budget/). |
 | **Send** is greyed out with a note about the data rule. | The agent's model does not meet the box's data rule. The administrator changes the lane's model or the rule. See [AI providers and lanes](/admin/ai-providers-and-lanes/#model-lanes). |
-| "... cannot be attached. Chat takes PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), text (.txt, .md, .csv, .json) and pictures (.png, .jpg, .webp)." | Save the file in one of these formats; an old `.doc`, `.xls` or `.ppt` as `.docx`, `.xlsx` or `.pptx`. See [Attach files in Chat](/use/attach-files/#if-it-does-not-work). |
+| "... cannot be attached. Chat takes PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), text (.txt, .md, .csv, .json), pictures (.png, .jpg, .webp) and zips of files (.zip)." | Save the file in one of these formats; an old `.doc`, `.xls` or `.ppt` as `.docx`, `.xlsx` or `.pptx`. See [Attach files in a chat](/use/attach-files/#if-it-does-not-work). |
 | "...; a file can be at most 25 MB." or "The files of one message can be at most 50 MB together; ..." | Attach smaller files, or send them in several messages. |
 | "The agent read pages ... of ... of ...; the rest did not fit into one task." | The agent reads as much of the files as its AI reads at once. Send another message about the later pages. See [How much the agent reads](/use/attach-files/#how-much-the-agent-reads). |
-| "... is a picture; the agent's model reads text only, so it did not see it." | Describe the picture in the message, or attach the text as a PDF or Word file. |
+| "... is a picture, and ... cannot see pictures. Paste the text you need instead." | This agent's AI does not see pictures. Paste the text, or give the picture to an agent whose AI sees pictures. An administrator can give this agent an AI that sees pictures on its settings page, part **AI for this agent**. |
 | "The AI service could not be reached. Nothing was charged. Try again in a minute." | Wait a minute, then press **Try again** on the task. See [When a task fails](/use/follow-a-run/#when-a-task-fails). |
-| "This conversation is too long for one message to the AI. ..." | Press **Start a new conversation** and send a shorter text or fewer attachments. |
-| "Your ChatGPT plan's usage limit is reached. It resets at ..." | Wait until that time. Sending again before then does not help. |
+| "This conversation is about ... pages long with your new message. ... reads about ... pages at once. Start a new conversation to go on. Nothing was charged." | Press **Start a new conversation** and send your message there. |
+| "Your ChatGPT plan's usage limit is reached." (often with "It resets at" and a time) | Wait until that time. Sending again before then does not help. |
 | "The ChatGPT sign-in has expired. ..." | An administrator signs in again. See [Use a ChatGPT subscription](/admin/chatgpt-subscription/). |
 | "This message is about ... pages long. ...'s AI reads about ... pages at once. Attach it as a file, or send the part you need. Nothing was charged." | Send the part you need, or attach the text as a file. See [Long messages](/use/start-a-task/#long-messages). |
 | A run shows "Failed:" and "Request timed out before a response was generated." | The step took too long. Split the task into smaller tasks. |
 | A run shows "Refused by ...". | The administrator refused an action. Read the reason. |
-| A run stays "Waiting for your approval". | The administrator decides on **Home**, in **Needs you**, or on the run card in **Chat**. See [Approvals and checks](/use/approvals-and-checks/). |
+| A run stays "Waiting for your approval". | The administrator decides on **Home**, in **Needs you**, or on the run card in the task's chat. See [Approvals and checks](/use/approvals-and-checks/). |
 | A run shows "Waiting for the owner's check" and no result. | The result waits for the administrator's check. You see it once it is accepted. |
 | "Sent back once already: accept it, or cancel the run." | A run can be sent back only once. Accept it, or cancel the run and start a new task. |
 | "Write what the agent should change first." | **Send back** needs a note. |
 | "Write a reason first: this action always needs one." | This action is at "Always asks, with a reason". Write a reason, then confirm. |
-| A row in **Autonomy levels** (**Settings** › **Advanced** › **Agent rules**) shows "Fixed". | That kind of action cannot be raised. |
 | An agent's answer says it could not hand work over (not granted, already part of the chain, too many open, too deep, the local model, or the budget). | The limits of hand-offs. See [Hand-offs between agents](/use/follow-a-run/#hand-offs-between-agents). For "The owner did not grant it", the administrator allows **Hand work to one other installed agent** for that agent. |
 | A new task shows "Created, waiting for the agent" for a long time. | Other tasks wait for work they handed over. It starts when one of them finishes. |
-| An agent that checks a website (for example Gideon) reports that a site is unreachable. | It may be a site other than the one it was installed for: the box blocks every other website. Ask only about the installed website, or change it with **Change** on the agent's row in **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**. See [One website per install](/agents/visibility-in-ai-search/#one-website-per-install). |
-| "The reply names ... not among this run's files: ..." | The agent mentioned a file it did not save. Ask it again to save the file. |
+| An agent that checks a website (for example Gideon) reports that a site is unreachable. | It may be a site other than the one it was installed for: the box blocks every other website. Ask only about the installed website, or change it on the agent's settings page, part **Its install answers**. See [One website per install](/agents/visibility-in-ai-search/#one-website-per-install). |
 
 ## Settings and agents
 
@@ -102,19 +100,19 @@ Every box has its own name, `truchsess-` followed by four characters and `.local
 
 | What you see | What to do |
 | --- | --- |
-| "No publisher is trusted yet. Every install fails closed until one is registered." | Register the publisher's key under **Settings** › **Advanced** › **Agents**, panel **Trusted publishers**, or press the button above the cards in the store. See [Trusted publishers](/admin/packages/#trusted-publishers). |
-| Inspection says "NOT trusted on this appliance". | The same: register the publisher, then inspect again. |
-| A permission shows under "Declined (declared but not allowed)". | The owner policy does not allow it. Allow it in **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**, before installing. |
+| "No publisher is trusted yet: every install from a file fails until one is added." | Add the publisher's key under **Settings** › **Advanced** › **Agents from files**, part **Trusted publishers**. For the store's own agents, press the button above the cards in the store. See [Trusted publishers](/admin/packages/#trusted-publishers). |
+| Inspection says "NOT trusted on this box". | The same: add the publisher, then inspect again. |
+| A permission shows under "Declined (declared but not allowed)". | The company rules do not allow it. After the install, press **Allow for** and the agent's name on that line under "What ... may do" on the agent's settings page. See [Agent rules explained](/admin/agent-rules/#owner-policy). |
 | "Answer the questions above first." | Answer every required install question. |
-| "GitHub is not connected on this box. Connect it under Settings > Advanced > Connections, then install again." | Connect GitHub first. |
-| "The GitHub connection lists no repositories yet. Press Refresh under Settings > Advanced > Connections." | Choose repositories on GitHub, then **Refresh**. |
-| "This box has no products yet. Add one under Settings > Advanced > Knowledge, then install again." | Add a product under **Settings** › **Your company**, part **Products and documents**, **Add a product**. |
-| An install shows "failed" and "Not running". | Read the error on its row in **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**. Press **Retry**, or **Remove** it and start again. See [Install and manage agents](/admin/packages/#failed-install-retry-or-remove). |
+| "GitHub is not connected on this box. Connect it below, then install again." | Connect GitHub at the install's repository question. See [Connections](/admin/connections/). |
+| "The GitHub connection lists no repositories yet. Choose them on GitHub, then install again." | Choose repositories on GitHub, then install again. |
+| "This box has no products yet: name a new one here, or choose None for now." | Name a new product at the install question, or choose **None for now**. Products are also added under **Settings** › **Your company**, part **Products and documents**, **Add a product**. |
+| An install shows "failed" and "Not running". | Read the error on the agent's settings page, part **Its installs and subscription**. Press **Retry**, or **Remove** it and start again. See [Install and manage agents](/admin/packages/#failed-install-retry-or-remove). |
 | An agent says "Not installed here yet: the store still holds an install from this box that never finished." | Press **Install** on that agent in the store (**Store** on **Team**): it takes that install over with your answers. See [Store](/admin/store/#an-install-the-store-still-holds). |
 | A removed store install says "The store could not be reached to check whether it still holds this install." | Press **Check with the store again** when the box is online. |
 | Chat says "The subscription for ... has ended. Subscribe again to use this agent." | The function's subscription ended; the agent is stopped and its files are kept. The administrator subscribes again. See [Store](/admin/store/#what-happens-to-an-installed-agent). |
 | "GitHub has not granted ... to this box yet." | Follow the steps on the card. See [Connections](/admin/connections/#when-the-box-asks-for-new-github-permissions). |
-| "Check for updates first: the last check is too old to know the newest release." | In **Settings** › **Updates and safety copies**, press **Check for updates**, then **Update now**. |
+| "Check for updates first: the last check is too old to know the newest release." | In **Settings** › **Updates and safety copies**, press **Update now** again: it checks first. |
 | "An update is already running or waiting; wait for it to finish." | Wait. |
 | "The download of the release is too slow or stopped. Nothing was changed. Try again later." | Try again later. |
 | "Portal restarting, reconnecting" | Normal during an update or a restore. Wait. |
@@ -123,9 +121,9 @@ Every box has its own name, `truchsess-` followed by four characters and `.local
 | "This backup comes from a newer release (...). Update this box first, then restore." | Update the box, then restore. |
 | An upload (a backup file, a package file or knowledge files) is refused. | The box says why in words, for example a wrong setup code, or that you are not signed in. Fix it, then try again. A file above the upload limit can still end with a connection error. |
 | "The download broke ...: the connection to the box was lost. Nothing was saved." | Check that the computer is still on the office network, then press **Download** again. |
-| After a restore, **Enter these again** lists "The AI provider key". | Press **Change AI provider** under **Settings** › **Advanced** › **AI**, panel **Own AI key**. |
+| After a restore, **Enter these again** lists "The AI provider key". | Press **Change AI provider** under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. |
 | "Tick “I have read what passes through the remote service” to switch it on." | In **Settings** › **People and access**, **Reach the box from home**, tick the box, then **Switch on**. |
-| **Not from a run (unattributed)** (**Settings** › **Advanced** › **AI**, **Costs in detail**) is above 0. | AI use happened outside a task. Tell support. |
+| **Not from a run (unattributed)** (**Settings** › **Advanced** › **Your own AI**, part **Costs in detail**) is above 0. | AI use happened outside a task. Tell support. |
 
 ## Activation and AI
 
@@ -135,8 +133,8 @@ Every box has its own name, `truchsess-` followed by four characters and `.local
 | "This code was already used. If nobody here used it, contact support." | Ask support for a new code. |
 | "The store does not know this activation code. Check the code on the card and press Try again." | Check the code, then **Try again**. |
 | "The store could not be reached. Check that the box is connected to the internet, then press Try again. The code was not used." | Check the box's internet connection, then **Try again**. |
-| "This store does not deliver the AI to a box that is already connected to a store yet. ..." | Nothing changed. Use your own key with **Change AI provider** (**Settings** › **Advanced** › **AI**), or ask support. |
-| "The AI is not set up yet. Activate it with the code from the card under Settings > Advanced > AI, or choose your own AI key there." | You chose **Activate later**. Open **Settings** › **Advanced** › **AI**: panel **AI of this box** for the activation code, or **Own AI key**, **Change AI provider**. |
+| "This store does not deliver the AI to a box that is already connected to a store yet. ..." | Nothing changed. Use your own key with **Use your own AI key** (**Settings** › **Advanced** › **Your own AI**, part **Own AI key**), or ask support. |
+| "The AI is not set up yet. Activate it with the code from the card under Settings > Advanced > AI, or choose your own AI key there." | You chose **Activate later**. The box's line names an older place. Open **Settings** › **Advanced** › **Your own AI**: part **AI of this box** for the activation code, or part **Own AI key**, **Use your own AI key**. |
 
 ## Voice on the phone
 

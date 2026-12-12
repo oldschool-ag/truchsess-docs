@@ -1,63 +1,121 @@
 ---
 title: 'Step 3: AI providers'
-description: Choose which AI service the box uses, and enter its key.
+description: Which AI company the box uses, the AI that came with the box or your own key, and where your data goes.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-The box does not contain an AI model. It sends each task to an AI provider. A box activated with the activation code already uses the managed AI (see [First run](/setup/first-run/#activate-this-box)); then you can skip this step. This step connects the box to a provider you choose, with your own key.
+The box does not contain an AI model. It sends each task to an AI company, the AI provider. A box activated with the activation code already uses **The AI that came with your box** (see [First run](/setup/first-run/#activate-this-box)); then you can skip this step. This step is for a box that should use your own key at an AI company.
 
 ## Who can do this
 
-The administrator.
+The administrator, in the office, on **https://truchsess.local/**. A key is never typed on the remote address.
 
 ## What you need
 
 Decide two things:
 
 1. **Who pays the AI provider.**
-   - **Own key**: your company has an account with an AI company and a key from it (a secret code from its website). You pay that company directly.
-   - **Managed by Old School**: the vendor of the box issued a metered key for your box, with a monthly limit. You received this key from the vendor. (With an activation code the managed key arrives by itself; you do not paste it.)
-2. **Which provider.** If your data may only be processed in Switzerland, choose **PHOENIQS (Switzerland)**. See [Swiss-only](/admin/ai-providers-and-lanes/#the-swiss-only-option).
+   - **The AI that came with your box** (in the box's own words "Managed by Old School"): the key came with the activation code. It runs through OpenRouter, with a monthly limit. The vendor pays the AI companies and charges the box's monthly budget.
+   - **Your own key**: your company has an account at an AI company and a key from it (a secret code from its website). The AI company bills you directly.
+2. **Which AI company.** Read [Where your data goes](#where-your-data-goes) first. If your data may only be processed in Switzerland, choose **PHOENIQS (Switzerland)**. See [The Swiss-only option](/admin/ai-providers-and-lanes/#the-swiss-only-option).
 
 ## Steps
 
-1. At the first run, press **Use my own AI key instead** on **Activate this box**: the page **The AI for your box** opens. Later you find it under **Settings** › **Advanced** › **AI**, panel **Own AI key**, button **Change AI provider**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-2. Choose **How you pay**: **Own key** or **Managed by Old School**.
-3. Choose the **AI company**. With **Managed by Old School** it is fixed to OpenRouter.
-4. Check the **AI model**. The box suggests a default model for the AI company. Keep it unless you know you need another.
-5. Choose the **Kind of key** if there is more than one.
-6. Paste the key into the key field (its label names the key, for example "OpenAI key").
-7. With **Managed by Old School** you may enter the **Name of the key from Old School (optional)**.
-8. Press **Save**.
+The key is entered under **Settings** › **Advanced** › **Your own AI**, part **Own AI key**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. At the first run, **Use my own AI key instead** on **Activate this box** opens the same part.
 
-Opened from **Settings**, the page keeps the top bar. **Back to Settings** at the top left returns to **Settings** › **Advanced** › **AI**, and **Cancel** returns to the page you came from. Neither saves anything. At the first run, **Cancel** returns to **Activate this box**.
+1. Open **Settings** › **Advanced** › **Your own AI** › **Own AI key**.
+2. Switch on **Show expert fields** at the top of the page. Until then the part says "Switch on Show expert fields above to open this page’s controls."
+3. Choose one of the two buttons:
+   - **Use your own AI key**: the short way, for OpenAI, Anthropic, Mistral or OpenRouter. Go on with [Use your own AI key](#use-your-own-ai-key).
+   - **Change AI provider**: every AI company the box knows, and the AI that came with the box. Go on with [Change AI provider](#change-ai-provider).
+
+### Use your own AI key
+
+1. Under **Which AI company?**, choose **OpenAI (ChatGPT)**, **Anthropic (Claude)**, **Mistral** or **OpenRouter**.
+2. Paste the key into the field, for example **OpenAI API key**. The link below it, for example "Where to find your key at OpenAI", opens the AI company's key page.
+3. Press **Test and use this key**. The box tests the key first.
+4. Before the box uses an AI company for the first time, it asks one question, for example "Use OpenAI for your agents?". It says what that company keeps and whether it trains on your data (see [Where your data goes](#where-your-data-goes)). Press **Yes, use OpenAI**, or **Cancel** to change nothing. You are asked this once per AI company.
+
+The box says "The key works. Your agents use OpenAI from now on." It fills the three [model lanes](/start/glossary/#model-lane) with that company's models.
+
+### Change AI provider
+
+The page **The AI for your box** opens: "Every agent you allow uses this AI. Only the owner can change it."
+
+1. Choose **How you pay**: **Own key** or **Managed by Old School**.
+2. Choose the **AI company**. With **Managed by Old School** it is fixed to OpenRouter. If the company does not meet your data rule, a line says so before you save: "... does not meet this box's rule (...): agents would refuse every task with it."
+3. Check the **AI model**. The box suggests a default model for the AI company. Keep it unless you know you need another.
+4. Choose the **Kind of key** if there is more than one.
+5. Paste the key into the key field. Its label names the key, for example **OpenAI key**, or **Key from Old School** with **Managed by Old School**.
+6. With **Managed by Old School** you may enter the **Name of the key from Old School (optional)**.
+7. Press **Save**.
+
+**Back to Settings** at the top left returns to **Settings** › **Advanced** › **Your own AI**, and **Cancel** returns to the page you came from. Neither saves anything.
 
 ## What you see afterwards
 
-- The page **Starting the assistant** appears: "This page will continue automatically."
-- Then the portal opens on **Home**. On the card **The AI and costs** on **Settings** says "The AI that came with your box." or "Your own AI key.", with this month's costs; the provider and the model are in **Settings** › **Advanced** › **AI**.
-- The box has filled the three [model lanes](/start/glossary/#model-lane) with the provider's default models. You can change them later.
-- The key stays on the box. The portal never shows it again.
+- After **Change AI provider**, the page **Starting the assistant** appears: "This page will continue automatically."
+- **Settings** › **The AI and costs**, part **Your AI**, names the AI with **In use**, for example "Your own key · OpenAI (ChatGPT)", and what that company keeps. See [The AI and costs](/settings/ai/#your-ai).
+- The box has filled the three model lanes (**Cheap**, **Standard**, **Frontier**) with the provider's models. You see them under **Settings** › **Advanced** › **Your own AI** › **Models**.
+- The key stays on the box, locked to the box's security chip. The page never shows it again. See [The AI key](/settings/advanced/ai/#own-key).
+
+## If it does not work
+
+| What you see | What to do |
+| --- | --- |
+| The part **Own AI key** shows only "Switch on Show expert fields above to open this page’s controls." | Switch on **Show expert fields** at the top of the page. |
+| "... does not meet this box's rule (...): agents would refuse every task with it." | Choose another AI company, for example OpenRouter, or change the data rule first: [Which AI providers may see your data](/settings/advanced/ai/#data-rule). |
+| The key is refused when you test it. | Copy the key again from the AI company's page, without spaces. Check that the account has credit. |
+| On the remote address, the key cannot be saved. | Enter keys in the office, on **https://truchsess.local/**. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Own key** | "You use your own key and pay your AI company directly. Old School does not count or charge this use". **Settings** › **The AI and costs** shows what the box used, for you only. | You already pay a provider. | Yes, change it any time. |
-| **Managed by Old School** | Uses the key Old School gave this box, through OpenRouter, with a monthly limit. You get a warning near the limit; at the limit new tasks wait until money is added. See [budget](/start/glossary/#budget). | You want one bill from the vendor and a hard monthly limit. | Yes. |
-| OpenAI, Anthropic, Google Gemini, xAI / Grok, OpenRouter, Kimi / Moonshot | Well-known AI companies. You need a key from the company. | You have an account there. | Yes. |
-| **PHOENIQS (Switzerland)** | Open models hosted only in Switzerland. The provider states it never keeps your data and never trains on it. Needs a PHOENIQS key. The box does not meter it. | Your data must stay in Switzerland. | Yes. |
-| **Local AI / Ollama** | An AI server in your own network. | You run your own model server. | Yes. |
+| **Own key** | "You use your own key and pay your AI company directly. Old School does not count or charge this use". **Settings** › **The AI and costs** shows the box's estimate of what it used, marked **estimated**. Your monthly limit still stops your agents at that estimate. | You already pay an AI company. | Yes, change it any time. **Use the AI that came with the box again** on **The AI and costs** switches back without a code. |
+| **Managed by Old School** | "The key Old School gave this box (OpenRouter, with a monthly limit)." You get a warning on **Home** at 80 percent; at the limit new tasks wait. See [The AI and costs](/settings/ai/#limit). | You want one bill and a hard monthly limit. | Yes. |
+| OpenAI, Anthropic, Google Gemini, xAI / Grok, OpenRouter, Kimi / Moonshot, Mistral | Well-known AI companies. You need a key from the company. | You have an account there. | Yes. |
+| **PHOENIQS (Switzerland)** | "Open models hosted only in Switzerland. PHOENIQS states that it never keeps your data and never trains on it. Needs a PHOENIQS API key." The box does not meter it. | Your data must stay in Switzerland. | Yes. |
+| **Local AI / Ollama** | "A local or LAN Ollama server." | You run your own model server. | Yes. |
 | **Your own AI server** | Any AI service with a compatible interface. You enter **Name of the AI service**, **Server address** and **Server type**. | Your IT runs its own AI service. | Yes. |
 
-Changing the provider later rewrites the model lanes with the new provider's defaults. Then press **Apply to installed agents** under **Settings** › **Advanced** › **AI**, panel **Model lanes**, so that installed agents use the new models. See [AI providers and lanes](/admin/ai-providers-and-lanes/).
+Changing the provider later fills the model lanes again with the new provider's models. **Save the models** under **Settings** › **Advanced** › **Your own AI** › **Models** applies the lanes to every agent at once. See [AI providers and lanes](/admin/ai-providers-and-lanes/).
+
+## Where your data goes [#where-your-data-goes]
+
+The box sends an AI company only what an agent needs for the task in front of it: your message and the conversation, the files and pictures you attach (pictures are cleaned on the box first), and what the agent reads for that task, for example your mail, your calendar, a product's knowledge or code. "It is one rule for everything an agent sends: text, pictures and files."
+
+Which company sees it depends on the AI the box uses. The lines in quotes are what the box itself says in its one question before it uses a company:
+
+| The box's AI | Who receives the data | What that company keeps |
+| --- | --- | --- |
+| **The AI that came with your box** | OpenRouter, which passes each request on to one provider that serves the model. | "It never keeps your data and never trains on it." The box asks OpenRouter only for providers that keep nothing, as long as your data rule says so. |
+| Your own key at OpenAI | OpenAI | "OpenAI keeps what your agents send for up to 30 days, then deletes it. It never trains on it." |
+| Your own key at Anthropic | Anthropic | "Anthropic keeps what your agents send for up to 30 days, then deletes it. It never trains on it." |
+| Your own key at Mistral | Mistral | "Mistral may learn from it unless "Anonymous improvement data" is off in Mistral's admin panel." |
+| Your own key at OpenRouter | OpenRouter and the company behind each model | It depends on the model. Your data rule decides which providers OpenRouter may use. |
+| A ChatGPT plan (only when support switched it on) | OpenAI | "A ChatGPT plan may learn from chats unless its setting "Improve the model for everyone" is off." |
+| **PHOENIQS (Switzerland)** | PHOENIQS, in Switzerland | PHOENIQS states that it never keeps your data and never trains on it. |
+| **Local AI / Ollama** or **Your own AI server** | Your own server | Whatever your server does. |
+
+What else to know:
+
+- **Your data rule decides.** Every model request goes only to providers that meet the rule under **Which AI providers may see your data**. When no provider meets it, the box refuses the task before anything leaves the box. See [Which AI providers may see your data](/settings/advanced/ai/#data-rule).
+- **Your yes to the one question changes the rule.** Yes to OpenAI or Anthropic sets the rule to "never trained on" if it was stricter, because these companies keep data for up to 30 days. Yes to Mistral sets it to "any provider, may keep and train on your data". The box never makes the rule stricter by itself.
+- **"Never kept" means never kept.** A provider that keeps data for safety checks, for example Google's Vertex for Gemini, does not count as "never kept, never trained on".
+- **Ask Truchsess** goes through OpenRouter, always only to providers that keep nothing, whatever your data rule says. The box removes passwords and keys it finds in the text first.
+- **Second opinions** get only the text the agent sends: no tools, no memory, no files. See [Choose an agent's AI](/admin/agent-ai/#give-an-agent-second-opinions).
+- **Web search** is off by default. When an administrator switches it on, search queries go to Brave Search, "which keeps them up to 90 days for billing and abuse checks". See [Web search](/settings/ai/#web-search).
+- **Stays on the box:** speech to text, and the search index of what the box knows. No AI company receives them.
 
 <NotYet>
-There is no AI model inside the box yet. Use **PHOENIQS (Switzerland)** if your data must not leave Switzerland.
+There is no AI model inside the box yet: **On this box only** refuses every task. Use **PHOENIQS (Switzerland)** if your data must not leave Switzerland, or **Local AI / Ollama** with your own server in your network.
 </NotYet>
 
 ## Related pages
 
 - Next step: [Budget](/setup/budget/)
 - [AI providers and lanes](/admin/ai-providers-and-lanes/)
+- [Your own AI](/settings/advanced/ai/)
+- [The AI and costs](/settings/ai/)
 - [Data rule](/start/glossary/#data-rule)

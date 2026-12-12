@@ -177,6 +177,9 @@ portal; neither can install, approve or administer.
 
 ### System
 
+Superseded since release 2026.10.25-3161da0: no "Check for updates" and no "Roll back" any more. What the release
+2026.12.11-99ea4b8 shows is in section 24h.
+
 | Label | What it does | Undo |
 | --- | --- | --- |
 | "Running release", "Newest available" | Shows the running and the newest signed release. | n/a |
@@ -208,6 +211,9 @@ Update facts:
   Nothing was changed. Try again later."
 
 ### Backups
+
+Superseded: the safety copies are on Settings > Updates and safety copies. What the release
+2026.12.11-99ea4b8 shows is in section 24h.
 
 | Label | What it does | Undo |
 | --- | --- | --- |
@@ -439,20 +445,26 @@ go only to the worker's own branches and pull requests.
 
 ## 14. Administration, Remote access (admin only)
 
+Rechecked in docs part 10 (section 24e) against release 2026.12.11-99ea4b8: the place is **Settings** ›
+**People and access**, part **Reach the box from home**.
+
 | Label | What it does | Undo |
 | --- | --- | --- |
-| Disclosure text "Remote access runs through Cloudflare. ..." | What passes through the remote access service. | n/a |
-| "Remote access code (from the operator; it is entered once and never shown again)", checkbox "I have read what passes through Cloudflare", "Switch on" | Switches remote access on. The code comes from the vendor. | "Switch off". |
-| State "Off", "Connecting", "Connected"; "Address", "Last contact", "Switched on by" | Remote access state. | n/a |
-| "Switch off" (two clicks) | "Remote access stops for everyone and the stored code is deleted. A new code from the operator is needed to switch it on again." | Needs a new code. |
-| Note on the remote address: "You are on the remote address. Secrets, SSH and updates can only be changed in the office, on the local address." | Shown to everyone on the remote address. | n/a |
+| Disclosure "What passes through Truchsess": "Reaching your box from home goes through our remote service. ..." | What passes through the remote service (Cloudflare, "Who runs the connection"). | n/a |
+| "Code from Truchsess support", tick "Settings can also be opened from home", tick "I have read what passes through Truchsess.", "Switch on" | Switches remote access on. The code comes from support. | "Switch off". |
+| Tag "Off", "Connecting", "On"; "Your people sign in from anywhere at ... with a code sent to their e-mail."; "Last contact", "Last error" | Remote access state. | n/a |
+| "Switch off", then "Yes, switch off" or "Cancel" | "From home, nobody can sign in any more. In the office everything stays the same. Switching on again needs a new code from support." | Needs a new code. |
+| "Settings can also be opened from home." or "Settings opens only in the office. From home, administrators see Home, Chat and Agents." with "Change" (office only) | Whether an administrator may open Settings from home after the box password. | "Change". |
+| Note on the remote address: "You are on the remote address. Secrets, SSH and rolling back can only be changed in the office, on the local address." | Shown to everyone on the remote address. | n/a |
 
 On the remote address a person enters their e-mail, types the one-time code that arrives by
 e-mail, and is in the portal as themselves. Only e-mails of accounts on the box get in
 ("Your e-mail is not a member of this Truchsess. Ask your admin."). Refused on the remote
-address: sign-in with a password, password change, AI provider, adding users, SSH, store
-enrolment, publishers, switching remote access on, Connections, Knowledge, System (updates and
-backups).
+address: every password and secret (sign-in with a password, password change, one-time passwords and
+invitations, the AI provider, own AI keys, the web search key, API keys, GitHub App keys, mailbox
+passwords and client secrets), SSH, store enrolment and trusting publishers, switching remote access on
+and the Settings-from-home choice, safety copies and restore, rolling back, old assistant conversations,
+the V1 import.
 
 ## 15. Gaps: what people would expect but cannot do yet
 
@@ -467,39 +479,60 @@ its card, #141), G19 (store installs update, #85 and #134), G22 (updates at nigh
 part 7a: G37 to G40 (mail and calendars). Closed in docs part 7b: G34 and G35 (the box activates
 with the code from the card and gets its starter credit in the guided first setup, #143 and #147).
 Closed in docs part 7c: G25 (PDF, Word, Excel, PowerPoint and pictures as Chat attachments, #164;
-an agent still cannot see pictures, which /use/attach-files/ says).
+in release 99ea4b8 an agent sees pictures when its AI does, and zips of files are taken too). Added in docs part 10 (section 24e): G42
+(MEM4 not active in the release) and G43 (the SSH switch does not say yet what support can read).
+Changed in docs part 14 (section 24k): G7, G14, G30, G31. Added: G65 to G69.
+an agent still cannot see pictures, which /use/attach-files/ says). Closed in docs part 16: G41 (the box
+merges the pull requests of an approved plan by itself, with dry runs and the switch Merge by itself, T151);
+pictures reach an agent whose AI sees pictures (IMG1).
 
 | # | Area | Gap | Workaround today | Who to ask |
 | --- | --- | --- | --- | --- |
 | G3 | Accounts and roles | Making a member an administrator, or an administrator a member, after they were added. | Remove the person and add them again with the other role. | Support. |
 | G6 | Accounts and roles | See other people's runs as a member, or share a run. | Members see own runs only. Share the result file or text another way. | Administrator (sees all runs). |
-| G7 | Approvals and autonomy | Approve or refuse as a member, or as a product owner. | Only the CEO administrator decides. | Administrator. |
-| G11 | Knowledge, workboard and products | See, search or edit the company knowledge in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). | Administrator. |
+| G11 | Knowledge, workboard and products | See, search or edit a product's documents in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). The company memory is searched and its facts deleted under Settings > Your company > What the box knows. | Administrator. |
+| G7 | Approvals and autonomy | Decide another person's approvals as a member or product owner who is not named in that product's rules. | The administrator links the person under **People the rules name**; they then decide that product's approvals and merge requests. A private task, and a task after outside web content, are decided by the task's own person anyway. | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
-| G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit" and "Details (update log)"; send them with a description to support. | Support. |
-| G15 | Knowledge, workboard and products | Withdraw a request. | Deny pending requests. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
-| G16 | Knowledge, workboard and products | An approved request for another agent installs it. | Approval only records the request. The administrator installs the agent under Team. | Administrator. |
+| G15 | Knowledge, workboard and products | Withdraw a request. | Ask the administrator to answer it with Not now on Home. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
+| G16 | Knowledge, workboard and products | Decide a product or agent request that a member sent with an older version (Home shows it with Open the request). | The administrator adds the product under Settings › Your company, or the member presses Add this agent on the agent's card. | Administrator. |
+| G14 | The box | Report a problem to support from the portal. | Ask Truchsess first. Then collect the task's Details (Settings › Advanced › Activity, part Tasks), the update log (Settings › Advanced › For support, Update log, Details) or Copy logs in the installer, and send them with a description to support. | Support. |
 | G17 | Agents and the store | A second copy of a store agent when the store does not sell copies. | When the store sells copies, the agent's settings offer Add another copy. Otherwise a signed package file can be installed several times. | Support. |
 | G18 | Agents and the store | Roll back an agent to an earlier version. | Not offered. Uninstall and install the earlier signed file (the workspace is lost). | Support. |
 | G20 | Agents and the store | Leave the store (undo enrolment). | Not offered in the portal. Cancel every subscription. | Support. |
 | G21 | The box | Change the box's name or address (always `truchsess.local`; `myai.local` also works). | None. | Support. |
-| G23 | The box | Choose the backup time or how many backups are kept, or back up to another place automatically. | Backups run at 03:30 and 7 are kept. Download a backup and keep it elsewhere. | Administrator. |
+| G23 | The box | Choose the time of the nightly safety copy or how many copies are kept, or set up (or enter again) the storage for the copy outside the box. | The box makes a copy every night after 03:30, box time, and keeps the newest 7. Truchsess sets up the storage outside the box for each box; without it, download a copy now and then and keep it outside your office. | Support. |
 | G24 | The box | A model running on the box ("On this box only"). | No local model ships yet; this choice refuses every run. Use PHOENIQS (Switzerland) for "Switzerland only". | Administrator. |
 | G26 | The box | Remote sign-in for secrets (passwords, keys, updates, knowledge import). | Do these in the office on the local address. | Administrator. |
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
-| G28 | Agents and the store | Change the owner policy for an already installed agent. | Use "Change" for the install questions, or uninstall and install again. | Administrator. |
+| G28 | Agents and the store | Change the company rules (owner policy) for every agent at once. | On each agent's settings page (Team, its card, Settings for this agent), press "Allow for" the agent on the line it needs, or "Remove" to take it back. Install answers change with "Change". | Administrator. |
+| G30 | The box | A language other than German or English, or every screen in German. | Choose Deutsch or English under Your account. Some screens stay in English. | Support. |
+| G31 | The box | Check the certificate fingerprint before the first account exists (the box's screen and the first page do not show it). | Do the first setup only on your own office network, and compare the fingerprint on the Sign in screen afterwards. The administrator also finds it under Settings › Advanced › For support, part Remote access for support (SSH). | Support. |
+| G32 | Approvals and autonomy | Change an autonomy level, for every agent or for one agent. | Every kind of action keeps its default level. To let one agent publish, send messages outside, spend money or chain actions without asking, grant a standing approval on its settings page (Allowed without asking). | Administrator. |
+| G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions tell you after; their level cannot be changed. To approve each change, do not give the agent a repository and ask it to describe the change in its answer. | Administrator. |
 | G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
-| G30 | The box | A language other than English in the portal. | None. | Support. |
-| G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
-| G32 | Approvals and autonomy | A different autonomy level for one install of a package. | A level applies to every install of the package. Install a separate package if you need different levels. | Administrator. |
-| G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions can be raised to "Waits for your check" only. To approve each change, remove the repository permission and ask the agent to describe the change in its answer. | Administrator. |
-| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Hold to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
+| G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
 | G37 | Mail and calendars | Shared mailboxes and the online archive at Microsoft 365. | Not read: Penn reads your own Inbox (Focused and Other). "Connect with Microsoft" works for Microsoft 365 mail and calendars; Outlook.com and Hotmail work as a private mailbox. | Support. |
 | G38 | Mail and calendars | Proton Mail or Tuta mail. | Not possible: their mail is end-to-end encrypted. Use another mailbox. | Support. |
-| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. You read each draft and send it yourself. | Administrator. |
+| G39 | Mail and calendars | An agent sends, deletes or moves mail. | Never: agents read mail and write drafts. The drafts wait in Truchsess, on the task; copy one into a reply in your mail app and send it yourself. | Administrator. |
 | G40 | Mail and calendars | An agent creates, changes or answers a meeting. | Never: agents only read calendars. Make the change in your calendar yourself. | Administrator. |
-| G41 | Approvals and autonomy | The box merges the pull requests of an approved plan by itself. | Coming with the Merge Gate's next store update. Until then a person merges each pull request. | Administrator. |
+| G44 | AI and costs | Buy an AI top-up yourself that stays until it is used. | On Settings, The AI and costs, press "Ask for more credit", choose the amount and send the request. Truchsess answers on Home; you pay only when the credit is added. | Administrator. |
+| G45 | AI and costs | A budget for one agent or one member. | One monthly limit counts for the whole box. The rows of This month on Settings, The AI and costs show what each agent used. | Administrator. |
+| G42 | Knowledge, workboard and products | Every agent of the built-in publisher searches the company memory as part of the box, without asking. | An agent searches the company memory only when its package asks for "Search the company memory" and the company rules or an administrator allow it. | Administrator. |
+| G43 | The box | The SSH switch for support says on the box that support can read everything while it is on, private tasks included. | Switch SSH on only for a call with support, and switch it off when the call ends. It switches itself off after 24 hours. | Administrator. |
+| G52 | Accounts and roles | Reset the password of the only administrator. | None in the portal. With a second administrator, support resets it over SSH after the second administrator switches SSH on under Settings › Advanced › For support. Add a second administrator in time. | Support. |
+| G53 | Agents and the store | Connect the box to the store with a separate enrolment code. | Use the activation code from the card: at the first run, or with Switch to managed AI under Settings › Advanced › Your own AI. After the store refused the box: Connect to the store again under Settings › Updates and safety copies, with a code from support. | Support. |
+| G54 | The box | See more than the last 100 tasks and the last 30 changes in Settings › Advanced › Activity. | Download the audit on the same page. | Administrator. |
+| G50 | The box | Go back more than one version, or choose the time of the night update. | Settings > Updates and safety copies offers only the version before (in the office). Updates at night run between 02:00 and 05:00, box time. | Support. |
+| G61 | Customers | Add a new company by hand on Companies. | Tell Penn about a meeting or a call, or confirm an agent's card for a new customer. | Administrator. |
+| G62 | Customers | Website facts for a company outside Switzerland. | The box reads only the Swiss commercial register. Add what you know as a note on the company's page. | Administrator. |
+| G63 | Customers | Messages from customers on WhatsApp, and a company WhatsApp number. | Not available yet. Tell Penn how the conversation went. | Support. |
+| G64 | Mail and calendars | Penn puts its drafts into your mailbox's Drafts folder. | Not any more: drafts wait in Truchsess, on the task. Copy one into a reply in your mail app. | Administrator. |
+| G65 | Getting help | Switch the AI of Ask Truchsess off or on. | No page has this switch in this release: Ask Truchsess is on for everyone. Ask support when your company does not want it. | Support. |
+| G66 | Tasks | Switch voice input (Tap to talk) off or on for the whole box. | No page has this switch in this release: voice input stays as it is, on for a new box. Ask support. | Support. |
+| G67 | Tasks | Switch work on a schedule off or on for the whole box, or change how often agents may work on their own. | A new box allows routines at most every 15 minutes. Each person switches their own routine, for example Penn's new-mail check, on or off on the agent's card. | Support. |
+| G68 | Mail and calendars | Truchsess learns from the mails you send from a Microsoft 365 or Google mailbox. | It learns only with a mailbox connected by IMAP. Use Teach the agent on the task instead. | Administrator. |
+| G69 | Getting help | Send a request for something the box cannot do to the team that builds Truchsess. | Ask for it to be built in Ask Truchsess saves the request in My requests, on the box only. Write to support what you need. | Support. |
 
 ## 16. Workers (store functions)
 
@@ -652,10 +685,10 @@ The one-time administrator code (installer, "Code from the installer") and the a
 
 | Label | Who | What it does | Undo |
 | --- | --- | --- | --- |
-| "Hold to talk" (next to Send), "Release to stop · N s", "Making text…" | Both | Records up to 60 s; the box turns it into text in the message box ("Check the text, then tap Send."). Never sends, approves or accepts. Slide off to cancel. | Edit the text. |
+| "Tap to talk" (next to Send), "Tap to stop · 0:12 of 1:00", "Making text…" | Both | Records up to one minute (tap again to stop; Space while the key is selected). The box turns it into text and sends it at once, marked "Spoken" ("Sent as you said it."). Into the message box instead, for Send, when an agent waits for an answer or a message is still being sent. Never approves or refuses. Escape cancels ("Cancelled: nothing was sent to the box."). | n/a |
 | "Spoken": Auto, Deutsch, English | Both | The spoken language, kept per person. | Yes. |
 | "Read answers aloud", "Read aloud", "Stop reading" | Both | Reads an answer with a voice on the phone (local voices only): "No voice on this phone reads without the internet". | Yes. |
-| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off hides "Hold to talk" for everyone. | Yes. |
+| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off: "Voice input is off: nobody on this box sees "Tap to talk"." | Yes. |
 
 Audio goes only to the box ("Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored."). On the remote address: "On the remote address your recording passes through Cloudflare on its way to this box." Voice works on the remote address. Activity: one line per clip, never the text. Not offered: the phone's own speech recognition (gap G36).
 
@@ -753,6 +786,207 @@ Not checkable from the box's code, so left out of the pages:
 - GitHub and API keys still name **Settings** › **Advanced** › **Connections** on `/admin/connections/`
   and `/setup/connections/`; the box's list has no such topic any more (`/#advanced/connections` leads
   to Your own apps). Not rechecked in this part.
+
+## 24d. Docs part 9: Home and Team
+
+Checked against truchsess master `ae75e9e` (#305, #381 and #437 Home; RD7c: Your agents, Recent
+results, Waiting for others and Answers to your requests moved from Home to Team, and the Box tiles
+to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results; #464 hand-offs come
+back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
+Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
+this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
+sent at once as spoken (section 23). Home decides in place an agent's website request (Allow or
+Refuse) and, for the task's own person only, a private task's text to send out (Yes or Not now, PRIV1);
+every other approval opens its card in the chat (YC1, #651). A private task's result check and a SEP1
+card ("... would go to an agent that reaches the internet", #700) go to the task's own person only. A protected action is refused on
+the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
+
+Notes from the box's code, not changed in the pages:
+- **Your account** still says "use Remember this" in one line, while the rest of the box says
+  "Teach the agent". The pages use "Teach the agent".
+- The chart on Team carries the heading "Rooms" in the page's markup, while rooms are hidden. The
+  pages do not name that heading.
+- Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
+  use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
+
+## 24e. Docs part 10: Privacy and security
+
+Checked against release 2026.12.11-99ea4b8 (truchsess master `99ea4b8`): PRIV1 (#457 in Train U5 #670, and
+#695), SEP1 (#663 in Train U6 #700), OCSEC1b (#674 in #700), YC1 (#651 in #670), YC2 (#680 in Train U5b #689),
+MEM2 (#343), Train 14 (#324), MEM3 and WB1 (#424), MEM5 (#454), MEM6 (#462), MEM7 (#466), MEM10 (#496), MEM4
+(#453 in #689), MIC1 (#432), EGR1 (#469), SSH0 (#499), AT1b (#317). New page `/start/privacy-and-security/`
+(in the sidebar under Start, and a fixed page). Glossary: new entries **Company memory** and **Private task**.
+
+- **Private tasks:** what makes a task private (private mailbox, chats, own memory, another private task's
+  answer), "A private task by ..." for everyone else, the person's own check ("Waiting for your check" against
+  "Waiting for the owner's check"), the Yes card ("This task is private. Yes sends exactly this, once. Not now
+  sends nothing.", **Yes**, **Not now**; Home "Sent once, as shown." or "Nothing was sent."), the model rule
+  line.
+- **Reader or internet:** the Home item "... is set aside: it would read private messages and reach the
+  internet." with **Keep reading messages** and **Keep the internet**; hand-offs with private content on
+  the Yes card with **Show everything**.
+- **Company memory:** **Remember this for the company** unticked for every message (the first-use line, the
+  failed-send line), the true line under the message (MEM5 `company_os_memory_statement.LINES`), the Home
+  question (**Keep it for the company**, **Keep it only for me**, **Do not keep it**), **Undo** then
+  **Confirm forget** (the "Forget this" button is gone), **Fact** or **Rule for every agent** on the approval
+  card, **Delete** on a fact under Settings > Your company > What the box knows, what an agent may search.
+  Rewritten: `/use/start-a-task/#what-truchsess-remembers` (it said the company remembers by default),
+  `/use/knowledge/` (Advanced > Box and Recent results places), `/use/what-truchsess-learned/` (the
+  company-memory parts and the administrator's places: the Knowledge panel of Advanced is in the hidden
+  old holder; Learning limits are on Memory health).
+- **SSH for support:** off when the box arrives, only an administrator switches it on, 24 hours, the Home
+  line; while it is on, support can read everything on the box, private tasks included (#695, a design doc
+  line; no box text says otherwise). `/settings/advanced/support/` says so.
+- **Remote access:** `/admin/remote-access/` rewritten where the release differs: the tick
+  **Settings can also be opened from home** and its **Change** (was "Allow Settings on the remote address"),
+  **Yes, switch off** with its line (was "Confirm switch off"), the state tag Off, Connecting, On, no Home
+  tile, the support place (**For support**, the **SSH** switch), and the table of what works on the remote
+  address (from `LOCAL_ONLY_*` and `REMOTE_ALLOWED_POST_PATHS` in `company-os-portal.py`).
+
+Not in the pages, and why:
+
+- MEM4: `OLD_SCHOOL_KEY_IDS` is empty in `services/faivr-marketplace/app/company_os_activator.py`, so no
+  agent gets memory search as part of the box and **Switch off for this agent** never shows. Gap G42.
+- The follow-up that makes the SSH switch say what support can read (truchsess#694) is not merged. Gap G43.
+- OCSEC1b has no words on the box; the page says what it does in one short section.
+- "Only you see your lessons; administrators do not." (quoted on `/use/what-truchsess-learned/`) is not in
+  the release; the box says "Only you see what Truchsess learns from you." The page now quotes that.
+
+Found while checking (for the box side or other parts):
+
+- The **Import documents** panel says "Only in the office, on the local address.", while the portal
+  allows the knowledge upload, review, import and discard on the remote address (T147
+  `REMOTE_ALLOWED_POST_PATHS`). The remote-access table leaves importing documents out.
+- `/admin/products-and-knowledge/` (Look after the company memory, Search by meaning) still names
+  Settings > Advanced > Box, panel Memory; the release has it on Memory health under Settings > Your company.
+  `/settings/company/` says **Find** and **Ask the memory** change nothing, but a fact found there has
+  **Delete** with **Undo**. Not changed in this part (Settings and admin pages).
+## 24f. Docs part 11: Where data and AI go
+
+Checked against truchsess release `2026.12.11-99ea4b8` (#491 and the data-rule PRs: one data rule
+for text, pictures and files, the floor "never trained on" for sensitive agents and private tasks;
+#458 AI1a: answer-size caps of 16,000 tokens, 32,000 on the Frontier lane, and providers that keep
+data for safety checks do not count as "never kept"; #463 KEY1: the AI key sealed to the box's
+security chip; #467 AI1c-1: the AI allowance and top-ups; #268: the efforts the AI engine takes).
+Pages: `/setup/ai-providers/` (new section "Where your data goes", anchor `#where-your-data-goes`,
+linked from the privacy page), `/settings/ai/`, `/settings/advanced/ai/`, `/settings/advanced/costs/`
+(now an older-name page), `/settings/advanced/`, `/admin/agent-ai/`, `/admin/agent-rules/`,
+`/admin/ai-providers-and-lanes/`, `/admin/budget/`, `/setup/budget/`, `/start/glossary/`.
+
+- **Settings › Advanced › Your own AI** holds eight parts: Models, A private AI company, ChatGPT
+  sign-in, Own AI key, AI of this box, Costs in detail, Which AI providers may see your data, Keys
+  for installed agents. The topic "AI key, data and costs" is gone; its old links open this page.
+  Own AI key, AI of this box, A private AI company, ChatGPT sign-in and Keys for installed agents
+  show their fields only while "Show expert fields" is on.
+- **Own AI key** has two buttons: "Use your own AI key" (OpenAI, Anthropic, Mistral or OpenRouter,
+  with the one data question per AI company; a yes can loosen the data rule) and "Change AI
+  provider" (the full provider page). With an own key the first button also reads "Change AI
+  provider". The Settings page "The AI and costs" has no key button.
+- **Agent rules** (Owner policy, autonomy levels, schedule rule, standing approvals form) sit in a
+  hidden holder: an administrator cannot open them. The company rules start as the recommended
+  rules; one agent gets a declined line with "Allow for" on its settings page. Standing approvals
+  are granted on the agent's settings page, part "Allowed without asking". Gaps G28, G32 and G33
+  rewritten.
+- **The AI and costs**: the month (or "Starter credit"), one row per agent, the monthly limit (an
+  own-key box stops at the box's estimate too), What happened, More credit with "Ask for more
+  credit", and Web search (Brave Search keeps queries up to 90 days). The "Top up" block is hidden
+  while the AI ledger is off (`COMPANY_OS_AI_LEDGER` false in the release): top-ups only in NotYet
+  (gap G44). No budget per agent (gap G45).
+- **KEY1**: the two lines on The AI and costs, "could not be sealed" and "no longer opens on this
+  computer". The box's line still says "Settings > Advanced > AI". "Prepare for shipping" is not in
+  the portal, so the pages do not name it.
+- **Agent AI**: Team, the agent's card, Settings for this agent, Subscription and AI. The card's AI
+  line names the model and who pays, for example "AI: Kimi K2.6 · billed to the box's OpenRouter
+  key". "Open AI settings" and "Choose another AI for ..." are on the agent's card.
+
+Notes from the box's code, not changed in the pages:
+- The box still names "Settings > Advanced > Agent rules" (hint under What it may do) and
+  "Settings > Advanced > AI" (ChatGPT and key messages). The pages quote them as the box shows them
+  and give the real place next to them.
+- `docs/settings-places.json` is the older copy: it still has the topic `costs`. Not synced in this
+  part; `/settings/advanced/costs/` keeps its four anchors so the box's links still land.
+- Still naming the removed panels (Agent rules, Owner policy, Autonomy levels, Settings › Advanced ›
+  AI, Model lanes): `/admin/autonomy-levels/`, `/admin/packages/`, `/admin/chatgpt-subscription/`,
+  `/use/approvals-and-checks/`, `/agents/*`, `/setup/first-agent/`, `/setup/first-run/`,
+  `/start/roles/`, `/troubleshooting/` and others. Not rechecked in this part.
+## 24g. Docs part 12: Settings
+
+Checked against release 2026.12.11-99ea4b8 (`99ea4b8`), page by page against `company-os-portal.html`
+and the Settings modules (`company_os_settings_view.py`, `company_os_settings_people.py`,
+`company_os_settings_advanced.py`, `company_os_connections.py`, `company_os_access.py`).
+`docs/settings-places.json` was synced from `99ea4b8`: Advanced has six topics (Your own AI, Agents
+from files, Your own apps, Older data, Activity, For support). Each place now carries its own help
+address in the box (`docs`); `scripts/settings-places.mjs` uses it, so the box's sections own-key,
+managed-ai, costs and data-rule open `/settings/advanced/costs/` and agent-keys opens
+`/settings/advanced/apps/`, as the box's pinned `settings-anchors.json` says. The pages
+`/settings/advanced/costs/` and `/settings/advanced/products/` stay for old links.
+
+- **Settings overview:** the four cards, **Help for this page** (#200), the link to Your account,
+  and what a member sees ("Settings opens only for administrators." with **Ask an administrator**).
+- **Your company:** new parts Your websites (at most 20), Your data (**Export customer data**,
+  #369) and Terms and privacy (who accepted which version); products with **Rules**, Archive and
+  Restore; Memory health.
+- **Your account:** Language, Light or dark, password, Sign out, Truchsess on your phone, My
+  connections (one line), What Truchsess has learned, My private customer records, Old assistant
+  conversations, Terms and privacy. The old anchors `#mail` and `#calendars` lead to `#connections`.
+- **Advanced:** the six topics, Show expert fields and what it hides, the old links. Activity:
+  Truchsess changes with **Undo**. Your own apps: GitHub **Used by** and **Change**.
+- **Connections (admin, setup):** Company connections on the page Connections (GitHub per
+  organisation with **Refresh**, the Swiss company register, WhatsApp later). GitHub is connected
+  on the agent's settings page, at an install question or from a Home line; keys for installed
+  agents and the commercial register access are under Your own AI, Keys for installed agents.
+- **Store enrolment:** the release has no enrolment form (G53); the activation code connects the
+  box. **Refresh catalog** is not on any shown page; the catalog loads by itself.
+- **Administrator password:** a shipped box has no console sign-in and SSH is off at arrival
+  (SSH0, #499). The reset is support's `company-os-people reset-admin` over SSH after an
+  administrator switches SSH on (G52).
+- **Roles:** several administrators are possible; schedules and standing approvals are on the
+  agent's settings page (Routines, Allowed without asking).
+- **Products and knowledge:** Add a product asks only for the name; Import from an older box is
+  under Older data; older requests cannot be decided (G16).
+
+Box texts that still name old places (for the box side):
+
+| Where | Text | Where it leads now |
+| --- | --- | --- |
+| An agent that is not ready | "Your admin needs to connect ... under Settings > Advanced > Connections." | Your own apps (`/#advanced/apps`) |
+| An agent's connection line, the fix button | "Open Settings > Advanced > Connections" | Your own apps, GitHub |
+| Your company, Restore | "assign it again under Settings > Advanced > Knowledge" | the person's page, Sees these products |
+| Activate later | "under Settings > Advanced > AI" | Your own AI |
+| A review on the wrong lane | "Set the ... lane to a model of another company under Settings > Advanced > AI." | Your own AI, Models |
+| An older request on Home | **Open the request** opens Activity | Activity has no requests part |
+| Agents from files, a box not enrolled | "Connect it under Updates and safety copies with the code from the store." | Updates shows the code field only after the store refused the box |
+
+Other pages still name old Advanced places (Agent rules, Agents, Connections, Knowledge, Box,
+Activity and audit trail), for example `/admin/packages/`, `/admin/agent-rules/`,
+`/admin/autonomy-levels/`, `/use/approvals-and-checks/`, `/use/follow-a-run/`,
+`/use/report-a-problem/`, the agent pages and `/troubleshooting/`. Not part of this check.
+## 24i. Docs part 14: Customers and Penn's mail
+
+Checked against truchsess release `2026.12.11-99ea4b8` (#229, #240, #248, #251, #253, #266, #275,
+#281, #296, #358, #366, #369, #370, #374, #376, #396, #426, #427, #436, #444, #461; SD1a, truchsess#652).
+New page `/use/customers/`: Companies, a company's page (facts, the Swiss commercial register, people,
+notes, follow-ups, engagements, Timeline), Pipeline, My follow-ups, Brief me, the meeting brief, the
+debrief ("Tell Penn how it went"), cards for your OK, correcting by hand, notes, export of your private
+customer records. Penn may update the pipeline from mail (#396): a clear mail in the company mailbox
+moves your own engagement, with Undo; an unclear one becomes one Yes or No question; a private mailbox
+changes nothing. The administrator switch is under **Settings** › **Your company** › **Company mail**.
+
+Penn's mail drafts (SD1a): drafts wait in Truchsess, on the task, as cards with **Edit**, **Copy** and
+**Not now**. Nothing is written into the mailbox, and a connected mailbox no longer has "Open your
+drafts". Home's drafts item says **Open the drafts** and opens the task; items from before this release
+still say **Open Drafts** and open the webmail Drafts folder. Pages changed: `/agents/company-mail/`
+(new part "Your drafts"), `/use/email/`, `/use/private-mailbox/`, `/use/connections/`,
+`/admin/company-mail/`, `/use/home/`, the glossary (new entry Customers). Gaps added: G61 to G64.
+
+Notes from the box's code, not changed in the pages:
+- Microsoft and Google still ask at sign-in for the right to write drafts (Mail.ReadWrite,
+  gmail.compose), although the box no longer writes into the mailbox. `/use/email/` says so.
+- **Brief me** leaves your private customer items out ("Your private items are not included in this
+  brief."), although #358 says it uses them. The page follows the code.
+- Pages that still say drafts land in your mailbox or name old permission labels, not rechecked in this
+  part: `/use/what-truchsess-learned/`, `/use/follow-a-run/`, `/admin/packages/`,
+  `/admin/autonomy-levels/`, `/start/member/` (Customers in the top bar opens Companies).
 
 ## 25. Pull requests merged after 9 October 2026 (docs part 7)
 
@@ -2009,3 +2243,141 @@ The sections above, as in #188's body (its #182 text is a shorter part of #182's
 - **Building Truchsess from box 1:** P.O. Truchsess writes a plan, the CEO approves it once, Bob opens one issue per pull request, and Claude Code on GitHub builds each one.
 - **Who merges:** the CEO, during the pilot. Changes that touch sign-in, permissions, the network, keys, updates and installs, sandboxing, data migrations or the rules themselves always wait for the CEO.
 - **Updates:** box 1 updates only when the CEO presses **Update now**; customers get a release only when the CEO publishes it in the store.
+
+## 24h. Docs part 13: Updates and safety copies
+
+Checked against release **2026.12.11-99ea4b8** (truchsess master `99ea4b8`). Pages: `/settings/updates/`,
+`/admin/updates/`, `/admin/backup-and-restore/`, `/setup/backup/`. The Settings page explains each line and
+button; the three other pages give the steps and link to it.
+
+- **Updates** (T135, #202, #227, #260, H5, H6, H8): "The box has the December 2026 update." and the small
+  line "2026.12.11-99ea4b8, installed 11 Dec · Last checked: Today, 14:05." No "Check for updates": the page
+  asks the store when its last answer is older than an hour; a failed check shows its reason and "Try again".
+  A waiting release: "2026.12.11-99ea4b8 is ready.", three lines of what is new, "Show all N" lists every
+  line on the page (it replaced #202's "and N more"), "What is new" opens the window, and "Release notes on
+  the website" links the release's entry on `/releases/` when the manual has it. The button says what it
+  updates ("Update now: the box and 2 agents", "Update now: Penn and Gideon"); Update now checks first when
+  the last check is older than 15 minutes (Home's too). "Install updates automatically" (on: "the box
+  installs updates at night, after the safety copy"); an existing box asks once on Home. An agent's version
+  that asks for more: "Answer on Home", then Allow or Not now on Home.
+- **If something goes wrong**: "Let Truchsess fix it", "Restart the box" (also clears a damaged engine
+  database, #273), and "Go back to 2026.12.08-b0465b2 (the version before this one)" (#260 item 19 replaced
+  #202's "Go back to the update of <day>"; office only; hidden after the box went back by itself). No "Roll
+  back" button any more. A frozen box restarts by itself (#242); "Why did the box restart?" in Truchsess.
+- **Update log** (Settings > Advanced > For support): "Installed 11 December 14:02 · updates at night,
+  02:00 to 05:00" and Details.
+- **Safety copies**: "Make a safety copy now", the newest three copies with Download, "Restore a safety
+  copy" in one window, the window "Restored" with what to enter again, the recovery sheet shown once. The
+  copy outside the box ("Also kept outside the box") only where Truchsess set up its storage (its part 2,
+  the store handing out storage, is not built: G23).
+- **After a move to new hardware** (MB1b, #452): Home's item "This box's hardware changed" lists one link per
+  page; each person enters their own sign-ins on their own Home; the copy outside the box shows "Paused"
+  with the box's own line ("... Old School sets the storage up again.") and Ask Truchsess.
+
+Notes from the box's code, not changed in the pages:
+- The first screen's restore refusal still says "restore under Settings > Safety copies"; the page is
+  called Updates and safety copies. The pages quote it as the box shows it.
+- The off-box warnings (two nights not sent, the monthly test, the space) are built but not shown on
+  Settings > Updates and safety copies or Home in this release; the pages do not quote them.
+- `/use/home.mdx` does not describe the item "This box's hardware changed" yet, nor the tag "Update" on an
+  agent's version that asks for more.
+
+## 24k. Docs part 14: Getting help and Not possible yet
+
+Checked against release **2026.12.11-99ea4b8** (truchsess master `99ea4b8`). Pages: `/use/ask-truchsess/`,
+`/agents/truchsess/`, `/use/report-a-problem/`, `/troubleshooting/`, `/use/home/`, `/admin/remote-access/`,
+`/setup/first-run/`, `/setup/unbox-and-connect/`, `/use/what-truchsess-learned/`, `/start/member/`,
+`/use/approvals-and-checks/`, `/start/glossary/`, `/use/start-a-task/`, `/use/knowledge/`,
+`/use/phone-and-voice/`, `/agents/company-mail/`, and the gap table in section 15.
+
+- **Ask Truchsess** (the panel from the top bar): "Questions about this box, its settings and its tasks.
+  Truchsess answers from what the box knows and changes nothing by itself."; New conversation, Earlier
+  conversations, My requests, Delete with Undo, the cards "Truchsess asks first" and "Shall I do it?", and
+  "Ask for it to be built" (the request stays on the box: G69). A member's question about an administrator
+  topic gets the refusal with a text to copy.
+- **Truchsess's chat**: "Truchsess · included in your box"; the fix buttons (Restart the box, Try again,
+  Show why, Raise the limit), a member's request card for the administrator, Undo, and the owner's tick
+  "Truchsess asks me first before protected changes ...". Truchsess is "it" everywhere.
+- **Getting help**: the update log is under Settings › Advanced › For support, Update log, Details; a task's
+  steps under Settings › Advanced › Activity, part Tasks, Details. Old Advanced places (Box, Agents,
+  Connections, Knowledge, Agent rules, Activity and audit trail) are mapped to the six topics on every page
+  of this part.
+- **Home**: the item "This box's hardware changed" (administrator and each person), the Paused line, and the
+  yellow tag Update for an agent version that asks for more (closes the note at the end of section 24h).
+  Home's Update now: "Checking for updates…", then "The box is up to date." or Settings › Updates and safety
+  copies.
+- **Remote access**: Update now, Cancel update, Install updates automatically and Restart the box work
+  remotely; Go back to the version before is office only ("For safety, rolling back works only in the office.").
+- **Learning from drafts**: the draft waits in Truchsess; the box compares it with the reply you send in the
+  same thread within 7 days (IMAP mailboxes only: G68).
+- **Standing approvals**: on the agent's settings page, part "Allowed without asking".
+
+Gaps: G7 (a member decides website reads for their own tasks), G14 (new workaround with Ask Truchsess,
+Activity and the update log), G30 (Deutsch and English exist under Your account; some screens stay in
+English) and G31 (the console shows no fingerprint; compare it on Sign in) rewritten. Added G65 (Ask
+Truchsess switch), G66 (voice input switch), G67 (work on a schedule for the whole box), G68 (learning from
+Microsoft 365 or Google mail), G69 (requests reach nobody outside the box). G41, G70 and G71 belong to docs
+part 12.
+
+Notes from the box's code, not changed in the pages:
+- The old Advanced parts (Agent rules, Agents, Connections, Knowledge, Box, Support, Requests) are in a hidden
+  holder (`advancedOld`). Their switches (Ask Truchsess answers with AI, Voice input, Agents may work on a
+  schedule) are on no page: G65 to G67.
+- "Truchsess is switched off on this box, so he cannot answer. ..." (HELP_OFF_TEXT) says "he" and names
+  Settings > Advanced > Box. The pages do not quote it.
+- Some box lines still name old places, for example "... under Settings > Advanced > Connections." and
+  "Settings > Advanced > AI". The pages quote them as the box shows them and say where the place is now.
+- The remote note "Home, Chat and Agents" on the remote address names the old menu; the page quotes it.
+## 24j. Docs part 16: Agents, store and hand-offs
+
+Checked against release 2026.12.11-99ea4b8 (code at `99ea4b8`): the portal's agent panel and the
+agent's own settings page (RD4a, T135), the Store (T99, T106, CP1, T129, T135 F275), the agent
+states (H11, SEP1), routines (SUP1, UXW2), plans (T130, T135 8e and 8h), product rules and the
+Merge Gate's dry mode (T131, T151), websites (T59, review P2-5, YC1), files in a chat (T123, IMG1,
+ZIP1), the activity record (T135 6f, PRIV1) and mail drafts in Truchsess (SD1a).
+
+Pages changed: `/admin/packages/`, `/admin/store/`, `/admin/autonomy-levels/`,
+`/admin/product-rules/`, `/agents/` and the eight function pages (not Company mail and Truchsess),
+`/use/plans/`, `/use/workboard/`, `/use/websites/`, `/use/attach-files/`, `/use/follow-a-run/`,
+`/use/agent-needs-something/`, `/setup/first-agent/`.
+
+What changed in the box, as the pages now say it:
+- **Agent settings.** The agent's card on Team opens its panel (Start a chat, Now, Routines, Recent
+  tasks, Your connections it uses, How it works with you, Its AI, Remove from my agents). An
+  administrator opens **Settings for this agent**: Version and update, What it may do, Owner rules,
+  Allowed without asking, Subscription and AI (Its installs and subscription), Who may use it,
+  Websites, Connections it uses, Its install answers, Name, Another copy, Uninstall.
+- **Old Advanced panels are gone.** Settings > Advanced > Agents and Agent rules no longer show; the
+  Owner policy, Autonomy levels, Agents may work on a schedule, Grant a standing approval, Store
+  connection (Refresh catalog) and Installed agents in detail panels are hidden. Standing approvals
+  are now "Allowed without asking" on the agent's settings page; files and publishers are in
+  Settings > Advanced > Agents from files; keys in Your own AI > Keys for installed agents.
+- **Updates.** No Update button on an agent or a Store card: a store agent's version installs with
+  the box. A version that asks for more is a Home item tagged Update with Allow and Not now.
+- **SEP1.** An agent reads private messages or reaches the internet, never both. An older agent that
+  would do both is "Set aside: messages and internet" with Keep reading messages / Keep the internet,
+  also on Home. OCSEC1b: no agent changes the assistant engine's settings or installs add-ons to it.
+- **Websites.** Every agent reads the company's websites (Settings > Your company > Your websites)
+  without asking; it may ask for another website (switch per agent and for every agent). Home decides
+  a website request in place (Allow / Refuse); website changes open the chat (Review 1 change).
+  The report downloads as PDF, Web page or Plain text.
+- **Files.** Zips are taken (500 files, 200 MB unpacked); pictures reach an AI that sees pictures.
+- **Plans and merges.** Home's plan item: Answer N questions, or Approve with "Works on it:".
+  Merge by itself (owner only) and "Would merge" in dry mode.
+- **Run history** is Settings > Advanced > Activity > Tasks, with Details and Download the audit.
+- **Mail drafts** wait on the task in Truchsess; "Open the draft" opens the task.
+
+Gap rows: G28, G32 and G33 rewritten; G41 closed; new:
+
+| G70 | Agents and the store | Switch work on a schedule off for the whole box, or change how often routines may run at most. | Each person switches their own routines off under Routines in the agent's panel on Team. A new box lets routines run at most every 15 minutes. | Support. |
+| G71 | Agents and the store | Refresh the store's catalog by hand. | Open Team: the catalog refreshes by itself, at most every 15 minutes. | Administrator. |
+
+Notes from the box's code, not changed in the pages:
+- The permission list's hint still says "The company rules (Settings > Advanced > Agent rules) stay the
+  default for every other agent." and several messages name "Settings > Advanced > AI" or
+  "Settings > Advanced > Connections"; those places moved. The pages quote such lines only where the
+  person must recognise them.
+- **Open the company rules** on the agent's settings page opens Your own AI, section Which AI
+  providers may see your data, which shows the data rule, not the owner policy.
+- "Refresh catalog" is still named in the Store's empty line, while the button is hidden.
+

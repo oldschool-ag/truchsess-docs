@@ -25,12 +25,13 @@ Look at [Troubleshooting](/troubleshooting/). Many problems have a simple fix th
 ### Administrators
 
 1. Collect what the member sent.
-2. For a run: open **Settings** › **Advanced** › **Activity and audit trail**, panel **Run history**. Find the run (the filters and "Search tasks" help), press **Audit**, and copy the events. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-3. For an update: open **Settings** › **Advanced** › **Box**, panel **Version and log**, and open **Details (update log)**.
-4. For the installer: in the setup page, press **Copy logs** or **Download log file**.
-5. For an agent that cannot run: copy the line on its card on **Team**. Then open **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, and copy its row (its state, for example "Not running", and the error if one is shown).
-6. Write down the version under **On this box** in **Settings** › **Updates and safety copies**.
-7. Send all of this, with a short description, to support: <SupportContact />
+2. Ask Truchsess first: press **Ask Truchsess why** on the agent's card on **Team**, or ask *Is everything working?* in your chat with Truchsess. It names the cause, and often offers a repair you say yes to. See [Truchsess](/agents/truchsess/).
+3. For a task: open **Settings** › **Advanced** › **Activity**, part **Tasks**. Find the task (the filters and **Search tasks** help), press **Details**, and copy the steps. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. A private task shows only who, when, status and cost.
+4. For an update: open **Settings** › **Advanced** › **For support**, part **Update log**, and press **Details**.
+5. For the installer: in the setup page, press **Copy logs** or **Download log file**.
+6. For an agent that cannot run: copy the line on its card on **Team**, and the error on its settings page (the agent's card, **Settings for this agent**), part **Its installs and subscription**.
+7. Write down the version under **Updates** in **Settings** › **Updates and safety copies**, for example "2026.12.11-99ea4b8".
+8. Send all of this, with a short description, to support: <SupportContact />
 
 Never send passwords, API keys or the recovery key. The box never shows them in these places, but check what you paste. The installer log never contains the one-time administrator code.
 
@@ -42,15 +43,18 @@ Support answers you. When the fix needs a new box release, you install it with *
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Run the sandbox tests** (**Settings** › **Advanced** › **Box**, panel **Self-tests**) | Checks that the box keeps agents closed in. | Support asks for it, or you suspect a box problem. | n/a |
-| **Run the Connection secrecy test** | Checks that agents cannot read keys. | After connection problems. | n/a |
-| **Run the gateway test** | A deeper test. Chat is unavailable for several minutes. | Only when support asks. | n/a |
+| **Run** on **Sandbox test** (**Settings** › **Advanced** › **For support**, part **Tests**) | Checks that the box keeps agents closed in. | Support asks for it, or you suspect a box problem. | n/a |
+| **Run** on **Connection secrecy test** | Checks that agents cannot read keys. | After connection problems. | n/a |
+| **Run** on **Gateway test** | Restarts the gateway for a minute; chats wait meanwhile. | Only when support asks. | n/a |
+| **SSH** switch (**Settings** › **Advanced** › **For support**, part **Remote access for support (SSH)**) | Lets support reach the box directly, on a call you started. While it is on, support can read everything on the box, private tasks included. | Only when support asks. Switch it off when the call ends. | Yes: switch it off. It switches itself off after 24 hours. |
 
 <NotYet>
-The portal has no button that reports a problem to support, and the box sends nothing to support by itself. Collect the details above and send them yourself.
+The portal has no button that reports a problem to support, and the box sends nothing to support by itself. **Ask for it to be built** in **Ask Truchsess** keeps a request on the box only. Collect the details above and send them yourself.
 </NotYet>
 
 ## Related pages
 
 - [Troubleshooting](/troubleshooting/)
 - [Audit and status](/admin/audit-and-status/)
+- [For support](/settings/advanced/support/)
+- [Ask Truchsess](/use/ask-truchsess/)

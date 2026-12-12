@@ -53,6 +53,7 @@ export default defineConfig({
           label: 'Start',
           items: [
             { label: 'Your first day as a member', slug: 'start/member' },
+            { label: 'Privacy and security', slug: 'start/privacy-and-security' },
             { label: 'Roles: who can do what', slug: 'start/roles' },
             { label: 'Glossary', slug: 'start/glossary' },
           ],
@@ -76,8 +77,10 @@ export default defineConfig({
           label: 'Daily use',
           items: [
             { label: 'Home', slug: 'use/home' },
+            { label: 'Team', slug: 'use/team' },
+            { label: 'Customers', slug: 'use/customers' },
             { label: 'Start a task', slug: 'use/start-a-task' },
-            { label: 'Attach files in Chat', slug: 'use/attach-files' },
+            { label: 'Attach files in a chat', slug: 'use/attach-files' },
             { label: 'Follow a run', slug: 'use/follow-a-run' },
             { label: 'Let an agent read a website', slug: 'use/websites' },
             { label: 'Use it on your phone', slug: 'use/phone-and-voice' },
@@ -166,7 +169,6 @@ export default defineConfig({
         { label: 'Not possible yet', slug: 'not-yet' },
         { label: 'Troubleshooting', slug: 'troubleshooting' },
         { label: 'Releases', slug: 'releases' },
-        { label: 'Building Truchsess from box 1', slug: 'building-truchsess' },
       ],
     }),
   ],

@@ -8,7 +8,7 @@ The store is the publisher's catalog of agents for your box. You pay one monthly
 
 An administrator opens the store with the button **Store** at the top of the page **Team**, or with **Store** in the menu under their initials (on a phone, under **More**). The page then says "Agents you can add, with their price per month." **Back to the agents** returns to the cards. Every function is one card: the functions you subscribed to come first, then the others. A card shows the function's picture, its name, its price per month, one line on what it does, and its agents.
 
-The store connection, each install in detail and the trusted publishers are in **Settings** › **Advanced** › **Agents**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+Each installed agent has its settings page: on **Team**, click its card, then **Settings for this agent**. Its installs and its subscription are there, under **Its installs and subscription**. The trusted publishers and the store connection are in **Settings** › **Advanced** › **Agents from files**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
 
 The store explains buying, billing and cancelling in its own documentation:
 
@@ -22,9 +22,7 @@ The administrator. Members see the agents on the page **Team** and ask for one w
 
 ## What you need
 
-The box is connected to the store. The activation code connects it. See [Store enrolment](/setup/store-enrolment/). If it is not connected, the Store says "This box is not connected to the store yet. The activation code connects it; support can help under Advanced." **Connect to the store** opens **Settings** › **Advanced** › **Agents**, **Store connection**.
-
-When the box connects, **Store connection** shows "Connected. Starting the store connection on this box…" for a few seconds, then the result: "Connected to the store on ..." with the day. The catalog then appears by itself, without another click.
+The box is connected to the store. The activation code connects it. See [Store enrolment](/setup/store-enrolment/). If it is not connected, the Store says "This box is not connected to the store yet. The activation code connects it; support can help under Advanced." **Connect to the store** opens **Settings** › **Advanced** › **Agents from files**, which shows the store connection, for example "Connected to the store on ..." with the day. When a box lost its connection, **Settings** › **Updates and safety copies** offers **Connect to the store again** with a code from support. See [Updates and safety copies](/settings/updates/#updates).
 
 Agents you installed from a file before you connected the store stay as they are: their card says "Installed from a file", with their answers and their work. Connecting the store does not replace them, even when the store sells the same agent.
 
@@ -33,16 +31,14 @@ Agents you installed from a file before you connected the store stay as they are
 ### See the catalog
 
 1. Open **Team** and press **Store**.
-2. Read the cards. The catalog refreshes by itself when you open **Team**. To fetch it now, press **Refresh catalog** in **Settings** › **Advanced** › **Agents**, **Store connection**. The button shows "Refreshing…" while it waits. Then the line next to it says "Catalog refreshed at ..." with the time, or "The catalog could not be refreshed: ..." with what to do.
+2. Read the cards. The catalog refreshes by itself when you open **Team**, at most every 15 minutes.
 3. A function you have not subscribed to shows **Subscribe** and its agents.
 4. Under each agent, open "What it may do: ...". The summary counts the permissions, for example "What it may do: ... granted, ... not allowed by your rules, ... chosen at install". The list has one line per permission, with a mark:
-   - "granted": your owner policy allows it;
-   - "not allowed by your rules": your owner policy does not allow it, so it would be declined;
+   - "granted": your company rules allow it;
+   - "not allowed by your rules": your company rules do not allow it, so it would be declined;
    - "you choose at install": an install question decides it (a website, a repository or a product).
 
-A permission that hands work to another agent names that agent, for example "hand work to" and the agent's name. If that agent is not installed on your box, the line adds "(not installed here)".
-
-If the store offers nothing yet, the Store says "Your store account has no agents yet. The publisher decides which agents your account sees; when they offer one, press Refresh catalog." If the store cannot be reached, it says "The store could not be reached. Check that this box is online, then try again." Press **Try again**.
+If the store offers nothing yet, the Store says "Your store account has no agents yet. The publisher decides which agents your account sees; when they offer one, press Refresh catalog." The catalog refreshes by itself the next time you open **Team**.
 
 ### The publisher is not trusted here yet
 
@@ -51,7 +47,7 @@ The store's agents are signed by their publisher. Until the box trusts that publ
 1. Open **Team** and press **Store**.
 2. Press **Allow agents from** and the publisher's name, above the cards.
 
-This works only in the office, on the local address. The same choice, with the key's fingerprint, is in **Settings** › **Advanced** › **Agents**, **Store connection**: **Trust** and the publisher's name, then **Confirm trust**. To undo it, remove the publisher under **Trusted publishers**. More: [Trusted publishers](/admin/packages/#trusted-publishers).
+This works only in the office, on the local address. The same choice, with the key's fingerprint, is in **Settings** › **Advanced** › **Agents from files**, section **Trusted publishers**: **Trust** and the publisher's name, then confirm. To undo it, remove the publisher there. More: [Trusted publishers](/admin/packages/#trusted-publishers).
 
 ### Subscribe
 
@@ -79,7 +75,9 @@ The agent then says "Installed". When every agent of the function is installed, 
 
 If your company rules do not allow everything the agent asks for, the install result lists it, for example "Installed without 2 permissions your company rules do not allow. Allow each one for ... only:", each line with **Allow for** and the agent's name. A line you allow says "Allowed for ... only", the count goes down, and when nothing is left: "Done. Everything it asked for is allowed for ... only." See [What an agent may do](/admin/packages/#what-an-agent-may-do).
 
-**Install** installs an agent once. If it is already installed, the card says "... is already installed on this box." For a second copy, use **Add another copy** in the agent's settings, when the store sells copies. The agent now has its card on **Team**, where you choose **Who may use it**. Each install in detail: [Installed agents in detail](/admin/packages/#installed-agents-in-detail).
+**Install** installs an agent once. If it is already installed, the card says "... is already installed on this box." For a second copy, press **Add another copy** on the function's card in the **Store**: it opens the agent's settings page at **Another copy**. See [Add another copy](/admin/packages/#add-another-copy). The agent now has its card on **Team**; on its settings page you choose **Who may use it**. Each install in detail: [Installed agents in detail](/admin/packages/#installed-agents-in-detail).
+
+An older agent that would read private messages and reach the internet is set aside and does not run. Choose which of the two it keeps: [Set aside](/admin/packages/#set-aside-messages-or-internet).
 
 ### Install all agents of a function
 
@@ -102,7 +100,7 @@ After **Install all**, the card may say how far it got, for example "6 of 7 agen
 
 - The other agents are installed and working.
 - Press **Install all** again. It installs only the missing agents, with the same name and answers, and never opens a payment page again.
-- If the same line comes back, contact Truchsess support. The box keeps what the store answered: it is in **Settings** › **Advanced** › **Activity and audit trail**, as "... not installed: store answered ...".
+- If the same line comes back, contact Truchsess support. The box keeps what the store answered: it is in **Settings** › **Advanced** › **Activity**, under **Recent changes**, as "... not installed: store answered ...".
 
 Other reasons the line can give: "the store could not be reached", "the subscription is not active", "its publisher is not trusted on this box", "this box could not set it up", "something went wrong".
 
@@ -112,11 +110,11 @@ An install that failed and was removed can still be held by the store. The agent
 
 ### Update a store agent
 
-When the store has a newer version, the agent's card on **Team** says "Update available" and the version. The function's card in **Store** shows both versions side by side, for example "Penn 1.1.1 installed · 1.3.1 available", with the first line of the publisher's release notes under it. A version without release notes shows only the versions and **Update**. Press **Update**.
+There is no Update button in the **Store**. A store agent's new version installs with the box, at night or with **Update now** in **Settings** › **Updates and safety copies**.
 
-While it works, the card shows the same line as the agent's card on **Team**: "Updating Penn …", then "Penn runs version 1.3.1." If it fails: "Penn could not be updated; it runs version 1.1.1 as before." If the new version would change what the agent may do: "Penn was not updated: the new version changes what it may do. Press Update to review it."
+When the store has a newer version, the function's card in **Store** shows both versions side by side, for example "Penn 1.1.1 installed · 1.3.1 available", with the first line of the publisher's release notes under it, then "Installs with the box (Settings > Updates and safety copies)." A member reads "A newer version is available. It installs with the box."
 
-If the new version asks for a new permission, you read it first and decide: "This update asks for a new permission. You see it and decide before anything changes." See [Update](/admin/packages/#update).
+If the new version asks for a new permission, the card says "This update asks for a new permission. You see it and decide before anything changes." and "It asks for more: decide on Home, under Needs you." On **Home**, press **Allow** or **Not now**. Until you allow it, the agent keeps its current version. If an update fails, the agent keeps running: "Penn could not be updated; it runs version 1.1.1 as before." See [Update](/admin/packages/#update).
 
 ### Manage a subscription
 
@@ -125,13 +123,13 @@ If the new version asks for a new permission, you read it first and decide: "Thi
 
 ### Cancel a subscription
 
-1. First remove every agent of the function: press **Remove from this box** on its card on **Team** (all agents of the function go together), or **Uninstall** each one in **Installed agents in detail**. See [below](#what-happens-to-an-installed-agent). While one is installed, **Cancel subscription** stays greyed out and the card says "To cancel, uninstall its agents first."
-2. On the function's card, open **Subscription**, press **Cancel subscription**, then **Confirm cancel**.
+1. First remove every agent of the function: press **Remove from this box** on the agent's settings page (all agents of the function go together), or **Uninstall** each one under **Its installs and subscription**. See [below](#what-happens-to-an-installed-agent). While one is installed, **Cancel subscription** stays greyed out and the card says "To cancel, uninstall its agents first."
+2. On the function's card, open **Subscription**, press **Cancel subscription**, then confirm.
 3. It ends at the period end. The card says "Cancelled: its agents can be used until ..." and the date.
 
 ## What you see afterwards
 
-In **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, each function has a badge:
+On the agent's settings page, under **Its installs and subscription**, each function has a badge:
 
 | Badge | Meaning |
 | --- | --- |
@@ -142,7 +140,7 @@ In **Settings** › **Advanced** › **Agents**, panel **Installed agents in det
 | payment past due | The store did not receive the payment. Use **Manage subscription**. |
 | subscription ended | Ended. **Subscribe** is offered again. |
 
-The line on a function's card in **Installed agents in detail**:
+The line on a function's card:
 
 | Line | Meaning |
 | --- | --- |
@@ -157,7 +155,7 @@ When a subscription has ended and none of its agents is installed, the function 
 ## What happens to an installed agent
 
 - **Uninstall** a store agent: every binding is reversed, the agent's workspace on the box is deleted, and the signed receipt goes to the store. The confirmation says: "the last agent of a function ends its subscription at the period end." The agent then leaves the list. It stays in the history.
-- A cancelled subscription keeps its agents working until the period end. Then, within a day, they stop. They take no new tasks. **Chat** says "The subscription for ... has ended. Subscribe again to use this agent." The install in **Installed agents in detail** shows "Stopped: the subscription ended" and "Files are kept until you uninstall." Nothing is deleted.
+- A cancelled subscription keeps its agents working until the period end. Then, within a day, they stop. They take no new tasks. A task for one of them says "The subscription for this agent has ended. Subscribe again to use this agent." The install shows "Stopped: the subscription ended" and "Files are kept until you uninstall." Nothing is deleted.
 - **Subscribe** again to the function: the same agents resume with their files. Nothing is installed anew.
 - Uninstall stays your decision. The box never uninstalls an agent by itself.
 - Your tasks, files and knowledge stay on the box. They never went to the store.
@@ -168,13 +166,11 @@ When a subscription has ended and none of its agents is installed, the function 
 | What you see | What to do |
 | --- | --- |
 | "This box is not connected to the store yet. The activation code connects it; support can help under Advanced." | Press **Connect to the store**. See [Store enrolment](/setup/store-enrolment/). |
-| "Your store account has no agents yet. The publisher decides which agents your account sees; when they offer one, press Refresh catalog." | Wait until the publisher offers an agent, then press **Refresh catalog**. |
-| "The store could not be reached. Check that this box is online, then try again." | Check that the box reaches the internet, then press **Try again**. |
-| "The catalog could not be refreshed: ..." next to **Refresh catalog**. | Check that the box reaches the internet, then press **Refresh catalog** again. |
+| "Your store account has no agents yet. The publisher decides which agents your account sees; when they offer one, press Refresh catalog." | Wait until the publisher offers an agent, then open **Team** again. The catalog refreshes by itself. |
 | The note next to a greyed-out **Install** asks you to press **Allow agents from** and the publisher's name first. | Allow the publisher first. See [The publisher is not trusted here yet](#the-publisher-is-not-trusted-here-yet). |
 | "Add a product first (Settings > Your company)." | Add a product under **Settings** › **Your company**, part **Products and documents**, **Add a product**, then install again. |
-| "Connect GitHub first (Settings > Advanced > Connections)." | Connect GitHub under **Settings** › **Advanced** › **Connections**, then install again. |
-| "... is already installed on this box." | The agent is already on the box. For a second copy, use **Add another copy** in its settings, when the store sells copies. |
+| "Connect GitHub first, at the question above." | Connect GitHub with the button at the repository question, then install again. |
+| "... is already installed on this box." | The agent is already on the box. For a second copy, use **Add another copy**, when the store sells copies. |
 | "Another request is still running on this box. Try again when it has finished." | Wait until the other install or update ends, then try again. |
 | "The payment was not completed within a day. Subscribe again to open a new payment page." | Press **Subscribe** again. |
 
@@ -186,12 +182,12 @@ When a subscription has ended and none of its agents is installed, the function 
 | **Subscribe** | Starts a monthly subscription. | You want the function's agents. | Yes: cancel. |
 | **Install** | Installs one agent of the function. | After subscribing. | Yes: **Uninstall** (the workspace is deleted). |
 | **Install all** | Installs every agent of the function that is not installed yet. Shared questions are asked once. A second press installs the ones still missing. | You want the whole function. | Yes: **Remove from this box**, or **Uninstall** each agent. |
-| **Update** | Moves the agent to the store's newer version. A new permission asks first. | "Update available" on a card. | No direct way back. |
+| **Allow** on Home (an update) | Moves the agent to the store's newer version when it asks for more. | You agree with what it also wants. | No direct way back. |
 | **Manage subscription** | Opens the store's page for invoices and payment method. | Billing questions. | n/a |
 | **Cancel subscription** | Ends the function at the period end. | No agent of it is installed and you do not need it. | Subscribe again. |
 
 <NotYet>
-The store connection cannot be undone in the portal. A second copy of a store agent: when the store sells copies, the agent's settings on **Team** offer **Add another copy**. Otherwise, ask the publisher for a signed package file and install it from the file. To stop paying, cancel each subscription. For questions about prices and invoices, use **Manage subscription** or the store's documentation above.
+The store connection cannot be undone in the portal, and you cannot refresh the catalog by hand. A second copy of a store agent comes only when the store sells copies of its function. Workarounds: the catalog refreshes by itself when you open **Team**; for a second copy otherwise, ask the publisher for a signed package file and install it from the file; to stop paying, cancel each subscription. For questions about prices and invoices, use **Manage subscription** or the store's documentation above.
 </NotYet>
 
 ## Related pages

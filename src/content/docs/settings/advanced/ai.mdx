@@ -1,7 +1,8 @@
 ---
 title: Your own AI
-description: "Help for Settings > Advanced > Your own AI: which model each lane uses, a private AI company, and ChatGPT sign-in."
+description: "Help for Settings > Advanced > Your own AI: the models of each lane, a private AI company, ChatGPT sign-in, the AI key, the AI of this box, the costs in detail, the data rule and the keys for installed agents."
 ---
+import NotYet from '~/components/NotYet.astro';
 
 **Settings** › **Advanced** › **Your own AI**: "For experts with their own key. With the AI that came with the box, the box picks the models."
 
@@ -9,7 +10,9 @@ description: "Help for Settings > Advanced > Your own AI: which model each lane 
 
 Its card shows the Standard lane's model, for example "Standard lane:" and the model's name, or "No AI is connected yet."
 
-This topic came with release 2026.10.25-3161da0: **Save the models** saves the lanes and applies them to every agent at once.
+The page has eight parts. Earlier releases had some of them under their own topic, **AI key, data and costs**; old links to that topic open this page (see [AI key, data and costs](/settings/advanced/costs/)).
+
+**Show expert fields:** the switch at the top of every Advanced page. "Only on Advanced. Keys and app credentials stay on the box. Switch off to hide them again." The parts **A private AI company**, **ChatGPT sign-in**, **Own AI key**, **AI of this box** and **Keys for installed agents** show their fields only while it is on; until then each says "Switch on Show expert fields above to open this page’s controls." Leaving Advanced switches it off.
 
 ## Models [#models]
 
@@ -21,7 +24,7 @@ This topic came with release 2026.10.25-3161da0: **Save the models** saves the l
 | **Lane for agents that ask for none** | The lane an agent uses when it does not ask for one. | Saved with the models. |
 | **Save the models** | Saves the lanes and applies them to every agent at once. | "Saved. Every agent uses these models." If an agent could not be changed, the message names it. The change is recorded in the activity record. To undo, choose the earlier models and save again. |
 
-The box checks the lanes against the data rule again by itself when the last check is more than an hour old.
+The box checks the lanes against the data rule again by itself when the last check is more than an hour old. An agent an administrator gave its own AI does not follow its lane: see [Choose an agent's AI](/admin/agent-ai/).
 
 More: [AI providers and lanes](/admin/ai-providers-and-lanes/).
 
@@ -32,22 +35,97 @@ More: [AI providers and lanes](/admin/ai-providers-and-lanes/).
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
 | **Name**, **Address of its API**, **Format of its API** (**Like OpenAI** or **Like Anthropic**) | Who the AI company is and how the box talks to it. | |
-| **Test and use** | Opens the AI setup with these filled in. | The setup asks for the key and the model, and the one data question, before the box uses it. Nothing is saved before that. In the office only. |
+| **Test and use** | Opens the AI setup with these filled in. | "Before it is used, the box asks the one data question from The AI and costs." The setup asks for the key and the model. Nothing is saved before that. In the office only. |
 
 ## ChatGPT sign-in [#chatgpt]
 
-**What it is for:** "Uses a ChatGPT plan instead of an API key." It shows only when support has switched it on for your box; otherwise this part has no card.
+**What it is for:** "Uses a ChatGPT plan instead of an API key." It shows only when support has switched it on for your box ("For the operator only."); otherwise this part has no card.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
 | **Sign in with ChatGPT** | Starts the sign-in. | The box shows a code and a link: open the link on any device, sign in to ChatGPT there and enter the code before it expires. Then the line says "Signed in as" your e-mail and your plan. |
-| **Use ChatGPT on all lanes** | Proposes the plan's models for every lane. | The box first checks the data rule, then tests each lane with one short message. If the test fails, "The previous AI stays." |
-| Personal plan | For a personal Plus or Pro plan the box warns that OpenAI may train on it unless training is switched off in ChatGPT. | Tick that you switched off "Improve the model for everyone", then **Confirm**. The box cannot check this. |
+| **Use ChatGPT on all lanes** | Proposes the plan's models for every lane. | The box first checks the data rule, then tests each lane with one short message. If the test fails: "The previous AI stays." |
+| Personal plan | For a personal Plus or Pro plan the box warns: "OpenAI may train on it unless training is switched off in ChatGPT, Settings, Data controls. The box cannot check this." | Tick that you switched off "Improve the model for everyone", then **Confirm**. |
 | **Refresh**, **Sign out** | Reads the state again, or ends the sign-in. | Each action is recorded in the activity record. In the office only. |
+
+While the sign-in is on, models of your ChatGPT plan run only on the plan, never on an OpenAI key of the box. If a task on ChatGPT says "this model is not in your plan" right after an update, press **Refresh** once.
 
 More: [Use a ChatGPT subscription](/admin/chatgpt-subscription/).
 
+## Own AI key [#own-key]
+
+**What it is for:** "Use your own AI company and key instead of the AI that came with the box." With **Show expert fields** on, it has two buttons:
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Use your own AI key** | The short way: **Which AI company?** (OpenAI, Anthropic, Mistral or OpenRouter), the key, **Test and use this key**. While you use your own key, this button reads **Change AI provider**. | The box tests the key, then asks the one data question once per AI company. "The key works. Your agents use ... from now on." **Cancel** changes nothing. |
+| **Change AI provider** | Opens the page **The AI for your box**: **How you pay**, **AI company**, **AI model**, **Kind of key** and the key. | **Save**, then "Starting the assistant". The box uses the new provider from the next task on. |
+
+The steps: [AI providers](/setup/ai-providers/#steps). A key is entered only in the office, on **https://truchsess.local/**.
+
+**Where the key is kept.** The box keeps the AI key encrypted and locked to its security chip. Nobody can read it on the page, and agents never see it. You enter or change it as before. Two lines can appear on **Settings** › **The AI and costs**, part **Your AI**:
+
+- "The AI key could not be sealed to this computer's security chip. It stays in its old file and the box keeps working; the box tries again at its next start." Nothing to do: the box works on.
+- "The AI key no longer opens on this computer (its security chip changed). Enter the AI key again under Settings > Advanced > AI." This happens after the box's disk moved to other hardware. Enter your own key again here. If the box used the AI that came with the box, ask support.
+
+More: [AI providers and lanes](/admin/ai-providers-and-lanes/).
+
+## AI of this box [#managed-ai]
+
+**What it is for:** the AI that comes with an activation code. Its first line says which AI the box uses now, for example "Managed AI (...): the key came with the box; only providers that never keep or train on your data are used."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Activation code** | The code from the card that came with the box. | **Switch to managed AI**: "The code from the card enrols the box in the store if it is not enrolled yet and delivers the AI key with a starter credit. Your own key is replaced; you can go back to it at any time under "Change AI provider"." **Try again** after a failure. |
+
+More: [Switch to managed AI with an activation code](/admin/ai-providers-and-lanes/#switch-to-managed-ai-with-an-activation-code).
+
+## Costs in detail [#costs]
+
+**What it is for:** what the AI used this period, per agent, and asking for more credit. "The monthly AI budget of this box. Old School pays the model providers and charges this budget; usage comes from the metered key."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| State | **within budget**, **warning**, **paused: budget exhausted**, **no limit** or **unknown**. | |
+| **Refresh usage** | Reads the newest numbers. | Nothing else changes. |
+| Tiles and **Per agent this period** | **Monthly limit**, **Used this period**, **Remaining**, **Projected for the period**, **Not from a run (unattributed)**, and runs, turns, tokens and cost per agent. | Nothing changes. |
+| **Request top-up** | Asks for more credit: **Top-up amount** and **Note (optional)**. "Creates a signed request Old School reads." | The request appears under **Top-up requests**: download it and send it, or wait for the box to pass it on. **Cancel** withdraws an open request. |
+| **Edit the budget** | **Warn at (percent)**, **Stop new runs at (percent)**, **Period starts on day**, **Billing rate (CHF per USD metered)**. | **Save budget**. The monthly limit itself is set on [The AI and costs](/settings/ai/#limit). |
+| **Budget events** | What happened to the budget, and when. | Nothing changes. |
+
+More: [Budget](/admin/budget/).
+
+## Which AI providers may see your data [#data-rule]
+
+**What it is for:** "Every model request of every agent goes only to providers that meet this rule. It is one rule for everything an agent sends: text, pictures and files." A task is refused before any AI is asked when no provider for its model meets the rule.
+
+The line "Now:" says the rule in force, when it last changed and who changed it, or "(the default; nobody has changed it)".
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **What providers may do with your data** | **Never kept, never trained on** (the default), **Never trained on**, or **Any provider, may keep and train on your data**. | Nothing is saved until you press **Save data rule**. |
+| **Where your data may be processed** | **Any country** (the default), **EU or Switzerland**, **Switzerland only**, or **On this box only**. | The same. |
+| **Save data rule** | Saves both choices. | "Data rule saved: ... The assistant runtime applies it to the next model request." The change is recorded in the activity record. |
+
+- Agents that read or write your code or knowledge, read or draft your mail, or use stored passwords and keys, and every private task, always run at least under "never trained on".
+- A provider that keeps data for safety checks (for example Google's Vertex for Gemini) does not count as "never kept".
+- Your yes to the one data question for an AI company can loosen this rule: see [Where your data goes](/setup/ai-providers/#where-your-data-goes).
+
+More: [AI providers and lanes](/admin/ai-providers-and-lanes/#the-data-rule).
+
+## Keys for installed agents [#agent-keys]
+
+**What it is for:** "Keys that installed agents need from the company. A key is attached only to the hosts the agent declared, by the box, and is never readable by the agent." Each agent that needs a key has its card here with **Add key**, **Replace** and **Remove**. Without any: "No installed agent needs an API key."
+
+More: [Your own apps](/settings/advanced/apps/).
+
+<NotYet>
+There is no AI model inside the box yet: **On this box only** refuses every task. Use **PHOENIQS (Switzerland)** or **Local AI / Ollama** on your own server instead. A key that no longer opens after a move to other hardware cannot be brought back: enter it again.
+</NotYet>
+
 ## Related pages
 
-- [AI key, data and costs](/settings/advanced/costs/)
+- [AI providers](/setup/ai-providers/)
+- [The AI and costs](/settings/ai/)
+- [AI key, data and costs (older name)](/settings/advanced/costs/)
 - [Advanced](/settings/advanced/)

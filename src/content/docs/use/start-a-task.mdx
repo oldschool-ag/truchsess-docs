@@ -1,10 +1,10 @@
 ---
 title: Start a task
-description: Give work to an installed agent in Chat.
+description: Give work to an installed agent in its chat.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-You give an agent work by writing a message in **Chat**. Each message is one task.
+You give an agent work by writing a message in its chat. Each message is one task.
 
 ## Who can do this
 
@@ -12,35 +12,35 @@ Administrators and members.
 
 ## What you need
 
-- At least one agent is installed. If **Chat** says "No agent is installed, so there is nothing to give work to.", ask your administrator.
+- At least one agent is installed. If the chat says "No agent is installed, so there is nothing to give work to.", ask your administrator.
 - Know what the agent may do. Each agent has a page in this manual; see [the agents in the store](/agents/).
 
 ## Steps
 
-1. Open **Team** and click the agent's card under **Your agents**. Its panel opens (on a phone, it fills the screen). To write to Penn, you can also press **Customers**.
-2. Press **Start a chat**. The chat opens with that agent. For a function with a lead, **Start a chat** is on the lead's row. In the chat you can switch to another agent under **Agent**.
+1. Open **Team** and click the agent's card, or its line in the chart at the top. Its panel opens (on a phone, it fills the screen). To write to Penn, you can also press **Customers**. See [Team](/use/team/).
+2. Press **Start a chat**. That agent's own chat opens. For a function with a lead, **Start a chat** is on the lead's row. When the agent cannot chat yet, a line under the button says why and what to do, for example "... cannot chat yet: the box has not finished setting it up." In the chat you can switch to another agent under **Agent**.
 3. Optional: press the link "... permissions · show" (for example "13 permissions · show") next to the agent's name to see what it may do.
 4. Click into the message box and describe the work in plain words.
 5. Put links (web pages, files on GitHub) directly into the text. To have the agent read a website, name it in the text, for example `www.example.com`: see [Let an agent read a website](/use/websites/).
-6. Optional: press **Attach** to add files (PDF, Word, Excel, PowerPoint, text, pictures), or drop them on the message box. See [Attach files in Chat](/use/attach-files/).
+6. Optional: press **Attach** to add files (PDF, Word, Excel, PowerPoint, text, pictures, zips of files), or drop them on the message box. See [Attach files in a chat](/use/attach-files/).
 7. Press **Send**, or press Enter. (Shift+Enter starts a new line.)
 
-On a phone, or to speak your task instead of typing it with **Hold to talk**, see [Use it on your phone](/use/phone-and-voice/).
+On a phone, or to speak your task instead of typing it with **Tap to talk**, see [Use it on your phone](/use/phone-and-voice/).
 
 ## Tips for good tasks
 
 - Say what you want as a result: a list, a pull request, a one-page summary.
 - Say where: the repository, the product, or the website.
 - One task per message. A new message is a new run.
-- Never paste a password or a key. The box refuses it: "This looks like a key or password. It was not sent to the AI." Ask your administrator to store it under **Settings** › **Advanced** › **Connections** (the link **Advanced (for experts)** at the bottom of **Settings**).
+- Never paste a password or a key. The box refuses it: "This looks like a key or password. It was not sent to the AI." Ask your administrator to store it under **Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents** (the link **Advanced (for experts)** at the bottom of **Settings**).
 
 ## What you see afterwards
 
 - The message box empties when you press **Send**: your text has left for the box.
 - A card appears for your task. This is one [run](/start/glossary/#run).
 - The card shows the state, for example "Created, waiting for the agent" or "Running", and the time it has been running.
-- When the agent is done, the card shows its reply, a result file if there is one, and the files it made.
-- When the agent read websites, the card lists them under **Pages read**, and you can download the result as a report.
+- When the agent is done, the card shows its answer. A result that says more than the answer shows under it; a long one behind **Read the full report**.
+- Everything else waits under **More** below the answer: who answered and when, the cost, the files the agent made, **Download** for a long result, and, when the agent read websites, **Pages read**. See [Follow a run](/use/follow-a-run/#under-the-answer-more).
 - Continue with [Follow a run](/use/follow-a-run/).
 
 ## If it does not work
@@ -57,17 +57,18 @@ On a phone, or to speak your task instead of typing it with **Hold to talk**, se
 
 ## What Truchsess remembers
 
-Since release 2026.10.25-af84ac2:
-
 - **A conversation:** each new message goes to the agent with the earlier ones of the same conversation. **New conversation** starts fresh.
-- **For the company, by default:** what you write or paste in Chat, the files you attach, the answers and your decisions are remembered for the company, so colleagues and agents can find them.
-- **Only for you:** untick **Remember this for the company** under the message box to keep a message, its task and its result to yourself.
-- **Forget this** on a task takes it out of company memory; you keep it in your own.
-- Your private mailbox never goes into company memory.
+- **Your messages are yours:** what you write in a chat, the files you attach, the answers and your decisions stay with you. The first time you use a chat, it says: "Truchsess keeps your messages to you. Tick 'Remember this for the company' before sending when the company should remember one."
+- **For the company, only when you tick it:** **Remember this for the company** under the message box is unticked for every new message. Tick it before you press **Send**. The tick clears after each message, and the box never ticks it for you. If the message could not be sent, your words come back unticked: "Not sent. Tick Remember this for the company again if the company should keep it."
+- **A fact of your own, unticked:** a plain fact you send without the tick is kept in your own memory, not the company's.
+- **The line under your message** says what really happened, for example "Kept for the company", "Kept for everyone on this product", "Waits for an administrator's approval.", "Kept only for you.", "Already known for the company." or "Not kept for the company." A date without a year is kept as you wrote it, with "(no year given)".
+- **When the box cannot keep it for the company,** it asks you once on **Home**: **Keep it for the company** (only when that is possible), **Keep it only for me** or **Do not keep it**. Without an answer in 7 days: "Not kept: the question had no answer."
+- **Take it back:** on the line "Kept for the company · Undo", press **Undo**, then **Confirm forget**: "The company forgets this task: its approved facts, message, files, result and decisions. You can undo the fact deletion. You keep them in your own memory." **Undo fact deletion** brings the facts back.
+- Your private mailbox and your private tasks never go into company memory. See [Privacy and security](/start/privacy-and-security/#company-memory).
 
 ## Long messages
 
-You can paste a long text into **Chat**: hundreds of lines, a whole contract. The message box does not refuse it.
+You can paste a long text into an agent's chat: hundreds of lines, a whole contract. The message box does not refuse it.
 
 - From about four pages, a line under the message box says how long the text is and how much the agent's AI reads at once, for example "About 52 pages (300 lines). Example Agent's AI reads about 107 pages at once."
 - If the text is longer than the agent's AI can read, the line ends with ": send the part you need, or attach it as a file." The task does not start; it says both sizes, and nothing is charged.
@@ -79,18 +80,18 @@ You can paste a long text into **Chat**: hundreds of lines, a whole contract. Th
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
 | **Agent** | Which agent gets the task. | The agent made for this kind of work. | Yes, before you send. |
-| **Attach** | Adds files: PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), text (`.txt`, `.md`, `.csv`, `.json`) and pictures (`.png`, `.jpg`, `.webp`). At most 25 MB a file, 10 files and 50 MB a message. See [Attach files in Chat](/use/attach-files/). | When the agent needs the content of a document. | Yes: **Remove** on the file chip. |
+| **Attach** | Adds files: PDF, Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), text (`.txt`, `.md`, `.csv`, `.json`) pictures (`.png`, `.jpg`, `.webp`) and zips of files (`.zip`). At most 25 MB a file, 10 files and 50 MB a message. See [Attach files in a chat](/use/attach-files/). | When the agent needs the content of a document. | Yes: **Remove** on the file chip. |
 | **Send** | Starts the run. | | You can cancel the run, but what the agent already did stays. |
 | **New conversation** | Reloads the agent's run list. It deletes nothing. | When the list looks old. | n/a |
 
 <NotYet>
-An agent cannot see pictures yet: it reads text only. Describe the picture in the message instead. How much one message can hold depends on how much the agent's AI reads at once; see [Long messages](#long-messages).
+Whether an agent sees pictures depends on its AI. When it does not, the chat says "... is a picture, and ... cannot see pictures. Paste the text you need instead." Then describe the picture in the message, or ask an administrator to give the agent an AI that sees pictures. How much one message can hold depends on how much the agent's AI reads at once; see [Long messages](#long-messages).
 </NotYet>
 
 ## Related pages
 
 - [Follow a run](/use/follow-a-run/)
-- [Attach files in Chat](/use/attach-files/)
+- [Attach files in a chat](/use/attach-files/)
 - [Let an agent read a website](/use/websites/)
 - [When an agent needs something first](/use/agent-needs-something/)
 - [Use it on your phone](/use/phone-and-voice/)

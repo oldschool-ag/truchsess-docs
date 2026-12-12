@@ -1,63 +1,69 @@
 ---
 title: 'Step 10: Remote access'
-description: Optional. Let members reach the box from outside the office with an e-mail code.
+description: Optional. Let your people reach the box from outside the office with an e-mail code.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-This step is optional. Remote access is off until you switch it on. The portal calls it **Reach the box from home**, on **Settings** › **People and access**; the tile on **Home** says **Reach your box from home**.
+This step is optional. Remote access is off until you switch it on. The portal calls it **Reach the box from home**, a part of **Settings** › **People and access**. The tile **Reach your box from home** on **Home** shows whether it is on, and opens the switch-on page while it is off.
 
-With remote access, the box has a second address that works inside and outside the office. A person opens it, enters their e-mail, types the one-time code that arrives by e-mail, and is in the portal as themselves. No password, no VPN and no app are needed. The office address keeps working.
+With remote access, the box has a second address that works inside and outside the office. A person opens it, enters their e-mail, types the one-time code that arrives by e-mail, and is in the portal as themselves. No password, no VPN and no app are needed. The office address keeps working unchanged. How people use it: [Remote access](/admin/remote-access/).
 
 ## Who can do this
 
-The administrator, in the office on **https://truchsess.local/**.
+The administrator, in the office, at the box's own address (for example **https://truchsess.local/**).
 
 ## What you need
 
-- A **code from support**. It starts with `truchsess-remote-v1.`. Support gives you the code; you only paste it.
-- Read what passes through the remote service: Cloudflare runs it for Truchsess. While it is on, the service can read what you see and type on the remote address.
+- A remote access code from support. It starts with `truchsess-remote-v1.` You type or paste it once; the box never shows it again.
+- The box reaches the internet.
+- You know what passes through the remote service. Cloudflare runs it for Truchsess. While remote access is on, the service can read what you see and type on the remote address. See [Remote access](/admin/remote-access/).
 
 ## Steps
 
-1. Open **Settings** › **People and access**, part **Reach the box from home**.
-2. Read the text that begins "Reaching your box from home goes through our remote service."
-3. Paste the code into **Code from support (entered once, never shown again)**.
-4. Tick **I have read what passes through the remote service**.
-5. Press **Switch on**.
-6. Wait until the line shows "State: ..." with "Connected" and an address.
-7. Send the address to your members.
+1. Open **Settings** › **People and access**. The part **Reach the box from home** shows the tag **Off** and the line "The box opens only in your office network. Switch this on if your people should also sign in from home or on the road."
+2. Press **Switch on**. The page **Reach the box from home** opens.
+3. Read the box **What passes through Truchsess**.
+4. Type or paste the code into **Code from Truchsess support**.
+5. Decide about **Settings can also be opened from home**. It is not ticked: "Off: from home, administrators see Home, Chat and Agents. Settings opens only in the office." Tick it if you want to manage the box from home too. See [Settings on the remote address](/admin/remote-access/#settings-on-the-remote-address-administrator).
+6. Tick **I have read what passes through Truchsess.** Only then can you press **Switch on**.
+7. Press **Switch on**. The box shows its progress. When it is done, the page says "Reaching the box from home is on."
+8. Make sure each person's e-mail is on the access list that support keeps. See [Let a person in](/admin/remote-access/#let-a-person-in-administrator).
+9. Send the remote address to your people.
 
 ## What you see afterwards
 
-- The line shows "State: ..." with "Connected", the address, the last contact and who switched it on.
-- **Allow Settings on the remote address** is on. Then an administrator on the remote address enters the box password once per session, on **Home** under **Needs you**, before **Settings** open. Until then the administrator works like a member there. Members only need the e-mail code. See [Settings on the remote address](/admin/remote-access/#settings-on-the-remote-address-administrator).
-- On the remote address, **Settings** says: "You are on the remote address. Secrets, SSH and rolling back can only be changed in the office, on the local address."
-- Only people with an account on the box get in. Others see "Your e-mail is not a member of this Truchsess. Ask your admin."
+In the part **Reach the box from home**:
+
+- The tag **Connecting** and "The box is connecting.", then the tag **On**.
+- The line with the remote address, for example "Your people sign in from anywhere at truchsess.example.com with a code sent to their e-mail."
+- Your choice about Settings: "Settings can also be opened from home." or "Settings opens only in the office. From home, administrators see Home, Chat and Agents." Next to it is **Change**, shown only in the office.
+- The button **Switch off**.
+
+On the remote address, **Settings** says: "You are on the remote address. Secrets, SSH and rolling back can only be changed in the office, on the local address." Only people with an active account on the box get in. Others see "Your e-mail is not a member of this Truchsess. Ask your admin." What works on the remote address and what only works in the office: [What works where](/admin/remote-access/#what-works-where).
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| "Tick “I have read what passes through the remote service” to switch it on." | Tick **I have read what passes through the remote service**, then press **Switch on** again. |
-| "For safety, the code from support is entered only in the office." | You are on the remote address. Switch it on in the office. |
-| The state stays at Connecting, or a line starts with "Last error:". | Check that the box reaches the internet. If it stays, ask support. |
+| **Switch on** cannot be pressed. | Tick **I have read what passes through Truchsess.** |
+| "This is not a remote access code. It starts with truchsess-remote-v1. and comes from Truchsess support." | Copy the whole code from support again, from `truchsess-remote-v1.` to the end, and paste it once more. |
+| "This is not a valid remote access code: it is damaged. Ask the operator for the code again." | Ask support for the code again. |
+| A line that ends with "Ask the operator for a new code." | Ask support for a new code. |
+| "For safety, the code from support is entered only in the office, on the box's local address." | You are on the remote address. Switch it on in the office. |
+| The tag stays at **Connecting**, or a line starts with "Last error:". | Check that the box reaches the internet. If it stays, ask support. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Switch on** | Opens the remote address. | When people work outside the office. | Yes: **Switch off**. |
-| **Switch off** | "Reaching the box from home stops for everyone and the stored code is deleted." | When you no longer need it. | Only with a new code from support. |
-| **Allow Settings on the remote address** | On: an administrator may use **Settings** on the remote address after entering the box password. Off: "Settings are available in the office only." | Turn it off if nobody administers the box from outside. | Yes, in the office. |
+| **Switch on** | Opens the remote address. | Your people work outside the office. | Yes: **Switch off**. |
+| **Switch off** | The box asks first: "From home, nobody can sign in any more. In the office everything stays the same. Switching on again needs a new code from support." Press **Yes, switch off** or **Cancel**. The stored code is deleted. See [Switch off](/admin/remote-access/#switch-off). | You no longer need it, or the code may have leaked. | Only with a new code from support. |
+| **Settings can also be opened from home** | Ticked: an administrator may use **Settings** on the remote address after entering the box password once per session. Not ticked: Settings open only in the office. | Tick it if you manage the box from home. | Yes: **Change**, in the office. |
 
-These things work only in the office, never on the remote address: signing in with a password, changing a password, changing the AI provider, activating the box or switching to the managed AI with an activation code, inviting people, the invitation page, giving someone a new one-time password, SSH, the store enrolment, trusting publishers, switching remote access on, the switch **Allow Settings on the remote address**, connections and mailboxes, knowledge import, safety copies and restores, and rolling back an update. The remote address says why, for example "For safety, passwords, keys and other secrets are entered only in the office.", and names the office address. Checking for updates and **Update now** work on the remote address too. The full list is under [What works where](/admin/remote-access/#what-works-where).
-
-Voice input works on the remote address too. The recording passes through the remote service like typed text.
-
-Members never need a password on the remote address: they sign in with their e-mail and a one-time code. A new member can use the remote address before changing the temporary password. See [Use the remote address](/admin/remote-access/#use-the-remote-address-everyone).
+Members never need a password on the remote address: they sign in with their e-mail and a one-time code. A new person can use the remote address before they have used their invitation. See [Use the remote address](/admin/remote-access/#use-the-remote-address-everyone).
 
 <NotYet>
-A member cannot sign in with a password on the remote address, and cannot change a password there, not even the temporary one. A member who also works in the office changes the temporary password at the first sign-in there.
+A member cannot sign in with a password on the remote address, and cannot set or change a password there. Passwords, keys and other secrets are entered only in the office.
 </NotYet>
 
 ## Related pages

@@ -6,6 +6,7 @@ export const REQUIRED_PAGES = [
   '/start/member/',
   '/start/roles/',
   '/start/glossary/',
+  '/start/privacy-and-security/',
   '/setup/unbox-and-connect/',
   '/setup/first-run/',
   '/setup/ai-providers/',
@@ -33,6 +34,8 @@ export const REQUIRED_PAGES = [
   '/use/calendars/',
   '/use/agent-needs-something/',
   '/use/home/',
+  '/use/team/',
+  '/use/customers/',
   '/use/websites/',
   '/use/ask-truchsess/',
   '/use/what-truchsess-learned/',
@@ -85,7 +88,6 @@ export const REQUIRED_PAGES = [
   '/not-yet/',
   '/troubleshooting/',
   '/releases/',
-  '/building-truchsess/',
 ];
 
 // Pages that link to the FAIVR store docs, with the exact addresses they must contain.

@@ -26,7 +26,7 @@ The administrator. The rules are set on **Settings** › **Your company**, part 
 2. Press **Rules** on the product's row. The panel **Rules for ...** opens under the list.
 3. Under **Repository with the rules**, choose the repository.
 4. Under **Entry file**, keep `AGENTS.md` or type the path. "AGENTS.md, or SKILL.md (its name and description show here). Always the current default branch: only merged changes count."
-5. Leave **Reviews by another AI company than the coding tool (Claude Code)** ticked, unless you do not want it (see [Reviews by another AI company](#reviews-by-another-ai-company)).
+5. Leave **Reviews by another AI company than the coding tool** ticked, unless you do not want it (see [Reviews by another AI company](#reviews-by-another-ai-company)). The box names the coding tool in brackets, for example "(Claude Code)", or "(not known yet)".
 6. Press **Use these rules**.
 
 The box reads the rules at once and shows:
@@ -47,15 +47,15 @@ If the rules name people by their GitHub handle (for example who decides, who me
 
 ### Reviews by another AI company
 
-With **Reviews by another AI company than the coding tool (Claude Code)** ticked, Bob's QA Reviewer, Security Reviewer and Merge Gate review the product's work only on an AI model from another company than Anthropic. The box checks this before the review starts.
+With **Reviews by another AI company than the coding tool** ticked, Bob's QA Reviewer, Security Reviewer and Merge Gate review the product's work only on an AI model from another company than the coding tool's, for example another company than Anthropic when Claude Code writes the code. The box checks this before the review starts.
 
-- Set at least the **Standard** lane to such a model: **Settings** › **Advanced** › **AI**, panel **Model lanes**. See [Model lanes](/admin/ai-providers-and-lanes/#model-lanes).
-- A review that runs starts with a line that names both companies: "Reviewed by: ..., .... Coder: Anthropic."
-- If the lane is from Anthropic, the review does not run and says why: "... did not review: reviews for ... must come from another AI company than ...". Home tells the administrators which lane to set, for example "Set the standard lane to another AI company than Anthropic".
+- Set at least the **Standard** lane to such a model: **Settings** › **Advanced** › **Your own AI**, section **Models**. See [Model lanes](/admin/ai-providers-and-lanes/#model-lanes).
+- A review that runs starts with a line that names both: "Reviewed by: ..., .... Coder: ...."
+- If the lane is from the same company, the review does not run and says why: "... did not review: reviews for ... must come from another AI company than ...". Home tells the administrators which lane to set, for example "Set the standard lane to another AI company than Anthropic".
 
 ### Merges inside an approved plan
 
-The same **Rules** panel has a block **Merges inside an approved plan**. It decides when the box may merge a pull request of a plan you approved. It works once the Merge Gate's next store update is installed; until then a person merges.
+The same **Rules** panel has a block **Merges inside an approved plan**. It decides when the box may merge a pull request of a plan you approved.
 
 1. Under **Checks that must be green (one per line, as GitHub names them)**, list the checks. "Leave the list empty to require every check on the commit." At least one check must have run.
 2. Under **How the box merges**, choose **A merge commit**, **Squash into one commit** or **Rebase**.
@@ -71,6 +71,15 @@ When a plan with a merge step for Bob - Merge Gate is approved, the box merges e
 The box merges exactly the reviewed commit and notes it on the pull request ("Merged by ... for plan ..."). The plan shows **Merged** and "Merged #12 (abc1234)." If something is missing, the plan says in one line why not, for example "Not merged: 2 checks are not green yet." or "Not merged: new changes came after the review." Merged means built and tested, not delivered: nothing goes live by a merge.
 
 Without such a plan, a person merges.
+
+#### Dry runs and Merge by itself
+
+The block also shows how many dry runs passed, for example "Dry runs: 3 passed", and the switch **Merge by itself**:
+
+- Off: "The box checks every rule and says "Would merge" on the pull request; you merge with GitHub's button." The plan shows **Would merge** and, for example, "Would merge #12 (abc1234). A person merges it on GitHub."
+- On: "The box merges this product's pull requests itself once every rule holds."
+
+A product whose rules state their own merge rules starts with the switch off. Other products start with it on. When the last dry runs went well, the box recommends the switch: "The last 3 dry runs passed without a correction. You can switch on "Merge by itself"." It never switches it on by itself. Only the owner switches it on: "Only the owner switches on "Merge by itself"."
 
 ### Let Claude Code follow the same rules
 
@@ -90,7 +99,7 @@ The box does not push the workflow to GitHub. You add it.
 - Agents follow the rules where they are stricter than their own instructions, and they name a conflict once in their result.
 - Agents run no script from the rules. They map its steps to their roles and give deploys and anything touching live data to a person, with the steps drafted.
 - The product's approval requests appear in **Needs you** of the people you linked.
-- When the entry file changes, the administrators see one line on **Home**: "The rules for ... changed: ..." with the commit's title, once per commit. Today this line is shown under **Today**, in the group **Mail**, tagged **Warning**, with the line written for suspicious mail under it; the title is what counts. A change to a linked page shows no line; agents read it at their next task.
+- When the entry file changes, the administrators see one line at the top of **Home**: "The rules for ... changed: ..." with the commit's title, and "Every agent working for ... follows the new rules from its next task." Several changes are one line: "The rules for ... changed 2 times since you last looked". A change to a linked page shows no line; agents read it at their next task.
 - The rules never leave the box, and agents of other products never see them.
 
 ## If it does not work
@@ -100,7 +109,7 @@ The box does not push the workflow to GitHub. You add it.
 | "The rules could not be read:" with the reason and one step, then "Tasks for ... do not start until they can be read again." | Do the step the line names (see [When the rules cannot be read](#when-the-rules-cannot-be-read)), then press **Check now**. |
 | A task for the product: "The rules for ... could not be read (...), so this task did not start. Nothing ran." | The same. Tasks of other products run normally. |
 | "The GitHub connection covers no repository yet" in the repository list. | Choose the repositories on GitHub for the connection first: [Connections](/admin/connections/). |
-| A review says it did not review and names the lane. | Set that lane to a model of another AI company, then press **Apply to installed agents**. |
+| A review says it did not review and names the lane. | Set that lane to a model of another AI company in **Settings** › **Advanced** › **Your own AI**, section **Models**. The next review uses it. |
 
 ### When the rules cannot be read
 
@@ -125,6 +134,7 @@ With several GitHub organisations, the box reads each product's rules with the c
 | **Check now** | Reads the rules again. | After you fixed a problem. | n/a |
 | **Remove rules** | Asks again ("Remove: agents work without these rules"); a second press removes them. | When the product no longer has a playbook. | Attach them again. |
 | **Reviews by another AI company than the coding tool** | Lets the reviews run only on another AI company than the coding tool's. | Leave it on when Claude Code writes the code. | Yes: untick and save. |
+| **Merge by itself** | The box merges a plan's pull requests itself once every rule holds. Off: it only says "Would merge". | After dry runs went well. | Yes: switch it off. |
 
 <NotYet>
 Agents cannot change the rules themselves. Change them in the repository yourself, or ask an agent that may write to that repository to open a pull request, and merge it yourself.
