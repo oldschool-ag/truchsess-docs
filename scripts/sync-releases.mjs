@@ -17,8 +17,14 @@
 // "Small fixes and improvements." for a release with nothing people see). New releases are only added;
 // read each new entry before the docs PR that adds it (DOCS10: one docs PR per box release).
 //
-//   node scripts/sync-releases.mjs           read GitHub, add the new releases, fail when GitHub fails
-//   node scripts/sync-releases.mjs --check   only check the file's format (npm test)
+// oldschool-ag/truchsess is a private repository: reading its releases needs a GitHub login that can
+// read it. This repository is public, so nothing here runs on a schedule: a builder runs the sync, reads
+// and cleans every new line (no real names, only what people see or use), and opens the docs PR by hand.
+//
+//   node scripts/sync-releases.mjs                  read GitHub with GITHUB_TOKEN (it must read truchsess)
+//   node scripts/sync-releases.mjs --from <file>    read the releases from a file, for example the output of
+//                                                   gh api 'repos/oldschool-ag/truchsess/releases?per_page=100'
+//   node scripts/sync-releases.mjs --check          only check the file's format (npm test)
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const FILE = new URL('../src/data/releases.json', import.meta.url);
@@ -109,15 +115,17 @@ async function main(args) {
     return;
   }
   let releases;
-  {
+  const from = args.indexOf('--from');
+  if (from >= 0) {
+    releases = JSON.parse(readFileSync(args[from + 1], 'utf8'));
+  } else {
     const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'truchsess-docs' };
     let response = null;
     if (process.env.GITHUB_TOKEN) {
       response = await fetch(API, { headers: { ...headers, Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }, signal: AbortSignal.timeout(20000) });
     }
-    // the releases are public: a token that does not fit this repository is not needed
-    if (!response || response.status === 401 || response.status === 403) response = await fetch(API, { headers, signal: AbortSignal.timeout(20000) });
-    if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+    if (!response) throw new Error('set GITHUB_TOKEN to a login that can read oldschool-ag/truchsess, or use --from <file>');
+    if (!response.ok) throw new Error(`GitHub answered ${response.status} (the token must read oldschool-ag/truchsess)`);
     releases = await response.json();
   }
   const merged = merge(doc, releases);

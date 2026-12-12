@@ -4,6 +4,17 @@
   "since": "2026-10-28",
   "releases": [
     {
+      "tag": "truchsess-iso-20261212-dd44f71",
+      "version": "2026.12.12-dd44f71",
+      "publishedAt": "2026-12-12T08:00:06Z",
+      "lines": [
+        {
+          "title": "Held writes show everything you approve",
+          "text": "A knowledge write or board card waiting for your Yes now shows its whole text, and Truchsess writes only that text."
+        }
+      ]
+    },
+    {
       "tag": "truchsess-iso-20261211-8d59a40",
       "version": "2026.12.11-8d59a40",
       "publishedAt": "2026-12-11T22:29:31Z",
