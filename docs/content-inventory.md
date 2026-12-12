@@ -816,6 +816,14 @@ MEM2 (#343), Train 14 (#324), MEM3 and WB1 (#424), MEM5 (#454), MEM6 (#462), MEM
   **Yes, switch off** with its line (was "Confirm switch off"), the state tag Off, Connecting, On, no Home
   tile, the support place (**For support**, the **SSH** switch), and the table of what works on the remote
   address (from `LOCAL_ONLY_*` and `REMOTE_ALLOWED_POST_PATHS` in `company-os-portal.py`).
+- **Review fixes (REV2):** Home decides in place a website request (**Allow**, **Refuse**), a private task's
+  text to send out (**Yes**, **Not now**, its own person only) and a member's product or agent request
+  (**Allow**, **Refuse**); the Yes card also covers a write to a GitHub repository; Activity and audit keep
+  what was asked in each task that is not private (the download its first 500 characters), and **Details**
+  sends each step's technical details, for an approval the request it carried; "never the text" only for
+  Truchsess's own cards (YC1); the box password on the remote address. With release 2026.12.12-dd44f71
+  (YC2b, #713): a message too long to show whole, or with characters a person cannot see, gets only
+  **Do not keep it** on the Home question (`/start/privacy-and-security/`, `/use/start-a-task/`).
 
 Not in the pages, and why:
 

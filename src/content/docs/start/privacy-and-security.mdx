@@ -53,7 +53,7 @@ The box sets the mark, not the agent, and the agent cannot take it away. The mar
 
 ### The Yes card before private work goes out
 
-A private task sends nothing out of the box without your yes. This covers a web search, a web page address, a request through a connection, a question to a public register, and a mail draft kept in Truchsess for any mailbox other than your own private one. The card shows exactly what would be sent.
+A private task sends nothing out of the box without your yes. This covers a web search, a web page address, a request through a connection, a question to a public register, a write to a GitHub repository, and a mail draft kept in Truchsess for any mailbox other than your own private one. The card shows exactly what would be sent.
 
 1. The card appears on the task in the chat, and on your **Home** under **Needs you**. It says "... wants to" and what, for example a search, with the exact text, address or query under it.
 2. Read the exact text. The card says "This task is private. Yes sends exactly this, once. Not now sends nothing."
@@ -110,9 +110,9 @@ Every agent runs on an assistant engine on the box. The engine has tools that ch
 
 - A yes covers exactly what its card showed, once. A change needs a new yes.
 - A card from Truchsess shows the change itself under **Show the change**: "With your yes Truchsess carries out exactly this, once. A change needs a new yes." A change that cannot be shown whole is not asked for at all.
-- **Home** decides in place only what it shows whole: an agent's request to read a website, with every website listed. Every other approval opens its card in the chat.
+- **Home** decides in place what it can show whole: an agent's request to read a website, with every website listed (**Allow** or **Refuse**); a private task's text to send out, shown exactly, which only the task's own person decides (**Yes** or **Not now**); and, for administrators, a member's product or agent request (**Allow** or **Refuse**). Every other approval opens its card in the chat.
 - A protected action (publishing, a message out, spending money, credentials, deploying) is carried out by Truchsess itself, once, exactly as shown. No such action is supported yet, so an agent that asks for one is told no on its task: "Truchsess cannot carry out publishing for an agent yet, so it was not asked for and nothing was done."
-- The activity record names who the card was shown to and who approved it, never the text.
+- For a card from Truchsess, the activity record names who the card was shown to and who approved it, never the text. For an agent's approval, the task's steps keep the request it carried (see [Activity and audit](#activity-and-audit)).
 
 See [Approvals and checks](/use/approvals-and-checks/).
 
@@ -137,7 +137,7 @@ Nothing you write in a chat goes into the company memory unless you choose it. T
 The line under your message says what really happened, for example "Kept for the company", "Waits for an administrator's approval.", "Kept only for you." or "Already known for the company." See [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers).
 
 - What needs a check waits for an administrator on the task's card: "Waiting for your approval:" with the words in quotes. An administrator chooses **Fact** or **Rule for every agent** and presses **Approve**, **Edit** or **Refuse**. Members read "Waiting for an administrator's approval:".
-- If the box cannot keep your sentence for the company, it asks you once on **Home**: **Keep it for the company** (only when that is possible), **Keep it only for me** or **Do not keep it**. Without an answer in 7 days: "Not kept: the question had no answer."
+- If the box cannot keep your sentence for the company, it asks you once on **Home**: **Keep it for the company** (only when that is possible), **Keep it only for me** or **Do not keep it**. Without an answer in 7 days: "Not kept: the question had no answer." A message too long to show whole, or with characters you cannot see, gets only **Do not keep it**: "It is too long to show here whole, so the box cannot keep it. Ask again with a shorter sentence."
 - A fact an agent learns in a task that read nothing from outside goes into the company memory at once, marked "not checked yet". Administrators see the week's facts on **Home** on Monday and undo what is wrong. See [How Truchsess learns](/use/knowledge/#how-truchsess-learns).
 
 ### Deleting from the company memory
@@ -187,7 +187,7 @@ See [For support](/settings/advanced/support/#ssh).
 
 - Reaching the box from home is off until an administrator switches it on, in the office, with a code from support.
 - While it is on, a remote service passes your pages between your browser and the box: "while it is on, the service can read what you see and type on the home address."
-- On the remote address you sign in with your e-mail and a one-time code. Passwords, keys and other secrets are entered only in the office.
+- On the remote address you sign in with your e-mail and a one-time code. Passwords, keys and other secrets are entered only in the office, except the box password an administrator enters once to open Settings from home.
 - An administrator on the remote address works like a member until they enter the box password once, and only if **Settings can also be opened from home** is on.
 - Answers that Ask Truchsess gave you while you were signed in as an administrator are shown only when you are signed in as an administrator again.
 
@@ -195,9 +195,10 @@ See [Remote access](/admin/remote-access/).
 
 ## Activity and audit
 
-The box records what happened, never the content:
+The box records what happened:
 
-- every task, with its agent, state and cost; a private task only with who, when, status and cost;
+- every task: what was asked in it, its agent, state and cost. **Download the audit** keeps the first 500 characters of what was asked. A private task, or one that used a person's mailbox, calendars or chats, shows only who, when, status and cost. It never keeps a task's result or its files;
+- the steps of every task that is not private. An administrator's **Details** on a task lists each step with its time and technical name. With them, the box sends the administrator's browser each step's technical details; for an approval, that is the request it carried;
 - every change of a setting, a connection or an agent, with who made it;
 - every approval, with who it was shown to and who approved it;
 - every voice clip: who, how long, which language, never the text or the recording;
