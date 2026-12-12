@@ -1,0 +1,162 @@
+---
+title: Team
+description: Your agents and every agent on this box, what each is doing, a marked card for an agent that does not run, your recent results, what waits for others, and the agent's panel with Start a chat.
+---
+import NotYet from '~/components/NotYet.astro';
+
+**Team** is in the top bar on a computer. On a phone, **Team** is a tab at the bottom. It shows Truchsess and the agents on this box, what each is doing for you, your recent results and what waits for others. From here you open an agent's chat.
+
+## Who can do this
+
+- **Everyone** sees Team: their own agents, the other agents on the box, and their own results.
+- **Administrators** also see each agent's cost this month, waiting updates on the cards ("Update available"), and **Settings for this agent** in the agent's panel. The number next to **Team** counts the agent updates that are ready. **Store** at the top of the page opens the store (see [Store](/admin/store/)). **Waiting for others** and **Answers to your requests** are for members only: administrators decide on [Home](/use/home/#needs-you) instead.
+
+## What you need
+
+An account on the box. An agent appears on Team once an administrator installed it. See [Install and manage agents](/admin/packages/).
+
+## What is on Team
+
+From top to bottom:
+
+1. Truchsess and the leads: when you work with Penn on your customers, or with the product owner of a product, Team starts with a chart: Truchsess on top ("Speaks for the company · runs the box"), and under it each lead, for example Penn with "Leads Customers". Under each lead, one line per agent of its team, with what the agent is doing. See [The chart](#the-chart).
+2. **Your agents**: the agents you give tasks to, as cards. An agent that is already in the chart is not listed again.
+3. **More agents on this box**: the other agents on the box, each with **Add this agent**.
+4. **Waiting for others** and **Answers to your requests** (members), and **Recent results**.
+
+### The chart
+
+- Press **Truchsess** to open your chat with Truchsess.
+- A lead's card shows its name and what it leads. Penn's card also shows how many companies you have and your last contact, for example "38 companies · last contact 16 Nov, Example AG". A line such as "1 needs you" counts the items of its agents in **Needs you** on Home.
+- Press a lead's card or an agent's line to open that agent's panel. See [The agent's panel](#the-agents-panel).
+- Under the lead's card, **Open Customers** opens your chat with Penn.
+
+On a computer, a chart wider than the page scrolls sideways.
+
+### An agent's card
+
+Each card shows the agent's picture or first letter, its name, what it does for the company, and grey lines with the AI it works on (for example "AI: the box's level") and the version it runs. The **...** menu has **Details** (the full description) and **Settings**. Press the card to open the agent's panel.
+
+When there is no chart, **Truchsess**, the agent included in the box, is the first card, with **Ask Truchsess**.
+
+Under the name, a tag says what the agent is doing for you:
+
+| Tag | What it means | The button |
+| --- | --- | --- |
+| **Idle** | Ready for work. | None. |
+| "Working on: ..." | Your task it is doing now. | None. |
+| **Waiting for you** | Something of it is in **Needs you** on Home. | **Open** jumps to that item. |
+| "Paused: budget used up" | The AI budget of this month is used up. | Administrators: **Open The AI and costs**. Members: **Ask your administrator**. |
+| "Problem: ..." (red) | One of your own tasks with this agent did not finish, or a connection it needs is missing. The tag says why in a few words, for example "Problem: the AI took too long". | **Open the task** and **Ask Truchsess why** when the last task failed; **Open Connections** when a connection is the reason. |
+| "Needs something to go on" | Its last task needs something first. | **Open the task**. See [When an agent needs something first](/use/agent-needs-something/). |
+
+A card shows only your own work with the agent: the tasks you started, your routines, and the work they handed to other agents. This holds for administrators too. A colleague's task never shows on your card, and an agent you have not used yet shows no tag at all.
+
+Under the tag, a card says when the agent last finished a task for you, for example "Last task finished 13 Oct: ...". It never shows the agent's own reply: open the task or **Recent results** for that. Administrators also see the cost line: "This month" with the amount, or "No cost recorded".
+
+When a member asks for more budget, the card says when, for example "Asked Anna at 09:12". You can ask once a day per agent. If the administrator keeps the budget, the card says "... kept the budget as it is".
+
+### A card for an agent that does not run
+
+An agent that does not run never disappears from Team. It keeps a marked card with a red tag that says its state, one line that says why, and one button. For example:
+
+| The tag | The button |
+| --- | --- |
+| "Install failed" | **Retry**, or **Install again** when the box removed what the install left behind. |
+| "Files missing" | **Uninstall, then install again**. |
+| "Uninstall not finished" | **Finish uninstall**. |
+| "Not on this box: the store still holds its install" | **Install again** opens the agent's card in the store. |
+
+Only an administrator presses the button. A member reads "Ask an administrator: ..." with the step, for example "Ask an administrator: Retry.". After **Retry**, the card shows the result of the last try.
+
+When every agent on the box runs and you have all of them, **More agents on this box** says "You have every agent on this box." When some do not run, the line counts them instead, for example "1 of your agents is not running: see the marked card above."
+
+### The agent's panel
+
+Press a card (or a line in the chart) to open the agent's panel: a panel beside the page on a computer, the whole screen on a phone. **Close** closes it. Everyone sees:
+
+- **Start a chat**: opens this agent's own chat. For an agent you have not added yet, **Add this agent** is there instead. When the agent cannot chat yet, a line under the button says why, for example "... cannot chat yet: the box has not finished setting it up."
+- **Now**: what is wrong right now, each with its button, or "Works. Nothing needs you."
+- **Routines**, when the agent offers work on a schedule.
+- **Recent tasks**: your last five tasks with this agent, each with its state and time. Press a task to open it in its chat. An administrator sees the last ten tasks of everyone, with **Cancel** on a task that still runs; another person's task shows only as "A task by ..." with its state, never its words.
+- "What ... may do" (members): every permission the agent asks for, in plain words. **Ask to allow** asks an administrator for one more. See [Install and manage agents](/admin/packages/).
+- "Your connections ... uses", when the agent uses one of your connections, each with **Open Connections** or **Connect**.
+- **How it works with you**: what the agent learned from you, with **Open What Truchsess has learned**.
+- **Its AI** (members): the AI the agent works on.
+- **Remove from my agents**: takes it off your agents. You can add it again under **More agents on this box**.
+
+An administrator also has **Settings for this agent**: it opens the agent's own settings page. See [Install and manage agents](/admin/packages/).
+
+### Waiting for others (members)
+
+Your tasks that wait for an administrator, and your own asks, for example "Waiting for Anna's approval" or "Waiting for an administrator". **Open** opens the task. There is nothing to press for you; the task goes on once it is decided.
+
+### Answers to your requests (members)
+
+What an administrator answered to your asks, for example "Anna allowed it. Try the task again." with **Open the task**.
+
+### Recent results
+
+"The last finished tasks, and what agents did on their own." It shows once the box has finished its first task. One row per result: the title (for example "Report ready: ..." or "Could not finish: ..."), the agent, the kind (**Report**, **Could not finish** or **Cancelled**) and the time. Press a row to open it. **Download** saves the report.
+
+Administrators also see what agents did on their own, each with the tag **Told you after**, and **Mark as seen**. See [Approvals and checks](/use/approvals-and-checks/#read-notices).
+
+## Steps
+
+### Start a chat with an agent
+
+1. Open **Team**.
+2. Press the agent's card, or its line in the chart. Its panel opens.
+3. Press **Start a chat**. The agent's chat opens.
+
+To write to Penn, you can also open **Customers**. See [Start a task](/use/start-a-task/).
+
+### Add an agent to your agents
+
+1. Open **Team**.
+2. Under **More agents on this box**, press **Add this agent** on the agent's card.
+
+An administrator gets it at once. For a member, the button asks an administrator, and the card shows whom you asked and when. The answer shows on the card and under **Answers to your requests**. See [Install and manage agents](/admin/packages/).
+
+### Remove an agent from your agents
+
+1. Open the agent's panel.
+2. Press **Remove from my agents**, then confirm.
+
+The agent stays on the box for everyone else. You find it again under **More agents on this box**.
+
+### Ask your administrator when an agent is paused (members)
+
+1. On the agent's card ("Paused: budget used up"), press **Ask your administrator**.
+2. The card shows when you asked, and the ask waits under **Waiting for others**.
+
+## If it does not work
+
+| What you see | What to do |
+| --- | --- |
+| "You have no agents yet. Add one from the agents on this box below." | Press **Add this agent** under **More agents on this box**. |
+| A marked card with a red tag | Press its button (administrators), or ask an administrator for the step it names (members). |
+| A line under **Start a chat** says the agent cannot chat | Do what the line says, or ask your administrator. |
+| A card says "Problem: ..." | Press the card's button: **Open the task**, **Ask Truchsess why** or **Open Connections**. |
+
+## Your choices
+
+| Choice | What it does | When to pick it | Can you undo it? |
+| --- | --- | --- | --- |
+| **Start a chat** | Opens the agent's chat. | You want to give the agent a task. | n/a |
+| **Add this agent** | Adds the agent to your agents, or asks an administrator. | You need the agent. | Yes: **Remove from my agents**. |
+| **Remove from my agents** | Takes the agent off your agents. | You do not use it. | Yes: **Add this agent**. |
+| **Ask your administrator** | Asks for more budget for a paused agent. | A member's agent is paused. | Not needed. |
+| **Mark as seen** (administrators) | Takes the **Told you after** notices off the list. | You have read them. | No. |
+
+<NotYet>
+A member cannot fix an agent that does not run: only an administrator presses its button.
+</NotYet>
+
+## Related pages
+
+- [Home](/use/home/)
+- [Start a task](/use/start-a-task/)
+- [Follow a run](/use/follow-a-run/)
+- [Install and manage agents](/admin/packages/)
+- [When an agent needs something first](/use/agent-needs-something/)
