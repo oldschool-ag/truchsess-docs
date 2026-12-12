@@ -1,25 +1,44 @@
 ---
 title: Connections
-description: The Company connections on the Connections page, the GitHub App and its permissions, API keys, company mail, and what "ready" means.
+description: The Company connections on the Connections page, GitHub for each organisation, the commercial register, keys for installed agents, and what "ready" means.
 ---
-Administrators see the company's connections on the page **Connections** (in the top bar; on a phone under **More**), part **Company connections**: "Administrators only." It lists GitHub for each organisation with the products that use it, the Swiss company register (Zefix, public, no key) and the company WhatsApp number (not available yet). **Set up GitHub and company mail** opens **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**. See [Connections](/use/connections/#company-connections-administrators).
+Administrators see the company's connections on the page **Connections** (in the top bar; on a phone under **More**), part **Company connections**: "Administrators only."
 
-The GitHub organisations and the keys an agent needs are also on the agent's own card, under **Connections it uses**.
-
-"Agents never come with connections." An agent can use a connection within its permissions. It can never read or copy the secret.
+Agents never come with connections. An agent can use a connection within its permissions. It can never read or copy the secret.
 
 ## Who can do this
 
-The administrator, in the office on **https://truchsess.local/**. Connections cannot be changed from the remote address.
+Administrators. Connecting GitHub and entering a key work only in the office, on **https://truchsess.local/**. From the remote address you can still press **Refresh**, **Disconnect** and **Remove**, and change which products may use a GitHub organisation.
 
 ## What you need
 
 - For GitHub: you are an owner of the organisation on GitHub, so you can create GitHub Apps there.
-- For an API key: the key from the service.
+- For a key: the key from the service.
+
+## Company connections
+
+The part **Company connections** has one row for each connection, with its state: **Connected**, **Not connected**, **Connecting…**, **Stopped**, **Public, no key** or **Not available yet**.
+
+| Row | What it says |
+| --- | --- |
+| **GitHub · …** (one row for each organisation) | The products that use it, and "Each product has its own GitHub access; it is never shared." With **Refresh**. |
+| **GitHub** (none connected yet) | "Agents that work on code reach the repositories you choose on GitHub." |
+| **Swiss company register (Zefix)** | "Not counted as a connection". "The register is public. Company research looks up the companies you write with. No key needed." |
+| **Company WhatsApp number** | **Not available yet**. "Penn will read messages to the company number and write replies as drafts." |
+
+**Set up GitHub and company mail** opens **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**. See [Your own apps](/settings/advanced/apps/).
+
+If a GitHub row says "GitHub refused the last request.", press **Refresh**. If it says "Enter the key again (this box could not open it after its hardware changed)", press **Enter again**. It opens the part **GitHub** under **Your own apps**, where you enter a new private key of the same App.
 
 ## GitHub
 
 ### Connect
+
+You connect GitHub where an agent needs it:
+
+- on the agent's settings page (**Team**, the agent, **Settings for this agent**), part **Connections it uses**: "… needs GitHub. It refuses tasks until GitHub is connected.";
+- at an install question that asks for a repository;
+- on a line on **Home** or on the agent: **Connect … on GitHub**.
 
 See [Connections setup](/setup/connections/#connect-github) for the steps.
 
@@ -33,6 +52,19 @@ Each agent gets a key that is narrowed to the repositories of its own permission
 - an agent pushes only to its own branches and opens pull requests;
 - no agent can merge, push to the default branch, or create tags or releases.
 
+### Where you see an organisation
+
+Each organisation has a card on the settings page of every agent that may use it, part **Connections it uses**. The card shows "Connected: …" with the organisation and the number of repositories, who uses it ("Used by 2 agents: …"), and **Status**, **App**, **Organisation**, **Installation id**, **Created**, **Repositories read**, **Last used** and **Needed by**.
+
+| Button | What it does |
+| --- | --- |
+| **Choose the repositories on GitHub** | Shown while the App is created but not installed. Opens GitHub, where you pick the repositories and install the App. |
+| **Change repositories** | Opens GitHub, where you choose which repositories the App may reach. Press **Refresh** afterwards. |
+| **Refresh** | Reads the list of repositories again. |
+| **Disconnect** | Removes the App's key from the box. See [Several GitHub organizations](#several-github-organizations). |
+
+Which products may use each organisation is on **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**, part **GitHub**. See [Your own apps](/settings/advanced/apps/#github).
+
 ### When the box asks for new GitHub permissions
 
 After an update, the card may say "GitHub has not granted ... to this box yet." and list steps on GitHub:
@@ -43,14 +75,18 @@ After an update, the card may say "GitHub has not granted ... to this box yet." 
 
 ### Several GitHub organizations
 
-One GitHub App per organization. Use **Connect another GitHub organisation** to add one; each organization has its own **Disconnect**. An agent works in the repositories of one GitHub organization.
+One GitHub App per organization. An agent works in the repositories of one GitHub organization.
 
-1. Open **Settings** › **Advanced** › **Connections**, panel **GitHub**. Your first organization is listed first.
-2. Under the list, type the new organization's GitHub name under **GitHub organisation**. With one organization connected, the name is required.
-3. Press **Connect another GitHub organisation**.
-4. On GitHub's page **Create GitHub App**, leave everything as it is and press **Create GitHub App**.
-5. Back on the box, press **Choose the repositories on GitHub**, pick the repositories on GitHub and install the App.
-6. The new organization has its own block: "Connected: ..." with its name and the number of repositories.
+To connect one more organisation:
+
+1. Start an install of the agent, or open its install question with a repository.
+2. Open **A repository of another GitHub organisation** under the question.
+3. Type the organisation's GitHub name under **GitHub organisation**.
+4. Press **Connect another GitHub organisation**.
+5. On GitHub's page **Create GitHub App**, leave everything as it is and press **Create GitHub App**.
+6. Back on the box, choose the repositories on GitHub and install the App.
+
+If an agent needs a repository of an organisation that is not connected, its line says "… is not connected on GitHub." with **Connect … on GitHub**. That button does the same steps for that organisation.
 
 What it means for the agents:
 
@@ -58,29 +94,44 @@ What it means for the agents:
 - An install question with repositories lists them by organization, as `organization/repository`. One answer takes repositories of one organization only: "The repositories of one answer must all be in one GitHub organization."
 - To use the same agent in two organizations, add it twice, once per organization. For Bob, see [A second Bob](/admin/packages/#a-second-bob-for-a-second-product).
 
-To disconnect one organization, press **Disconnect** in its block. The question names it: "Disconnect ...? Its stored key is removed from this appliance and the agents that work in ... stop reaching GitHub; the other organisations stay connected. You then delete the App on GitHub." Its agents then show "Needs GitHub (...) from the admin" and take no tasks. The agents of the other organizations keep working.
-
-### Manage
-
-All on **Settings** › **Advanced** › **Connections**, panel **GitHub**, in each organization's block:
-
-| Button | What it does |
-| --- | --- |
-| **Change repositories** | Opens GitHub, where you choose which repositories the App may reach. |
-| **Refresh** | Reads the list of repositories again. Press it after **Change repositories**. |
-| **Disconnect** | Press **Disconnect**, then **Confirm disconnect**: "The stored key is removed from this appliance and every agent with repository permissions stops reaching GitHub." Then press **Delete the App on GitHub**. |
+To disconnect one organization, press **Disconnect** on its card. The question names it and the agents that lose it. It ends: "The other organisations stay connected. You then delete the App on GitHub." Its agents then show that they need GitHub from the admin and take no tasks. The agents of the other organizations keep working.
 
 ### Refresh a GitHub connection
 
-Each GitHub organisation's block shows **Repositories read**, and "Checked" with the time of the last check. Since release 2026.10.25-3161da0 the blocks are on the card of each agent that uses them, under **Connections it uses**.
+**Refresh** is on the organisation's row on **Connections** and on its card under **Connections it uses**. While it works, the row says "Reading GitHub again…". Then: "GitHub was read again." The card shows the new time under **Repositories read**.
 
-- **Refresh** reads the list of repositories again and updates **Repositories read** and the "Checked" time on that card at once.
-- If GitHub refuses, the block keeps one line, "Refresh failed" with the time and the reason, until a **Refresh** works:
-  - GitHub no longer accepts the box's App key: connect the organisation again (**Disconnect**, then connect).
-  - The App is no longer installed in the organisation: press **Change repositories** and install it again.
-  - GitHub refused the App a token: on GitHub, open the App's installation in the organisation and accept any pending permission request, then press **Refresh** again.
-  - GitHub did not answer: try again in a few minutes.
-- With several organisations, one that fails does not stop the others: they are refreshed all the same.
+If GitHub refuses, the card keeps one line, "Refresh failed" with the time and the reason, until a **Refresh** works:
+
+- GitHub no longer accepts the box's App key: connect the organisation again (**Disconnect**, then connect).
+- The App is no longer installed in the organisation: press **Change repositories** and install it again.
+- GitHub refused the App a token: on GitHub, open the App's installation in the organisation and accept any pending permission request, then press **Refresh** again.
+- GitHub did not answer: try again in a few minutes.
+
+With several organisations, one that fails does not stop the others.
+
+## Commercial register access [#commercial-register]
+
+Company research reads the Swiss commercial register without any key, through LINDAS. You can add the free access from the Federal Office of Justice. Then the box asks Zefix first.
+
+The card **Swiss commercial register (Zefix)** shows once an installed agent may read Swiss public data. It is under **Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents** (switch on **Show expert fields**).
+
+1. Press **Add access**.
+2. Enter **E-mail address (the user name)** and **Password**.
+3. Press **Save**.
+4. Press **Test**. The box asks the register once and says what it answered.
+
+**Change** replaces the access. **Remove** deletes it. Without it the card says "not set: the box reads the register through LINDAS".
+
+## Keys for installed agents [#api-keys]
+
+**Settings** › **Advanced** › **Your own AI**, part **Keys for installed agents** (switch on **Show expert fields**), panel **API keys**: "Keys that installed agents need from the company. A key is attached only to the hosts the agent declared, by the box, and is never readable by the agent."
+
+1. Press **Add key** (or **Replace** for a stored key).
+2. Paste the key and press **Save**.
+
+**Remove** deletes the key: "Agents that need it refuse tasks until a new key is added."
+
+The agent's settings page shows the keys it needs under **Connections it uses**, with **Open Advanced**.
 
 ## Company mail
 
@@ -88,49 +139,38 @@ The company's mail domains are on **Settings** › **Your company**, part **Comp
 
 Each person connects their own mailboxes and calendars on **Connections** › **My connections**: see [Connections](/use/connections/), [Connect your company mailbox](/use/email/) and [Connect your calendars](/use/calendars/).
 
-## API keys
-
-The panel **API keys** shows one card for each key that an installed agent needs. "A key is attached only to the hosts the agent declared, by the box, and is never readable by the agent."
-
-1. Press **Add key** (or **Replace** for a stored key).
-2. Paste the key and press **Save**.
-
-**Remove**, then **Confirm remove**, deletes the key: "Agents that need it refuse tasks until a new key is added."
-
 ## What "ready" means
 
-On **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, each agent shows:
+On the agent's settings page, part **Its installs and subscription**, each install shows:
 
 - **Ready**: every connection the agent needs is stored.
 - **Needs ... from the admin** (for example "Needs GitHub from the admin"): a connection is missing. Press **Open Connections**.
 - **Needs new GitHub permissions from the admin**: see [above](#when-the-box-asks-for-new-github-permissions).
 
-The agent's card under **Team** shows what it needs in one line, with the button that fixes it.
-
-An agent that is not ready refuses every task before anything starts: "This agent is not ready yet. Your admin needs to connect ... under Settings > Advanced > Connections." Nothing is charged.
+An agent that is not ready refuses every task before anything starts: "This agent is not ready yet. Your admin needs to connect ... under Settings > Advanced > Connections." That place is now **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**. Nothing is charged.
 
 ## What you see afterwards
 
-- Status words: "connected", "App created, repositories not chosen yet", "failing (the host refused the last request)", "needed", "stored, no installed agent needs it".
 - **Last used** shows the last time an agent used the connection.
-- **Recent changes** lists who connected, replaced or removed what. "Never a secret."
-- The panel **Connections** at the top says how the secrets are protected on this computer.
-- After a failed attempt to connect GitHub, the card names the App the attempt may have left on GitHub, with a link to delete it. Delete it, then press **Connect GitHub** again.
+- **Settings** › **Advanced** › **Activity**, part **Recent changes**, lists who connected, replaced or removed what. Never a secret.
+- After **Disconnect**, the box shows **Delete the App on GitHub**. Press it and delete the App on GitHub.
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
 | **Connect GitHub** | Creates the box's GitHub App. | Agents that work on code. | Yes: **Disconnect**. |
-| **Connect another GitHub organisation** | Creates one more GitHub App, for another organization. | A product whose code is in another organization. | Yes: **Disconnect** in its block. |
-| **Advanced: use an existing GitHub App** | Uses an App made elsewhere. | Your IT asks for it. | Yes: **Disconnect**. |
-| **Add key** / **Replace** | Stores an API key. | An agent needs it. | Yes: **Remove**. |
+| **Connect another GitHub organisation** | Creates one more GitHub App, for another organization. | A product whose code is in another organization. | Yes: **Disconnect** on its card. |
+| **Use this GitHub App** | Uses an App made elsewhere: "Use an existing GitHub App instead of the Truchsess one." Under **Your own apps**, part **GitHub**. | Your IT asks for it. | Yes: **Disconnect**. |
+| **Add key** / **Replace** | Stores a key. | An agent needs it. | Yes: **Remove**. |
+| **Add access** | Stores the commercial register access. | You have the free access. | Yes: **Remove**. |
 | **Remove** | Deletes the key. | The key is no longer needed or was leaked. | Add a new key. |
 
 ## Related pages
 
 - [Connections (everyone)](/use/connections/)
 - [Connections setup](/setup/connections/)
+- [Your own apps](/settings/advanced/apps/)
 - [Set up a second product](/admin/second-product/)
 - [Company mail](/admin/company-mail/)
 - [Install and manage agents](/admin/packages/)

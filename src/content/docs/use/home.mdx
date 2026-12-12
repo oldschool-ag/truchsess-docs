@@ -4,15 +4,16 @@ description: What each part of Home shows for members and administrators, and ho
 ---
 import NotYet from '~/components/NotYet.astro';
 
-**Home** is the first page after you sign in. On a computer, the Truchsess logo at the left of the top bar opens **Home**, from every page. On a phone, **Home** is the first tab. It shows what waits for you, what your agents found for today, your agents and your recent results. Administrators also see the box. Home updates by itself within a few seconds: items appear and leave without a reload.
+**Home** is the first page after you sign in. On a computer, the Truchsess logo at the left of the top bar opens **Home**, from every page. On a phone, **Home** is the first tab. It shows what Truchsess found when it checked the box, what waits for you, and what your agents found for today. Home updates by itself within a few seconds: items appear and leave without a reload.
+
+Your agents, your recent results and what waits for others are on [Team](/use/team/). The administrator's overview of the box (safety copies, updates, AI costs, reaching the box from home) is on [Settings](/settings/).
 
 ## Who can do this
 
 | Part of Home | Members | Administrators |
 | --- | --- | --- |
-| Greeting, **Needs you**, **Today**, **Your agents**, **Recent results** | Yes, for their own items and agents | Yes |
-| **Waiting for others**, **Answers to your requests** | Yes | No (they decide instead) |
-| Update notes, **Set up your box**, **Box**, "Told you after" notices | No | Yes |
+| The greeting, the morning line, **Needs you**, **Today**, overdue follow-ups, the **Customers** card and the product cards, **Talk to Truchsess** | Yes, for their own items | Yes |
+| The box's warnings, update notes, **Set up your box** | No | Yes |
 | The number next to the Truchsess logo (on a phone, next to **Home**) | No: the greeting says it | Yes |
 
 You see only your own items and the company's items. An administrator never sees a member's own items, for example the drafts of the member's mail.
@@ -26,124 +27,113 @@ You see only your own items and the company's items. An administrator never sees
 
 From top to bottom:
 
-1. **The date and the greeting.** "Good morning", "Good afternoon" or "Good evening" with your first name, then how many things need you, for example "1 thing needs you." or "Nothing needs you."
-2. **One-line notices**, only when they apply, each with its button: the AI key of the box was refused (administrators: **Check the key again**, **Open AI provider settings**), a routine stopped after 3 failures (**Turn it on again**), or a mailbox must be connected again (**Connect again**).
-3. **Update notes** (administrators): "Last night's update did not start correctly.", "What is new in the ..." once after an update, with a few plain lines about what changed, or "An update is ready" with **Update now**. **Close** hides a note for good. See [Updates](/admin/updates/).
+1. The date and the greeting: "Good morning", "Good afternoon" or "Good evening" with your first name, then how many things need you, for example "1 thing needs you." or "Nothing needs you."
+2. The morning line: what Truchsess found when it last checked the box, for example "Truchsess checked the box at 07:30. All 6 agents work." See [The morning line](#the-morning-line).
+3. Warnings and notices, only when they apply, each with its button. See [Warnings and notices](#warnings-and-notices).
 4. **Set up your box** (administrators, only on an older box that has no AI yet). See [Set up your box](#set-up-your-box).
-5. **Needs you**, "Only a person can unblock these.": everything that waits for your decision or your answer. Decide right in the card. When nothing waits: "Nothing waits for you. Your agents tell you here when they need a decision."
-6. **Waiting for others** (members): your tasks that wait for an administrator, for example "Waiting for an administrator", with **Open** to see the task. There is nothing to click for you; the task goes on once it is decided.
-7. **Answers to your requests** (members): what the administrator answered to a request of the last seven days, for example "... allowed it. Try the task again." with **Open the task**.
-8. **Today**, "Meetings, tasks and mail your agents found for you.", in three groups: **Meetings**, **Tasks** and **Mail**. Each group says how many are open. When there is nothing: "Nothing for today."
-9. **Your agents**: one card per agent, with what it is doing now.
-10. **Recent results**, "The last finished tasks, and what agents did on their own." It shows once the box has finished its first task.
-11. **Box**, "Only administrators see this." (administrators): four tiles.
+5. **Needs you**, "Only a person can unblock these.": everything that waits for your decision or your answer. When nothing waits: "Nothing needs you. Your agents tell you here when they need a decision."
+6. **Today**, "Meetings, tasks and mail your agents found for you." When there is nothing: "Nothing for today."
+7. **Overdue**: follow-ups with your customers that are past their date. It shows only when there are some.
+8. The Customers card, and a card for each product you may use.
+9. **Talk to Truchsess**: opens your chat with Truchsess.
+
+### The morning line
+
+Truchsess checks the box every hour. The line says when, and what it found: "All 6 agents work." or, for a member, "Your 2 agents work." Beside it, **Ask Truchsess** opens the help window.
+
+When something is wrong, the line is red and says what, for example "Truchsess checked the box at 07:40: 1 needs you". An administrator gets the one button that fixes it, or **Let Truchsess fix it**. A member reads "Truchsess and your administrator know." and can press **Ask Truchsess**.
+
+### Warnings and notices
+
+One line each, at the top, with its button:
+
+- The AI key of the box was refused. Administrators get **Check the key again** and **Open AI provider settings**.
+- One of your routines stopped after 3 failures: **Turn it on again**.
+- One of your mailboxes must be connected again: **Connect again**.
+- An agent moved one of your customers to another stage, from your mail: **Undo**.
+- Administrators also see the box's own warnings, for example a safety copy that is too old, a task or routine nobody started that did not finish (**Open the task**), or a change to a product's rules (**Open** shows it, **Seen** takes the line away).
+- Administrators see update notes: "Last night's update did not start correctly.", or "What is new in the ..." once after an update. **Close** hides a note for good. See [Updates](/admin/updates/).
 
 ### Needs you
 
-Each card shows the agent, a tag, the title, one line and when it started ("Waiting since", "Ready since" or "Asked at"). The tags are **Approval**, **Check**, **Request**, **Question**, **Updates** and **Important**.
+Each item shows the agent with its face, a tag and one line. The tags include **Approval**, **Check**, **Request**, **Question**, **Plan**, **Meeting**, **Updates**, **Important** and **Problem**. Hold the pointer over an item to see since when it waits, for example "Waiting since" or "Asked at" with the time.
 
-Members see the questions agents ask them, the websites an agent wants to read for their own tasks, and the questions the box asks them. Administrators also see approvals, checks, members' requests, the box's update questions and a product owner's plans, for example "Alden's plan: Add a new language" with "4 steps, 3 agents, 2 questions." and **Open the plan** (see [A product owner's plan](/use/plans/)). An item leaves **Needs you** once it is decided. It has no **Hide**.
+Members see the questions agents ask them, the websites an agent wants to read for their own tasks, their own tasks that need something, and the questions the box asks them. Administrators also see approvals, checks, members' requests, the box's update questions and a product owner's plans (see [A product owner's plan](/use/plans/)). An item leaves **Needs you** once it is decided. It has no **Hide**.
 
-Since release 2026.10.25-3161da0, for administrators:
+A short question on its row: when an agent asks you something and gives choices, the choices are buttons right on the item. Press one: "Answer received: ..." shows, and the agent goes on. To read the whole conversation first, press the question itself: it opens the task in the agent's chat. A question without choices has **Answer in chat**. See [Answer an agent's question](#answer-an-agents-question).
+
+A task that needs something: when one of your tasks ended because it needs something, for example a connection, the item says "... needs something to go on" and "Your task: ...". Press **Open the task**: the task's card has the button that gives the agent what it needs. Or press **Dismiss** if you no longer need the task. Either way, the agent stops waiting for you on its card. See [When an agent needs something first](/use/agent-needs-something/).
+
+For administrators, since release 2026.10.25-3161da0:
 
 - **An update is ready**: one item with **Update now**. Home has no other **Update now**.
 - An agent's new version that asks for more waits here: **Allow** updates it, **Not now** keeps the old version.
-- While SSH for support is on, a line says until when support can reach your box, with **Switch off** ([For support](/settings/advanced/support/#ssh)).
+- While SSH for support is on, the first line on Home says until when, for example "Truchsess support can reach your box until 18:00.", with **Switch off**. SSH is off when your box arrives. Only an administrator switches it on, under **Settings** › **Advanced** › **For support**, when support asks. It switches itself off after 24 hours. While SSH is on, support can read everything on the box, including every person's private tasks. Switch it off as soon as support is done. See [For support](/settings/advanced/support/#ssh).
 
-Since release 2026.10.25-af84ac2, on Monday administrators see what the company memory learned that week ("This week the company learned" so many facts), with **Undo** for each.
-
-Home always loads: an item that cannot be shown reads "This item could not be shown", and everything else is there (since release 2026.10.24-94dbbf0).
+Home always loads: an item that cannot be shown reads "This item could not be shown", and everything else is there.
 
 ### Today
 
-- **Meetings** from your calendars, with the time: "From your calendar. Nothing prepared.", or the briefing an agent prepared, with a link to open it. **Join the meeting** opens an online meeting.
+**Today** is one list of short rows: your meetings with their time, your tasks with their date, your mail, and your follow-ups with customers. The first three rows show; **Show all** with the number shows the rest. Press a row to open it and see its details and buttons.
+
+- **Meetings** from your calendars: "From your calendar. Nothing prepared.", or the briefing an agent prepared, with a link to open it. **Join the meeting** opens an online meeting.
 - **Tasks** an agent found for you. A tag says "Due today" or "Overdue ... days". Each task has **Done** and **Hide**.
 - **Mail**: drafts the agents wrote (tag **Drafts**, link **Open Drafts**), follow-ups (tag **Follow-up**, link **Open draft**) and warnings about suspicious mail (tag **Warning**, red): "Do not open the link. Delete it in your mailbox." Each mail item has **Hide**. With several mailboxes, an item shows the address the mail came to. Agents only read mail and write drafts; they never send. See [Connect your company mailbox](/use/email/).
+- On your own items from an agent, **Teach the agent** lets you write how the agent should work next time. See [What Truchsess has learned](/use/what-truchsess-learned/).
 
-A drafts item leaves Home by itself after a day; warnings and reports after a week. On a phone each group shows three items, then **Show ... more**.
+### Overdue
 
-### Your agents
+The heading **Overdue** has two groups: **Yours** and **Waiting for them**. Each line names the company and what is due, the due date and how many days it is late. Its buttons: **Done**, **New date** (choose a date, then **Save**) and **Open** (the company in **Customers**). When there are more, **Show all** opens the full list in **Customers**.
 
-Beside the heading: how many agents are active (administrators: also the cost this month) and **See all agents**. **Truchsess**, the agent included in the box, comes first, with his own face and **Ask Truchsess**. Up to eight cards follow; with more agents, **See all ... agents** opens **Team**.
+### The Customers card and the product cards
 
-Each card shows the agent's picture or first letter, its name (click it to open the agent's chat), what it does for the company, and one grey line with the AI it works on, for example "AI: the box's level (Standard: Kimi K2.6)". The **...** menu has **Details** (the full description) and **Settings**. Under the name, a tag says what the agent is doing:
+**Customers** shows who leads it (for example "led by Penn"), how many companies you have and your last contact. Press it to open your chat with Penn. A number on the card counts what of its agents waits for you in **Needs you**.
 
-| Tag | What it means | The button |
-| --- | --- | --- |
-| **Idle** | Ready for work. | None. |
-| "Working on: ..." | Your task it is doing now. | None. |
-| **Waiting for you** | Something of it is in **Needs you**. | **Open** jumps to that item. |
-| "Paused: budget used up" | The AI budget of this month is used up. | Administrators: **Open Plan and costs**. Members: **Ask your administrator**. |
-| "Problem: ..." (red) | One of your own tasks with this agent did not finish, or a connection it needs is missing. The tag says why in a few words, for example "Problem: the AI service could not be reached" or "Problem: its AI is not available: the ChatGPT plan is signed out" (administrators get **Open AI settings**). | **Open the task** and **Ask Truchsess why** when the last task failed; **Open Connections** when a connection is the reason. |
-| "Needs something to go on" | Its last task needs something first. | **Open the task**. See [When an agent needs something first](/use/agent-needs-something/). |
-
-A card shows only your own work with the agent: the tasks you started, your routines, and the work they handed to other agents. This holds for administrators too. A colleague's task never shows on your card, and an agent you have not used yet shows no tag at all.
-
-Under the tag, a card says when the agent last finished a task for you, for example "Last task finished 13 Oct: ...". It never shows the agent's own reply: open the task or **Recent results** for that. Administrators also see the cost line: "This month" with the amount, or "No cost recorded".
-
-When you have no agent yet, Home shows **Get your first agent** with **Open Store** (administrators) or **Open Agents** (members).
-
-On a phone, the agents are a row of faces with a short tag, then one line for each agent with a problem or a pause.
-
-### Recent results
-
-One row per result: the title (for example "Report ready: ..." or "Could not finish: ..."), the agent, the kind (**Report**, **Could not finish** or **Cancelled**) and the time. Click a row to open it. **Download** saves the report as a PDF.
-
-Administrators also see what agents did on their own, each with the tag **Told you after**, and **Mark as seen**. See [Approvals and checks](/use/approvals-and-checks/#read-notices).
-
-### Box (administrators)
-
-Four tiles, each a link to its place:
-
-| Tile | What it shows | It opens |
-| --- | --- | --- |
-| **Last safety copy** | When the last safety copy was made. "Too old" after 7 days, or "No safety copy yet". | **Settings** › **Updates and safety copies** |
-| **Update** | "Up to date" or "A new version is available". | **Settings** › **Updates and safety copies** |
-| **AI costs this month** | The amount used of the budget, with a bar. | **Settings** › **The AI and costs** |
-| **Reach your box from home** | "On", "Off", "Connecting" or "Problem". | **Settings** › **People and access** |
-
-**Open Settings** beside the heading opens **Settings**.
+Each product you may use has its own card with its lead ("led by ..."), the agents of its team and how many of their items wait for you. When there are product cards, each card also says how its lead is doing: **Working**, **Ready**, **Waiting for you**, **Problem** or **Paused**.
 
 ## Steps
 
 ### Decide what needs you
 
-1. Open **Home** and find the card in **Needs you**.
-2. Read the title and the line. Press **Read the report** first if the card shows it.
+1. Open **Home** and find the item in **Needs you**.
+2. Read the title and the line. Press **Read the report** first if the item shows it.
 3. Press the button for your decision:
 
-| The card | Your buttons |
+| The item | Your buttons |
 | --- | --- |
-| **Approval** | **Approve** or **Refuse**. **Open in chat** shows the whole task first. When the action needs a written reason, **Decide** opens the task in **Chat**. |
-| **Approval** with website changes | **Review ... changes** shows a tick box per change. Untick what you do not want, then press **Approve ... changes**. **Back** closes the list. |
-| An agent wants to read a website | **Allow** or **Refuse**. |
-| **Check** (a result to check) | **Accept**, or **Send back** (it opens the task in **Chat**). |
-| **Question** | **Answer in chat**. See [Answer an agent's question](#answer-an-agents-question). |
-| **Request** from a member | **Allow**, **Allow for** the agent, or **Accept**; **Not now** tells the member. For a paused agent: **Open Plan and costs** or **Not now**. |
+| **Approval** | **Open in chat** opens the task's card in its chat, with everything your yes approves. Decide there. When the action needs a written reason, **Decide** opens the task in its chat. |
+| **Approval** with website changes | **Review 1 change** (or **Review ... changes**) opens the task's card in its chat. |
+| An agent wants to read a website | **Allow** or **Refuse**, here on Home. Every website is listed on the item. This is the only approval Home decides in place. |
+| **Check** (a result to check) | **Accept**, or **Send back** (it opens the task in its chat). |
+| **Question** | A choice on the row, or **Answer in chat**. See [Answer an agent's question](#answer-an-agents-question). |
+| "... needs something to go on" | **Open the task** or **Dismiss**. |
+| **Meeting**: "... ended" | **Tell Penn how it went** opens your chat with Penn, ready for your words. **Not now** hides it. |
+| **Request** from a member | **Allow** or **Accept**; **Not now** tells the member. For a paused agent: **Open The AI and costs** or **Not now**. |
 | "... wants to hand work to ... Add ... to your agents?" | **Add** the agent, or **Put aside**. |
 | Something Truchsess proposes to remember about you | **Keep** or **Delete**. **Open What Truchsess has learned** shows everything it remembers. |
-| **Updates** | "Install updates automatically at night? Recommended.": **Yes, install them at night** or **No, I update myself**. "... agent updates are ready": **Open Agents**. "The new version of ... asks for more": **Review the update**. |
+| **Updates** | "Install updates automatically at night? Recommended.": **Yes, install them at night** or **No, I update myself**. "... agent updates are ready": **Updates and safety copies**. |
 | **Important** (an update that waited 14 days) | **Update now** or **Not now**. |
 | An agent cannot work yet | The one button that fixes it, and **Open the agent**. See [When an agent needs something first](/use/agent-needs-something/). |
 
-What each decision does, and how to decide in **Chat** instead, is on [Approvals and checks](/use/approvals-and-checks/). Updates are on [Updates](/admin/updates/).
+What each decision does, and how to decide in the task's chat instead, is on [Approvals and checks](/use/approvals-and-checks/). Updates are on [Updates](/admin/updates/).
 
 ### Answer an agent's question
 
 Sometimes an agent needs your decision before it can go on, for example which supplier to contact first. It asks you one short question. Only you see the question and your answer; others, the administrator included, see only that the task waits for your answer.
 
-1. On **Home**, in **Needs you**, find the card with the tag **Question**: "... asks: ...". The agent's card says **Waiting for you**.
-2. Press **Answer in chat**. The agent's chat opens at the task, with the question quoted.
-3. If the agent gave choices, press one. Otherwise type your answer in the message box and press **Send**. While the agent waits, the line above the message box says "Send answers ...'s question."
-4. To give the agent new work instead, press **Start a new task instead**.
+1. On **Home**, in **Needs you**, find the item with the tag **Question**: "... asks: ...".
+2. If the item shows choices, press one. "Answer received: ..." shows, and the question leaves Home.
+3. Otherwise, or to read more first, press the question or **Answer in chat**. The agent's chat opens at the task, with the question quoted.
+4. In the chat, press a choice, or type your answer in the message box and press **Send**. While the agent waits, the line above the message box says "Send answers ...'s question."
+5. To give the agent new work instead, press **Start a new task instead**.
 
-The task goes on with your answer in the same place in the chat, and the question leaves Home.
+The task goes on with your answer in the same place in the chat.
 
 An agent never asks you for a password, a key or a code. If it needs access to a service, it says which connection your administrator should set up.
 
 ### Mark a task done or hide an item
 
-1. In **Today**, find the item.
+1. In **Today**, press the row to open it.
 2. Press **Done** when you did the task, or **Hide** when you do not need it. A green line says "Done: ..." or "Hidden: ...".
 3. Changed your mind? Press **Undo** on the green line. The item comes back.
 
@@ -151,11 +141,11 @@ Tasks have **Done** and **Hide**; mail items have **Hide**; meetings have neithe
 
 ### Open a draft or a mail
 
-1. In **Today**, group **Mail**, find the item.
+1. In **Today**, press the mail row to open it.
 2. Press **Open Drafts** (a drafts item) or **Open draft** (a follow-up). Your webmail opens in a new tab, at your Drafts folder.
 3. Read the draft and send it yourself from your mailbox, or delete it.
 
-For a warning, press **Why ... thinks so** to read the agent's reason in the card. Do not open the link in that mail; delete the mail in your mailbox.
+For a warning, press **Why ... thinks so** to read the agent's reason in the item. Do not open the link in that mail; delete the mail in your mailbox.
 
 Links that leave the box (your webmail, a pull request, an online meeting) open in a new tab.
 
@@ -177,28 +167,22 @@ On the remote address you work as a member until you enter the box password once
 
 This works only when **Allow Settings on the remote address** is on. See [Remote access](/admin/remote-access/).
 
-### Ask your administrator when an agent is paused (members)
-
-1. On the agent's card ("Paused: budget used up"), press **Ask your administrator**.
-2. The card shows when you asked, for example "Asked ... at 09:12", and the ask waits under **Waiting for others**.
-
-You can ask once a day per agent. If the administrator keeps the budget, the card says "... kept the budget as it is".
-
 ### Set up your box
 
-On a box set up with an older version that has no AI yet, Home shows **Set up your box** to administrators, with "... of 7 steps done". The steps are **AI ready**, **Recovery sheet saved**, **First safety copy made**, **First agent installed**, **Reach your box from home**, **Members added** and **Members signed in**.
+On a box set up with an older version that has no AI yet, Home shows **Set up your box** to administrators, with how many steps are left, for example "3 of 7 to do". The greeting says "Let's set up your box." while a step is open and nothing else needs you.
 
-1. Read the open steps at the top. Each says why it matters.
-2. Press the step's button, for example **Open Safety copies**, and do the step there.
-3. If you only work in the office, press **Not needed** on **Reach your box from home**.
+The steps are **The AI is ready**, **Recovery sheet saved**, **First safety copy made**, **First agent added**, **Your mailbox connected**, **Reach the box from home** and **People added**. Each step has the tag **Done**, **To do** or **Not needed**.
 
-Done steps fold into one line, for example "6 steps done": **Show** lists them, **Hide** folds them again. **Members signed in** says "Waiting for your team" while members have not signed in yet. When every step is done, the section disappears. A new box gets the guided first setup instead (see [First run and activation](/setup/first-run/)).
+1. Read an open step. It says why it matters.
+2. Press the step's button, for example **Open Updates and safety copies**, and do the step there.
+3. If you only work in the office, press **Not needed** on **Reach the box from home**.
+
+When every step is done, the section disappears. A new box gets the guided first setup instead (see [First run and activation](/setup/first-run/)).
 
 ## What you see afterwards
 
-- A decision shows a green line in **Needs you**, for example "Accepted. The report is in Recent results." The item leaves, and the greeting and the number next to **Home** go down by one.
+- A decision shows a green line in **Needs you**, for example "Accepted. The report is in Recent results." The item leaves, and the greeting and the number next to **Home** go down by one. **Recent results** is on [Team](/use/team/#recent-results).
 - **Done** and **Hide** show a green line with **Undo**. The item leaves **Today**.
-- After your answer to a question, the agent's card shows "Working on: ..." again.
 - After 7 days without your answer, the agent stops waiting: the task shows "Stopped: no answer". You can give the task again at any time.
 
 ## If it does not work
@@ -207,13 +191,12 @@ Done steps fold into one line, for example "6 steps done": **Show** lists them, 
 | --- | --- |
 | "Could not load your Home: ..." | Reload the page. If it stays, see [Report a problem](/use/report-a-problem/). |
 | "Could not load this. The box's run service did not answer; try again in a minute." | Wait a minute. The other parts of Home still work. |
-| "Could not load your mail items. The box cannot reach your mailbox." | Press **Open Connections** and connect your mailbox again. |
-| "Could not load your agents." | Press **Open Agents**. |
+| "Could not load your mail items. The box cannot reach your mailbox." | Open **Connections** and connect your mailbox again. |
 | "Your administrator has not set the webmail address for ... yet." instead of **Open Drafts** | Ask your administrator to enter the Drafts folder address (see [Company mail](/admin/company-mail/)). Until then, open your Drafts in your mail app. |
 | "... · private" and "Open it in your own mail app." | The mail is in your private mailbox. Open it in your own mail app. |
-| A card says "Problem: ..." | Press the card's button: **Open the task**, **Ask Truchsess why** or **Open Connections**. |
-| A routine failed, or a task nobody started. | It is on no card. Administrators find it in the run history: **Settings** › **Advanced** › **Activity and audit trail**, filter **Failed or cancelled** or **Routines**. See [Follow a run](/use/follow-a-run/#in-the-run-history-administrators). |
+| A routine failed, or a task nobody started. | Administrators see a line at the top of Home with **Open the task**. The run history is in **Settings** › **Advanced** › **Activity and audit trail**, filter **Failed or cancelled** or **Routines**. See [Follow a run](/use/follow-a-run/#in-the-run-history-administrators). |
 | You cannot find **Hide** on a **Needs you** item | Decide it: it leaves Home once decided. |
+| You look for your agents or your recent results | They are on **Team**. See [Team](/use/team/). |
 
 ## Your choices
 
@@ -221,18 +204,20 @@ Done steps fold into one line, for example "6 steps done": **Show** lists them, 
 | --- | --- | --- | --- |
 | **Done** | Marks a task as done. | You did it. | Yes: **Undo** on the green line. |
 | **Hide** | Removes an item from your Home. | You do not need it. | Yes: **Undo** on the green line. |
+| A choice on a question's row | Answers the agent's question. | The choices fit. | No: the task goes on with your answer. |
 | **Answer in chat** | Opens the task to answer the agent's question. | An agent asks you something. | No: the task goes on with your answer. |
+| **Dismiss** | Takes a task that needs something off **Needs you**. | You no longer need the task. | No. Give the agent the task again. |
 | **Start a new task instead** | **Send** starts new work; the question still waits. | You want something else from the agent. | Yes: answer the question later on **Home**. |
 | **Yes, share the closing lines of my last 5 sent mails** | Lets an administrator's task read your signature lines. | The company builds one signature. | Yes: **Connections** › **My connections**. |
 | **No, keep my mail private** | Nobody's task reads your sent mail for the signature. | You prefer not to share. | Yes: **Connections** › **My connections**. |
-| **Ask your administrator** | Asks for more budget for a paused agent. | A member's agent is paused. | Not needed. |
 
 <NotYet>
-A decision on **Home** (Approve, Refuse, Allow, Accept, Not now) cannot be undone: the green line has no **Undo**. If you decided wrongly, give the agent a new task in **Chat**; an administrator can change the agent's rules on its card or under **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
+A decision on **Home** (Allow, Refuse, Accept, Not now) cannot be undone: the green line has no **Undo**. If you decided wrongly, give the agent a new task in its chat; an administrator can change the agent's rules on its settings page or under **Settings** › **Advanced** › **Agent rules**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
 </NotYet>
 
 ## Related pages
 
+- [Team](/use/team/)
 - [Your first day as a member](/start/member/)
 - [Approvals and checks](/use/approvals-and-checks/)
 - [When an agent needs something first](/use/agent-needs-something/)
