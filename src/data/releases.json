@@ -1497,7 +1497,7 @@
         },
         {
           "title": "A GitHub organization belongs to products",
-          "text": "Settings > Advanced > Your own apps > GitHub says which products may use each organization (\"Used by: LoreLuna\"), and only an administrator changes it."
+          "text": "Settings > Advanced > Your own apps > GitHub says which products may use each organization (\"Used by: Example product\"), and only an administrator changes it."
         },
         {
           "title": "Refused before GitHub",
@@ -1557,7 +1557,7 @@
         },
         {
           "title": "New contacts on the card",
-          "text": "A person you name, like Samuel Krähenbühl, is offered as a new contact at the customer."
+          "text": "A person you name, like Anna Meier, is offered as a new contact at the customer."
         },
         {
           "title": "How you were in touch",
@@ -1565,7 +1565,7 @@
         },
         {
           "title": "A question that knows the name",
-          "text": "\"Which company is Samuel Krähenbühl with?\" instead of \"Who was this with?\"."
+          "text": "\"Which company is Anna Meier with?\" instead of \"Who was this with?\"."
         },
         {
           "title": "Change before Do all",
@@ -1600,7 +1600,7 @@
         },
         {
           "title": "Change a customer's name",
-          "text": "Rename on the customer's page fixes a typo like \"Ardo Mecial\", with Undo."
+          "text": "Rename on the customer's page fixes a typo like \"Exmple AG\", with Undo."
         },
         {
           "title": "Delete a wrong customer",
