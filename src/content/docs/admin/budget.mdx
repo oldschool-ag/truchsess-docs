@@ -6,24 +6,24 @@ import NotYet from '~/components/NotYet.astro';
 
 ## Who can do this
 
-- The administrator sets the monthly limit on **Settings** › **The AI and costs**. The details are on **Settings** › **Advanced** › **AI**, panel **Costs in detail**. Advanced is the link **Advanced (for experts)** at the bottom of **Settings**.
-- Members see the budget banner above the chat. When the budget is used up, **Home** shows their agent as paused, with **Ask your administrator**. The administrator answers on **Home** › **Needs you**: **Open Plan and costs** or **Not now**.
+- The administrator sets the monthly limit on **Settings** › **The AI and costs**. The details are on **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**. Advanced is the link **Advanced (for experts)** at the bottom of **Settings**.
+- Members see the budget banner above the chat. When the budget is used up, **Team** shows their agent as "Paused: budget used up", with **Ask your administrator**. The administrator answers on **Home** › **Needs you**: **Open The AI and costs** or **Not now**.
 
 ## What you need
 
 Know your billing mode (see [AI providers](/setup/ai-providers/#your-choices)):
 
 - **Managed by Old School**: the budget is enforced. The vendor's metered key has its own limit.
-- **Own key**: nothing is enforced. The numbers are the box's own estimate.
+- **Own key**: the limit is enforced at the box's own estimate. The AI company bills you directly. The box does not meter **PHOENIQS (Switzerland)**, so the limit does not stop it.
 - The managed AI with a starter credit: a box switched to the managed AI with an activation code. See [The starter credit](#the-starter-credit).
 
 ## Steps
 
 ### Read the costs
 
-**Settings** › **The AI and costs** shows **AI cost this month** as a number and a bar, the **Monthly limit**, and the AI in one line. For the details:
+**Settings** › **The AI and costs** shows the month with the amount and a bar, one row per agent, and the **Monthly limit** (see [The AI and costs](/settings/ai/#month)). For the details:
 
-1. Open **Settings** › **Advanced** › **AI**, panel **Costs in detail**. The badge shows the state: "within budget", "warning", "paused: budget exhausted", "no limit" or "unknown".
+1. Open **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**. The badge shows the state: "within budget", "warning", "paused: budget exhausted", "no limit" or "unknown".
 2. Press **Refresh usage** to read the newest numbers. With **Managed by Old School**, the box also refreshes by itself every 15 minutes.
 
 | Field | Meaning |
@@ -46,7 +46,7 @@ The monthly limit:
 
 The other levels (for experts):
 
-1. Open **Settings** › **Advanced** › **AI**, panel **Costs in detail**.
+1. Open **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**.
 2. Under **Edit the budget**, change **Warn at (percent)**, **Stop new runs at (percent)**, **Period starts on day** or **Billing rate**.
 3. Press **Save budget**.
 
@@ -54,7 +54,7 @@ With **Managed by Old School** you can raise the limit only up to the metered ke
 
 ### Request a top-up
 
-1. In **Settings** › **Advanced** › **AI**, panel **Costs in detail**, under **Top-up requests**, enter the **Top-up amount** and a **Note (optional)**.
+1. In **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**, under **Top-up requests**, enter the **Top-up amount** and a **Note (optional)**.
 2. Press **Request top-up**. "Creates a signed request Old School reads."
 3. The box signs the request. The column **Signed** says whether it did. If the box cannot sign it, the column shows "no (own key)", and the request is made all the same.
 4. Press **Download** on the request (the progress shows under the link) and send the file to the vendor.
@@ -71,9 +71,9 @@ A box that is switched to the managed AI with an activation code (see [AI provid
 - There is no monthly reset. **Remaining** shows the date of the activation and "no monthly reset". **Projected** shows nothing: "a starter credit has no period".
 - At 80 percent, everyone sees a yellow banner: "AI starter credit: ... percent is used ... New runs stop at ... percent. Request a top-up, or use your own AI key."
 - At 100 percent, everyone sees a red banner: "The AI starter credit is used up. New runs are paused. Request a top-up, or use your own AI key." The administrator sees two buttons in the banner: **Request top-up** and **Use my own AI key**.
-- **Request top-up** opens **Settings** › **Advanced** › **AI** at **Top-up amount**. When the vendor raised the key's limit, runs go on and the open request closes as fulfilled.
+- **Request top-up** opens **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**, at **Top-up amount**. When the vendor raised the key's limit, runs go on and the open request closes as fulfilled.
 - **Use my own AI key** opens **The AI for your box**. A key you save there ends the starter credit.
-- **Save** on **Plan and costs** and **Save budget** are refused while the box runs on the starter credit: "The starter credit has no monthly limit to change. When it is used up, request a top-up or use your own AI key."
+- **Save** on **The AI and costs** and **Save budget** are refused while the box runs on the starter credit: "The starter credit has no monthly limit to change. When it is used up, request a top-up or use your own AI key."
 
 ### When the provider refuses the key
 
@@ -96,7 +96,7 @@ The box checks the key again by itself, and the line says when. The administrato
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Save** (Plan and costs) | Sets the monthly limit. | Monthly planning. | Yes. |
+| **Save** (The AI and costs) | Sets the monthly limit. | Monthly planning. | Yes. |
 | **Save budget** (Costs in detail) | Sets the warn and stop levels, the start day and the billing rate. | Rarely; the box sets good levels. | Yes. |
 | **Request top-up** | Creates a signed request for more budget. | The budget will not last the period. | Yes: **Cancel** while it is open. |
 | **Refresh usage** | Reads the newest numbers. | Before a decision. | n/a |

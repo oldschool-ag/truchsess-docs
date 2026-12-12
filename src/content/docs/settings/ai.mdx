@@ -1,40 +1,46 @@
 ---
 title: The AI and costs
-description: "Help for Settings > The AI and costs: which AI your agents use, this month's cost per agent, the monthly limit, what happened this month, more credit, and your own AI key."
+description: "Help for Settings > The AI and costs: which AI your agents use, this month's cost per agent, the monthly limit, what happened this month, more credit, and web search."
 ---
+import NotYet from '~/components/NotYet.astro';
 
 **Settings** › **The AI and costs**: "Which AI your agents use, and what it costs this month."
 
-**When you need it:** to see this month's cost, to raise or lower the limit, after the box says the limit is reached, to ask for more credit, or to use your own AI key.
+**When you need it:** to see this month's cost, to raise or lower the limit, after the box says the limit is reached, to ask for more credit, to go back to the AI that came with the box, or to switch on web search.
 
 **Who sees it:** administrators only.
 
-This page, as described here, came with release 2026.10.25-af84ac2.
+This page, as described here, came with release 2026.10.25-af84ac2. Your own AI key is entered under **Settings** › **Advanced** › **Your own AI** (see [Own AI key](/settings/advanced/ai/#own-key)).
 
 ## Your AI [#your-ai]
 
-**What it is for:** which AI your agents use now, marked **In use**.
+**What it is for:** which AI your agents use now, marked **In use**, and what that AI company keeps.
 
-- **The AI that came with your box:** "It never keeps your data and never trains on it. The box picks the right model for each task."
-- **Your own key**, with the AI company's name.
-- While your ChatGPT plan is signed in, one line names its models: "An agent can run on it with" those models: "choose it in the agent's settings." See [Choose an agent's AI](/admin/agent-ai/).
+- **The AI that came with your box:** "It never keeps your data and never trains on it. The box picks the right model for each task." If your data rule allows more, the line says instead: "The box picks the right model for each task. The AI company may keep your data: the box's data rule allows it (Settings > Advanced)."
+- **Your own key**, with the AI company's name, for example "Your own key · OpenAI (ChatGPT)", and what it keeps, for example "OpenAI keeps what your agents send for up to 30 days, then deletes it. It never trains on it." Then when you said yes to its data question.
+- While your ChatGPT plan is signed in, one line names its models: "Your ChatGPT plan is signed in. An agent can run on it with" those models: "choose it in the agent's settings." See [Choose an agent's AI](/admin/agent-ai/).
+- Which agents' AI reads pictures: one row per agent with its model and "Reads pictures: yes", "no" or "not known yet". A picture goes to an agent's AI only when it reads pictures.
+- A line about the AI key, when something is wrong with it. For example "The AI key no longer opens on this computer (its security chip changed). Enter the AI key again under Settings > Advanced > AI." See [Where the key is kept](/settings/advanced/ai/#own-key).
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **Use your own AI key** | Uses your own key at an AI company instead of the AI that came with the box. | Choose **Which AI company?**, paste the key, and press **Test and use this key**. Before the box uses it, it asks once what that AI company keeps and whether it trains on your data (the one data question). **Cancel** changes nothing. |
-| **Use the AI that came with the box again** | Shown while you use your own key. | The box asks first: "Your agents use the AI that came with the box from their next task." **Yes, switch back** does it. |
+| **Use the AI that came with the box again** | Shown while you use your own key. | The box asks first: "Your agents use the AI that came with the box from their next task." **Yes, switch back** does it, without a code, while the box still has its copy of that AI; otherwise it answers "The box has no copy of the AI that came with it. Connect to the store again under Updates and safety copies; the store then delivers it again." Switching back also sets your data rule to "never kept, never trained on". **Cancel** changes nothing. |
 
-With your own key, every amount on this page is marked **estimated**: your AI company bills you directly, and "your limit still stops your agents at this estimate."
+Which company sees what: [Where your data goes](/setup/ai-providers/#where-your-data-goes).
 
 ## This month [#month]
 
-**What it is for:** what the AI cost this month, per agent, against the one monthly limit.
+**What it is for:** what the AI cost this month, per agent, against the one monthly limit. The heading is the month's name, for example "December", or **Starter credit** while the box runs on the starter credit that came with it.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| Amount and bar | What was used of the limit this month, and when it "starts again from zero". | Nothing changes. |
-| One row per agent | Each agent that had costs this month, the most expensive first: its name, what it does and its cost. **Truchsess** is the answers in **Ask Truchsess**; **Chat** is "Questions you and your team asked". | An agent's row also says how many of its runs your ChatGPT plan carried. Those runs cost nothing on the box's budget. |
+| Amount and bar | What was used of the limit, for example "CHF 41.50 of CHF 500", and when it "Starts again from zero", with the pace, for example "At this pace, about CHF 320 by then." | Nothing changes. |
+| One row per agent | Each agent that had costs this month, the most expensive first: its name, what it does and its cost. **Truchsess** is "Answers in Ask Truchsess"; **Chat** is "Questions you and your team asked". | A row also says how many of its runs your ChatGPT plan carried, and its second opinions. Runs on the plan cost "nothing on this budget". |
 | **Agents you pay for** | Shown while you pay for extra copies of an agent: one line per copy, then the total. | Nothing changes. |
+
+With your own key, every amount is marked **estimated**: "... bills you directly. Your limit still stops your agents at this estimate." The box does not meter **PHOENIQS (Switzerland)**, so the limit does not stop it.
+
+Each call to the AI asks for an answer of at most 16,000 tokens (32,000 on the Frontier lane, for long work). So the AI company does not hold back credit for answers nobody needs.
 
 ## Monthly limit [#limit]
 
@@ -42,24 +48,49 @@ With your own key, every amount on this page is marked **estimated**: your AI co
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **Monthly limit** | The new limit, in your currency. | **Save** saves it. When the limit is reached, the page says "Your agents stopped" and when they start again; raising the limit starts them again at once. |
+| **Monthly limit** | The new limit, in your currency, a whole amount. | **Save**: "The monthly limit is now CHF 600." |
 
-More: [Budget](/admin/budget/).
+**When the limit is reached**, the page says so at the top of **This month**, for example "Your agents stopped today at 14:10: the limit of CHF 500 is reached. They start again on 1 January, or now if you raise the limit or get more credit." Then:
+
+- No new task starts. A task that already runs finishes its current step.
+- On **Team**, each agent's card shows "Paused: budget used up". Administrators get **Open The AI and costs** on the card; a member gets **Ask your administrator**. The member's ask reaches **Home** › **Needs you**, with **Open The AI and costs** and **Not now** ("The member is told that you kept the budget as it is.").
+- Raise the limit and press **Save**: "Your agents work again." Or ask for more credit below.
+
+The warning and stop levels, the start day of the period and the billing rate are under [Costs in detail](/settings/advanced/ai/#costs). More: [Budget](/admin/budget/).
 
 ## What happened [#events]
 
-**What it is for:** this month's warnings and stops, newest first: "Most of the limit is used.", "Limit reached. Agents stopped.", "The AI key was refused. Agents stopped.", "The AI key works again.", "More credit added." Without any: "No warnings and no stops this month."
+**What it is for:** this month's warnings and stops, newest first, for example "80% of the limit used. You got a notice on Home.", "Limit reached. Agents stopped.", "The AI key has no credit left. Agents stopped.", "The AI key was refused. Agents stopped.", "The AI key works again.", "More credit added." Without any: "No warnings and no stops this month."
 
 ## More credit [#credit]
 
-**What it is for:** "Credit for the AI that came with the box comes from Truchsess. Ask here; the answer shows on Home."
+**What it is for:** "Credit for the AI that came with the box comes from Truchsess. Ask here; the answer shows on Home." With your own key: "More credit is only for the AI that came with the box."
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **Ask for more credit** | Asks Truchsess for more credit: **How much?** and a **Note for Truchsess (optional)**. | **Send the request**. The request shows here with its state, for example "Waiting for Truchsess". "You pay only when they add the credit." |
+| **Ask for more credit** | Asks for more credit: **How much?** (CHF 100, 300 or 500) and a **Note for Truchsess (optional)**. "You pay only when they add the credit." | **Send the request**. The request shows here, for example "CHF 300 · asked today", with its state: "Waiting for Truchsess", then "Added". **Cancel request** withdraws an open one; **Download receipt** saves the receipt of one that was added. |
+
+When the limit is reached, **Ask for more credit** is the main button of the page.
+
+## Web search [#web-search]
+
+**What it is for:** letting agents search the web. "Search queries go to Brave Search, which keeps them up to 90 days for billing and abuse checks." Off by default. "Reading websites a person names stays available."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Allow web search on this box** | Switches web search on or off for the box. | Switching it on is your yes to the line about Brave Search. |
+| **Brave Search API key** | The key of your Brave Search account. "Type the key here, never in a chat. The agent never receives it." | **Save search key**. The line then says "Search key stored." In the office only. |
+
+Then allow it for each agent on its own settings page: "Search the web and read the pages it finds (read only)". Estimated cost: USD 0.005 per search. Web search is separate from the data rule for the AI.
+
+<NotYet>
+Buying an AI top-up yourself on this page, one that stays until it is used, is not switched on in this release. Use **Ask for more credit** instead. You cannot set a budget per agent or per member: the rows of **This month** show who uses what.
+</NotYet>
 
 ## Related pages
 
-- [AI key, data and costs](/settings/advanced/costs/)
+- [Your own AI](/settings/advanced/ai/)
+- [Where your data goes](/setup/ai-providers/#where-your-data-goes)
+- [Budget](/admin/budget/)
 - [AI providers and lanes](/admin/ai-providers-and-lanes/)
 - [Settings](/settings/)
