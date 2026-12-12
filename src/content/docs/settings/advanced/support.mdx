@@ -9,6 +9,8 @@ description: "Help for Settings > Advanced > For support: the box's tests, remot
 
 **Who sees it:** administrators only. SSH and its keys are changed in the office only: "For safety, SSH access can only be changed in the office."
 
+**SSH is off when your box arrives.** Only an administrator switches it on, here, when support asks. While it is on, support works on the box itself and can read everything on the box, private tasks included. See [Privacy and security](/start/privacy-and-security/#support-access-over-ssh).
+
 This topic came with release 2026.10.25-3161da0, and so did the rows with the last run, the gateway test's question, **Full output**, and SSH switching itself off after 24 hours.
 
 ## Tests [#tests]
@@ -24,11 +26,11 @@ This topic came with release 2026.10.25-3161da0, and so did the rows with the la
 
 ## Remote access for support (SSH) [#ssh]
 
-**What it is for:** lets Truchsess support reach the box's system directly, with a key, on a call you started. "Add a key only when Truchsess support asks you, on a call you started."
+**What it is for:** lets Truchsess support reach the box's system directly, with a key, on a call you started. It is off when your box arrives and stays off until an administrator switches it on. "Add a key only when Truchsess support asks you, on a call you started."
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **SSH** (switch) | Switches support access on or off. | Changes at once, without a question. Off: "It switches itself off 24 hours after you switch it on." On: "On until" a time, today or tomorrow. After 24 hours the box switches it off by itself and records that. While it is on, Home says "Truchsess support can reach your box until" that time, with **Switch off**. |
+| **SSH** (switch) | Switches support access on or off. Off when your box arrives. | Changes at once, without a question. Off: "Off. It switches itself off 24 hours after you switch it on." On: "On until 18:00 today. It switches itself off after 24 hours." (with the time). After 24 hours the box switches it off by itself and records that. While it is on, Home shows administrators "Truchsess support can reach your box until 18:00." with **Switch off**, and support can read everything on the box, private tasks included. Switch it off when the call ends. |
 | **Public key** or **Or take it from GitHub** | The key support gives you, or a GitHub user name whose keys the box fetches. | **Add key** adds it. At most 20 keys. |
 | **Remove** on a key | Removes one key. | The box asks first: "SSH sessions using it stop working." **Yes, remove** removes it. |
 
@@ -47,3 +49,4 @@ Without a key, "the box is reachable on its console only."
 - [Updates and safety copies](/settings/updates/)
 - [Report a problem](/use/report-a-problem/)
 - [Advanced](/settings/advanced/)
+- [Privacy and security](/start/privacy-and-security/)

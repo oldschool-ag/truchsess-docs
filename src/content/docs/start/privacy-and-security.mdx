@@ -1,0 +1,222 @@
+---
+title: Privacy and security
+description: Where your data lives and what leaves the box, private tasks, agents that read private messages or reach the internet but never both, approvals, company memory, the microphone, the internet, support access over SSH, remote access and the activity record.
+---
+import NotYet from '~/components/NotYet.astro';
+
+This page is for the administrator who decides whether to trust the box with company data, and for every member who wants to know who sees what. Each section answers one question and links to the page with the details.
+
+## Who can do this
+
+- Everyone reads this page. Each section says who decides.
+- Only an administrator changes the settings named here (the AI, web search, support access, remote access) and reads the activity record.
+
+## Where your data lives
+
+Your tasks, chats, attached files, results, the company memory, your own memory and your customer records are kept on the box in your office. Search by meaning runs on the box too: nothing is sent anywhere to be indexed.
+
+Your data leaves the box in these cases:
+
+- **AI calls.** The text an agent works on goes to the AI model it runs on, for that task. Which AI providers may see your data is the company's data rule. A private task goes only to a model that never trains on your data (see [Private tasks](#private-tasks)). See [AI providers](/setup/ai-providers/) and [Agent rules explained](/admin/agent-rules/).
+- **Reading the internet.** An agent reads a web page only through the box's gate, and only the websites it may read (see [The internet](#the-internet)). With web search switched on, the search words go to Brave Search: "Search queries go to Brave Search, which keeps them up to 90 days for billing and abuse checks."
+- **Mail and calendars.** The box reads the mailboxes and calendars people connected, at their mail provider. Penn reads mail and writes reply drafts. A draft waits on the task in Truchsess; nothing goes into your mailbox. Agents never send, delete or move mail, and they only read calendars. You send each mail yourself, from your own mail app.
+- **Reaching the box from home.** When an administrator switches it on, the pages you open from home pass through a remote service. See [Remote access from home](#remote-access-from-home).
+- **Support access.** Only while an administrator has switched SSH on. See [Support access over SSH](#support-access-over-ssh).
+- **Safety copies.** Once your storage in France is set up, each night's safety copy also goes there, locked with your recovery sheet. See [Safety copies and restore](/admin/backup-and-restore/).
+
+Your voice goes to no speech service: the box turns it into text itself. See [The microphone](#the-microphone).
+
+## Private tasks
+
+### What makes a task private
+
+The box marks a task as private once it has read something only you may see:
+
+- your private mailbox (see [Add a private mailbox](/use/private-mailbox/));
+- your chats;
+- something from your own memory that only you may see;
+- the answer of another private task.
+
+The box sets the mark, not the agent, and the agent cannot take it away. The mark goes with work the task hands to another agent, comes back with that agent's answer, and stays with later tasks of the same conversation.
+
+### Who sees what
+
+- **You** see your private task whole: what you asked, what it read, its result and its files.
+- **Everyone else, administrators included,** sees only who gave it, when, its state and its cost. The task is called "A private task by Anna". The card says, for example, "This task used something only Anna may see. Only Anna sees its result." A task that used your company mailbox, your calendars or your chats is held the same way.
+- **Activity** (administrators) shows a private task with who, when, status and cost only. **Details** is not offered for it, and **Download the audit** leaves its content out. See [Activity](/settings/advanced/activity/).
+
+### Checks and decisions
+
+- You check the result of your own private task: you see "Waiting for your check". An administrator sees "Waiting for the owner's check" and has nothing to press.
+- The Yes cards of a private task are yours alone. An administrator cannot say yes for you.
+- Other approvals of a private task, for example a held hand-off, stay with the administrator, who sees only its outline.
+
+### The Yes card before private work goes out
+
+A private task sends nothing out of the box without your yes. This covers a web search, a web page address, a request through a connection, a question to a public register, a write to a GitHub repository, and a mail draft kept in Truchsess for any mailbox other than your own private one. The card shows exactly what would be sent.
+
+1. The card appears on the task in the chat, and on your **Home** under **Needs you**. It says "... wants to" and what, for example a search, with the exact text, address or query under it.
+2. Read the exact text. The card says "This task is private. Yes sends exactly this, once. Not now sends nothing."
+3. Press **Yes** to send exactly that, once, or **Not now** to send nothing. On Home you can also press **Open in chat**.
+
+Afterwards Home says "Sent once, as shown." or "Nothing was sent." **Not now** leaves the task as it was. Anyone else who opens the task sees "Waiting for the person this task is for."
+
+A private task does not use anything that cannot show exactly what it sends, for example the box's own browser. Such a step is refused, not asked.
+
+### Nothing private becomes company memory
+
+A private task writes nothing that other people read: no company memory, no company knowledge, no lessons for others, no workboard cards. Its answer and your decisions stay in your own memory. If you ticked **Remember this for the company** on such a task, the line under your message says "Not kept for the company: the task used something only you may see, and nothing from it goes into company memory."
+
+### The AI for a private task
+
+A private task goes only to an AI model that never trains on your data, whatever the company's data rule allows for other tasks. If the agent's model does not meet this, nothing is sent and the task says: "This AI model may let its provider keep data, so it cannot read your private task. An administrator can choose another model under Settings."
+
+## Reader or internet, never both
+
+An agent either reads private messages, calendars and customer records, or reaches the internet. It never does both. There is no switch that turns this rule off.
+
+- **Reads:** your mail, your calendars, your chats, your customer records.
+- **Reaches the internet:** reads the web, writes to GitHub, or reaches other places outside the box.
+
+The store, an update, a restore and Settings all refuse an agent that would hold both. Settings says why in one line and changes nothing, for example "Penn reads your mail, so Penn cannot also read the web. Ask another agent for that work; Penn can use its result."
+
+An agent that reaches the internet does not get your earlier conversations or your personal lessons from memory.
+
+### An older agent that held both
+
+An agent installed before this rule that held both is set aside at the first start after the update. It does no work until an administrator chooses.
+
+1. Open **Home**. Under **Needs you**, the item with the tag **Set aside** says, for example, "Penn is set aside: it would read private messages and reach the internet."
+2. Press **Keep reading messages** (the agent no longer reaches the internet) or **Keep the internet** (the agent no longer reads mail or messages). **What Penn may do** opens the agent's page first.
+3. The agent runs again at once with the side you kept. There is never a choice that keeps both.
+
+The same two buttons are on the agent's own page.
+
+### Handing private work to an agent that reaches the internet
+
+When a task that read your mail, chats, calendar, customer records or your own notes in memory wants to hand work to an agent that reaches the internet, it waits for your yes on the exact text. The same holds the other way round, when an agent that reaches the internet asks an agent that reads mail for something.
+
+- The card opens **Show everything**: the whole text the other agent would get.
+- Only you, the person the task is for, decide. Anyone else is told: "The person who owns this task must decide what of their private content goes to an agent that reaches the internet."
+- The other agent's answer comes back marked as outside content.
+
+A task that already carries private content and is given internet access during the task stops with one line, for example "This task already carries your mail, so it cannot reach the internet as well. Start a new task for the outside work, without that content."
+
+## Agents cannot change the assistant engine
+
+Every agent runs on an assistant engine on the box. The engine has tools that change its own settings and install add-ons to it. The box denies these tools to every agent, and the engine does not start with settings that would offer them again. This holds even if a later change granted them by mistake. You have nothing to do.
+
+## Approvals cover exactly what you saw
+
+- A yes covers exactly what its card showed, once. A change needs a new yes.
+- A card from Truchsess shows the change itself under **Show the change**: "With your yes Truchsess carries out exactly this, once. A change needs a new yes." A change that cannot be shown whole is not asked for at all.
+- **Home** decides in place what it can show whole: an agent's request to read a website, with every website listed (**Allow** or **Refuse**); a private task's text to send out, shown exactly, which only the task's own person decides (**Yes** or **Not now**); and, for administrators, a member's product or agent request (**Allow** or **Refuse**). Every other approval opens its card in the chat.
+- A protected action (publishing, a message out, spending money, credentials, deploying) is carried out by Truchsess itself, once, exactly as shown. No such action is supported yet, so an agent that asks for one is told no on its task: "Truchsess cannot carry out publishing for an agent yet, so it was not asked for and nothing was done."
+- For a card from Truchsess, the activity record names who the card was shown to and who approved it, never the text. For an agent's approval, the task's steps keep the request it carried (see [Activity and audit](#activity-and-audit)).
+
+See [Approvals and checks](/use/approvals-and-checks/).
+
+## Company memory
+
+The box keeps two kinds of memory:
+
+- **The company memory:** facts, one page per customer, product or project, and rules for every agent. Agents that may search it use it in their tasks.
+- **Your own memory:** your lessons, your pages and your facts, under **Your account** › **What Truchsess has learned**: "Only you see what Truchsess learns from you." See [What Truchsess has learned](/use/what-truchsess-learned/).
+
+### What is remembered for the company
+
+Nothing you write in a chat goes into the company memory unless you choose it. The first time you use a chat, it says: "Truchsess keeps your messages to you. Tick 'Remember this for the company' before sending when the company should remember one."
+
+- **Remember this for the company** under the message box is unticked for every new message. The box never ticks it for you.
+- After you send, the tick clears. If a message could not be sent, your words come back unticked: "Not sent. Tick Remember this for the company again if the company should keep it."
+- A plain fact of your own that you send unticked is kept in your own memory, not the company's.
+- Your private mailbox and your private tasks never go into the company memory.
+
+### When you tick it
+
+The line under your message says what really happened, for example "Kept for the company", "Waits for an administrator's approval.", "Kept only for you." or "Already known for the company." See [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers).
+
+- What needs a check waits for an administrator on the task's card: "Waiting for your approval:" with the words in quotes. An administrator chooses **Fact** or **Rule for every agent** and presses **Approve**, **Edit** or **Refuse**. Members read "Waiting for an administrator's approval:".
+- If the box cannot keep your sentence for the company, it asks you once on **Home**: **Keep it for the company** (only when that is possible), **Keep it only for me** or **Do not keep it**. Without an answer in 7 days: "Not kept: the question had no answer." A message too long to show whole, or with characters you cannot see, gets only **Do not keep it**: "It is too long to show here whole, so the box cannot keep it. Ask again with a shorter sentence."
+- A fact an agent learns in a task that read nothing from outside goes into the company memory at once, marked "not checked yet". Administrators see the week's facts on **Home** on Monday and undo what is wrong. See [How Truchsess learns](/use/knowledge/#how-truchsess-learns).
+
+### Deleting from the company memory
+
+- **Under your message:** on "Kept for the company · Undo", press **Undo**, then **Confirm forget**: "The company forgets this task: its approved facts, message, files, result and decisions. You can undo the fact deletion. You keep them in your own memory." **Undo fact deletion** brings the facts back. It never brings back what an administrator deleted.
+- **Administrators:** **Settings** › **Your company**, part **What the box knows**. Type in "Find a fact or page" and press **Find**. Press **Delete** on a fact: "Deleted from company memory." **Undo** brings it back.
+- When a member leaves, their own memory is deleted. Company records they created stay, marked as from "a former member".
+
+### What agents may search
+
+An agent searches the company memory only with the permission "Search the company memory". Its search stays within what the person who gave the task may see:
+
+- the company's facts and pages;
+- the products that person works on (an administrator works on every product);
+- that person's own records, and the agent's own records.
+
+It never finds another person's own memory, private mail or chats. An agent that reaches the internet gets no person's own records at all.
+
+## The microphone
+
+The microphone records only after you tap **Tap to talk**, and stops when you tap again or after one minute. Buttons that open a chat ready to talk, such as **Tell Penn how it went**, do not start it: nothing records until you tap the key.
+
+"Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored." It never goes to Apple, Google or any other speech service. See [Where your voice goes](/use/phone-and-voice/#where-your-voice-goes).
+
+## The internet
+
+Agents reach the internet only through the box's gate. There is no list of websites that every agent may reach. Each agent reaches only:
+
+- the websites approved for it when it was installed;
+- the company's own websites under **Your websites** (**Settings** › **Your company**). Only an administrator changes that list, and each change is a line in the activity record;
+- a website a person names in a task, if the agent may read named websites. A website it was not given waits for the person's **Allow** or **Refuse**. See [Let an agent read a website](/use/websites/).
+- GitHub only through the box's GitHub connection, for the repositories it was given.
+
+**Web search** is off on a new box. An administrator switches on **Allow web search on this box** under **Settings** › **The AI and costs**, part **Web search**, and saves a **Brave Search API key** there: "Type the key here, never in a chat. The agent never receives it." Then each agent needs "Search the web and read the pages it finds (read only)" switched on, on its own page. What a web page says counts as outside information: it can never stand in for a person's yes to a change, a draft, a hand-off or a memory save.
+
+## Support access over SSH
+
+- SSH is off when your box arrives.
+- Only an administrator switches it on, in the office, under **Settings** › **Advanced** › **For support**, part **Remote access for support (SSH)**: "Add a key only when Truchsess support asks you, on a call you started."
+- It switches itself off 24 hours after it was switched on.
+- While it is on, **Home** shows the administrators "Truchsess support can reach your box until 18:00." (with the time), with **Switch off**.
+- While it is on, support works on the box itself and can read everything on the box, private tasks included. Switch it on only for a call with support, and switch it off when the call ends.
+
+See [For support](/settings/advanced/support/#ssh).
+
+## Remote access from home
+
+- Reaching the box from home is off until an administrator switches it on, in the office, with a code from support.
+- While it is on, a remote service passes your pages between your browser and the box: "while it is on, the service can read what you see and type on the home address."
+- On the remote address you sign in with your e-mail and a one-time code. Passwords, keys and other secrets are entered only in the office, except the box password an administrator enters once to open Settings from home.
+- An administrator on the remote address works like a member until they enter the box password once, and only if **Settings can also be opened from home** is on.
+- Answers that Ask Truchsess gave you while you were signed in as an administrator are shown only when you are signed in as an administrator again.
+
+See [Remote access](/admin/remote-access/).
+
+## Activity and audit
+
+The box records what happened:
+
+- every task: what was asked in it, its agent, state and cost. **Download the audit** keeps the first 500 characters of what was asked. A private task, or one that used a person's mailbox, calendars or chats, shows only who, when, status and cost. It never keeps a task's result or its files;
+- the steps of every task that is not private. An administrator's **Details** on a task lists each step with its time and technical name. With them, the box sends the administrator's browser each step's technical details; for an approval, that is the request it carried;
+- every change of a setting, a connection or an agent, with who made it;
+- every approval, with who it was shown to and who approved it;
+- every voice clip: who, how long, which language, never the text or the recording;
+- every document an agent read or wrote, by its key, never its text.
+
+Administrators read it under **Settings** › **Advanced** › **Activity** and download it with **Download the audit**. See [Activity](/settings/advanced/activity/) and [Audit and status](/admin/audit-and-status/).
+
+<NotYet>
+Agents of the built-in publisher do not yet search the company memory as part of the box. An agent searches it only when its package asks for "Search the company memory" and your company rules or an administrator allow it. The SSH switch does not yet say on the box that support can read private tasks while it is on: switch it on only for a call with support, and off when the call ends.
+</NotYet>
+
+## Related pages
+
+- [Approvals and checks](/use/approvals-and-checks/)
+- [What Truchsess has learned](/use/what-truchsess-learned/)
+- [Knowledge](/use/knowledge/)
+- [Use it on your phone](/use/phone-and-voice/)
+- [Let an agent read a website](/use/websites/)
+- [For support](/settings/advanced/support/)
+- [Remote access](/admin/remote-access/)
+- [Activity](/settings/advanced/activity/)

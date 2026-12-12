@@ -53,6 +53,7 @@ export default defineConfig({
           label: 'Start',
           items: [
             { label: 'Your first day as a member', slug: 'start/member' },
+            { label: 'Privacy and security', slug: 'start/privacy-and-security' },
             { label: 'Roles: who can do what', slug: 'start/roles' },
             { label: 'Glossary', slug: 'start/glossary' },
           ],
@@ -76,6 +77,7 @@ export default defineConfig({
           label: 'Daily use',
           items: [
             { label: 'Home', slug: 'use/home' },
+            { label: 'Team', slug: 'use/team' },
             { label: 'Start a task', slug: 'use/start-a-task' },
             { label: 'Attach files in Chat', slug: 'use/attach-files' },
             { label: 'Follow a run', slug: 'use/follow-a-run' },

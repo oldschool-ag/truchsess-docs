@@ -1,10 +1,10 @@
 ---
 title: Use it on your phone
-description: Open the chat on a phone, speak a task with Hold to talk, and have answers read aloud. Your voice stays on the box.
+description: Open the chat on a phone, speak a task with Tap to talk, and have answers read aloud. Your voice stays on the box.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-The chat fits a phone screen. You can type a task, or speak it: the box turns your speech into text, you check the text, then you tap **Send**.
+The chat fits a phone screen. You can type a task, or speak it: the box turns your speech into text and sends it as your message.
 
 ## Who can do this
 
@@ -27,17 +27,29 @@ The remote address is the simpler choice on a phone: it has no certificate warni
 
 ### Speak a task
 
-1. Hold **Hold to talk** and speak. The button shows "Release to stop" and the seconds.
-2. Let go. The page says "Turning ... s of speech into text on the box…".
-3. The text appears in the message box: "Check the text, then tap Send."
-4. Read the text. Correct it if needed.
-5. Tap **Send**.
+1. Tap **Tap to talk** next to the message box and speak. On a computer you can also press Space while the key is selected.
+2. While it records, the key counts the time, for example "Tap to stop · 0:12 of 1:00".
+3. Tap the key again to stop. A clip is at most one minute: at 1:00 the recording stops by itself.
+4. The page says "Turning ... s of speech into text on the box…".
+5. Your words are sent at once as your message, marked "Spoken". The page says "Sent as you said it."
 
-The first time, the phone asks for the microphone. Allow it.
+The first time, the phone asks for the microphone. Allow it. The microphone starts only when you tap the key; nothing records before.
 
-To cancel a recording, slide your finger off the button before you let go. A clip can be up to 60 seconds. One clip at a time.
+To cancel a recording on a computer, press Escape before you stop: "Cancelled: nothing was sent to the box." One clip at a time.
 
-Voice only writes into the message box. It never sends, approves, refuses or accepts anything. Nothing happens until you tap **Send**.
+Your words go into the message box instead, and you tap **Send** yourself, when:
+
+- an agent waits for your answer: "An agent waits for your answer: check your words in the message box and tap Send. A spoken answer is never sent by itself."
+- a message is still being sent: "A message is still being sent: your words are in the message box."
+- the message could not be sent: "It was not sent: your words are in the message box."
+
+A spoken message never approves, refuses or answers anything that waits for a yes. Only the buttons on the card, or typed text, do that.
+
+### Tell Penn how a meeting went
+
+When a meeting from your calendar has ended, **Home** shows it in **Needs you** with **Tell Penn how it went**. The button opens your chat with Penn, with the line "How did ... go? Tap to talk or type: what was promised, who was there, what comes next." The talk key is ready, but nothing records until you tap it.
+
+In the first setup, on the last page of day one ("What work should your agents take off your hands?"), the words you speak go into the field and are not sent: "Tap to talk, tap to stop. Up to one minute. Review your words before asking Penn." Check them, then press **Ask Penn**.
 
 ### Choose the spoken language
 
@@ -79,20 +91,20 @@ Words are never broken in the middle. A long web address wraps at its slashes an
 | "The box is turning another clip into text. Try again in a moment." | Try again in a moment. |
 | "Voice input is switched off on this box." | The administrator switched voice input off. Type the task. |
 | "Speech to text is not running on this box. Ask the administrator." | Ask your administrator. |
-| No **Hold to talk** button. | Voice input is switched off. Type the task. |
+| No **Tap to talk** key. | Voice input is switched off. Type the task. |
 
 ## For the administrator: switch voice input on or off
 
-**Settings** › **Advanced** › **Box**, panel **Voice input**: one switch, **Voice input (speech to text on this box)**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. It is on by default. Off hides **Hold to talk** for everyone: "Voice input is off: nobody on this box sees "Hold to talk"." The panel also shows whether speech to text is running on the box.
+**Settings** › **Advanced** › **Box**, panel **Voice input**: one switch, **Voice input (speech to text on this box)**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. It is on by default. The panel says: "Tap to talk in the chat (tap again to stop): the box turns speech into text and sends it at once, marked as spoken." Off hides **Tap to talk** for everyone: "Voice input is off: nobody on this box sees "Tap to talk"." The panel also shows whether speech to text is running on the box.
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Hold to talk** | Turns your speech into text in the message box. | You want to speak instead of type. | Yes: edit or delete the text before **Send**. |
+| **Tap to talk** | Turns your speech into text and sends it as your message. | You want to speak instead of type. | Only while it records: press Escape on a computer. A sent message stays sent. |
 | **Spoken** language | Tells the box which language you speak. | You always speak the same language. | Yes. |
 | **Read answers aloud** | Adds **Read aloud** to each answer. | You want to listen. | Yes: untick it. |
-| **Voice input** switch (administrator) | Shows or hides **Hold to talk** for everyone. | Your company does not want voice input. | Yes. |
+| **Voice input** switch (administrator) | Shows or hides **Tap to talk** for everyone. | Your company does not want voice input. | Yes. |
 
 <NotYet>
 The phone's own speech recognition (Apple or Google) is not offered, because the audio would leave the box. Voice input on the office address under the certificate warning has not been checked on every phone: if the microphone does not work there, use the remote address.
