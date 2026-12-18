@@ -82,8 +82,8 @@ The part **Which AI providers may see your data** is on **Settings** › **Advan
 | Where | Meaning |
 | --- | --- |
 | **Any country** (default) | Providers in any country. |
-| **EU or Switzerland** | Only PHOENIQS (Switzerland) or a model on this box. OpenRouter lanes are refused. |
-| **Switzerland only** | Only PHOENIQS (Switzerland) or a model on this box. Every other lane is refused before any call. |
+| **EU or Switzerland** | Only PHOENIQS (Switzerland), Infomaniak (Switzerland) or a model on this box. OpenRouter lanes are refused. |
+| **Switzerland only** | Only PHOENIQS (Switzerland), Infomaniak (Switzerland) or a model on this box. Every other lane is refused before any call. |
 | **On this box only** | Only a model running on the box. "No local model ships yet: runs are refused." |
 
 Agents that read or write your code or knowledge, read or draft your mail, or use stored passwords and keys, and every private task, always run at least at **Never trained on**, whatever you choose. What goes to which AI company: [Where your data goes](/setup/ai-providers/#where-your-data-goes).
@@ -92,7 +92,11 @@ The managed AI runs only under **Never kept, never trained on**. With another ru
 
 ## The Swiss-only option
 
-To keep your data in Switzerland:
+The location rule applies to AI processing. It does not control other services such as web search. The box checks both the provider’s data policy and its processing location before you save a key.
+
+Both **Switzerland only** and **EU or Switzerland** allow PHOENIQS and Infomaniak in Switzerland, or a model on the box. OpenRouter is blocked under both rules. For **Ask Truchsess**, both rules allow only approved Infomaniak models. At commit `2d85baa1` none had a recorded test pass, so Truchsess sends nothing and gives no AI answer under either rule.
+
+For agents, use the following steps to set up PHOENIQS. Infomaniak has no separate key field on this page. Choosing PHOENIQS for agents does not give Ask Truchsess a Swiss model.
 
 1. Get an API key from PHOENIQS.
 2. Change the provider to **PHOENIQS (Switzerland)** with **How you pay** **Own key** (see above).
@@ -129,7 +133,7 @@ A [model lane](/start/glossary/#model-lane) decides which model an agent uses. E
 | **Save the models** | Sets the model per lane and applies it to every agent. | To use a cheaper or stronger model. | Yes: choose the earlier models and save again. |
 
 <NotYet>
-There is no model inside the box yet, so **On this box only** refuses every run. The box uses one AI provider at a time, plus a ChatGPT plan while it is signed in.
+There is no model inside the box yet, so **On this box only** refuses every run. An agent’s model and the model used by Ask Truchsess can differ.
 </NotYet>
 
 ## Related pages

@@ -4,6 +4,10 @@ description: Read the budget panel, change the limits, the starter credit, reque
 ---
 import NotYet from '~/components/NotYet.astro';
 
+## Swiss AI costs
+
+PHOENIQS bills you directly. Infomaniak has a separate check on the box. It counts usage in Swiss francs and stops a request before sending it if the maximum cost could exceed the remaining Swiss budget. A limit also applies to requests per minute. At commit `2d85baa1` no Infomaniak model is available for Ask Truchsess.
+
 ## Who can do this
 
 - The administrator sets the monthly limit on **Settings** › **The AI and costs**. The details are on **Settings** › **Advanced** › **Your own AI**, part **Costs in detail**. Advanced is the link **Advanced (for experts)** at the bottom of **Settings**.

@@ -43,7 +43,7 @@ The box says "The key works. Your agents use OpenAI from now on." It fills the t
 The page **The AI for your box** opens: "Every agent you allow uses this AI. Only the owner can change it."
 
 1. Choose **How you pay**: **Own key** or **Managed by Old School**.
-2. Choose the **AI company**. With **Managed by Old School** it is fixed to OpenRouter. If the company does not meet your data rule, a line says so before you save: "... does not meet this box's rule (...): agents would refuse every task with it."
+2. Choose the **AI company**. With **Managed by Old School** it is fixed to OpenRouter. The box checks both retention and processing location. If the company does not meet your data rule, a line says so before you save: "... does not meet this box's rule (...): agents would refuse every task with it."
 3. Check the **AI model**. The box suggests a default model for the AI company. Keep it unless you know you need another.
 4. Choose the **Kind of key** if there is more than one.
 5. Paste the key into the key field. Its label names the key, for example **OpenAI key**, or **Key from Old School** with **Managed by Old School**.
@@ -98,12 +98,14 @@ Which company sees it depends on the AI the box uses. The lines in quotes are wh
 | **PHOENIQS (Switzerland)** | PHOENIQS, in Switzerland | PHOENIQS states that it never keeps your data and never trains on it. |
 | **Local AI / Ollama** or **Your own AI server** | Your own server | Whatever your server does. |
 
+Infomaniak processes requests in Switzerland. Its terms allow temporary storage during processing and exclude training. The box sends requests through its own relay. You cannot select an Infomaniak model here at this check.
+
 What else to know:
 
 - **Your data rule decides.** Every model request goes only to providers that meet the rule under **Which AI providers may see your data**. When no provider meets it, the box refuses the task before anything leaves the box. See [Which AI providers may see your data](/settings/advanced/ai/#data-rule).
 - **Your yes to the one question changes the rule.** Yes to OpenAI or Anthropic sets the rule to "never trained on" if it was stricter, because these companies keep data for up to 30 days. Yes to Mistral sets it to "any provider, may keep and train on your data". The box never makes the rule stricter by itself.
 - **"Never kept" means never kept.** A provider that keeps data for safety checks, for example Google's Vertex for Gemini, does not count as "never kept, never trained on".
-- **Ask Truchsess** goes through OpenRouter on the Standard lane, under your data rule, like the agents. When no provider of the Standard lane meets the rule, it answers from the manual only. A message that looks like a key or a password is not sent at all.
+- **Ask Truchsess** uses OpenRouter under **Any country**. Both **Switzerland only** and **EU or Switzerland** allow PHOENIQS and Infomaniak in Switzerland, or a model on the box. OpenRouter is blocked under both rules. For **Ask Truchsess**, both rules allow only approved Infomaniak models. At commit `2d85baa1` none had a recorded test pass, so Truchsess sends nothing and gives no AI answer under either rule. Under **On this box only**, it has no local model and sends nothing. The question in the first setup uses the Standard lane separately and can fall back to the manual.
 - **Second opinions** get only the text the agent sends: no tools, no memory, no files. See [Choose an agent's AI](/admin/agent-ai/#give-an-agent-second-opinions).
 - **Web search** is off by default. When an administrator switches it on, search queries go to Brave Search, "which keeps them up to 90 days for billing and abuse checks". See [Web search](/settings/ai/#web-search).
 - **Stays on the box:** speech to text, and the search index of what the box knows. No AI company receives them.
