@@ -6,9 +6,9 @@ import NotYet from '~/components/NotYet.astro';
 
 **Settings** › **Updates and safety copies** keeps the box and its agents up to date, makes and restores safety copies, and has the buttons for a bad day under **If something goes wrong**. The page's lead says: "What keeps the box up to date, and what brings it back if something is lost."
 
-**Who sees it:** administrators only. A member who opens the address sees "Only for administrators". On the remote address, an administrator enters the box password once before Settings open ([Remote access](/admin/remote-access/)).
+**Who sees it:** administrators only. A member who opens the address sees "Only for administrators". If you use two-step sign-in, finish that step when you sign in. On the remote address, an administrator enters the box password once before Settings open ([Remote access](/admin/remote-access/)).
 
-This page describes release 2026.12.11-99ea4b8. Step-by-step help: [Updates](/admin/updates/) and [Safety copies and restore](/admin/backup-and-restore/).
+Checked against Truchsess master `2d85baa1`. Step-by-step help: [Updates](/admin/updates/) and [Safety copies and restore](/admin/backup-and-restore/).
 
 ## Updates [#updates]
 
@@ -85,7 +85,7 @@ Updates and new agents wait until the box reaches the store again.
 | **Restore a safety copy** | Brings the box back to a copy. | A window opens. Under "Which copy?" choose one of the three copies, the copy outside the box (when there is one, for example "The copy in France from 3 November, 03:30"), or **A file from this computer**. Enter **The key from your recovery sheet**, or choose the recovery sheet file. The first **Restore** asks: "Restore this copy? Work done after it is replaced, the box restarts its services and everyone signs in again." Press **Restore** again to go on. In the office only. See [Restore on the same box](/admin/backup-and-restore/#restore-on-the-same-box). |
 | **Recovery sheet** | The key that opens your copies. "Saved on 22 October. You need it to restore a copy, also on a new box." Without it: "No recovery sheet yet. Without it the box makes no safety copy." | **Make the recovery sheet** shows the key once, in the window "Your new recovery sheet": **Copy**, **Download as a file**, then **I have saved it**. **Make a new recovery sheet** asks first: "Make a new recovery sheet? Older copies still need the old one: keep it as long as you keep them." In the office only. |
 
-After a restore, the window **Restored** says, for example, "The box is back as it was on 21 October, 03:30." It lists what to enter again, each line a link to its place: "A safety copy never holds passwords. Enter these again; each line opens the place." This means a copy holds no outside password or key. People's box passwords come back with the copy (the box keeps them only in a form nobody can read back), so everyone signs in with the password they had then. **Done** closes it.
+After a restore, the window **Restored** says, for example, "The box is back as it was on 21 October, 03:30." It lists what to enter again, each line a link to its place: "A safety copy never holds passwords. Enter these again; each line opens the place." This means a copy holds no outside password or key. People's box passwords come back with the copy (the box keeps them only in a form nobody can read back), so use the password you had then. If the box still has your matching sign-in key, you also need your second step. Otherwise the restore turns that step off and lists it under what to enter again. Set it up again under **Your account** in the office. **Done** closes it.
 
 ### After the box moved to new hardware [#new-hardware]
 
