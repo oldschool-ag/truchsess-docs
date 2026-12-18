@@ -19,33 +19,18 @@ The administrator.
 
 ### 1. Check the permissions
 
-A box set up with this release starts with a recommended owner policy: what an everyday agent needs. That is its own files and tools, the websites a person names in a task, the mail and calendars of the person who gives the task, Home, the company memory and task list, and the cheap and standard AI. Spending money, stored passwords and keys, deploying, repositories and the strongest AI are not allowed until you allow them. A box set up earlier keeps the owner policy it had.
+A box set up with this release starts with recommended company rules: what an everyday agent needs. That is its own files and tools, the websites a person names in a task, the mailboxes and calendars of the person who gives the task, Home, the company memory and task list, your customers, and the cheap and standard AI. Spending money, stored passwords and keys, deploying, handing work to other agents and the strongest AI are not allowed until you allow them for an agent.
 
 An agent receives a permission only when both sides agree:
 
 - its signed package asks for it; and
-- you allow it. You allow it in the owner policy, or, for a website, a repository or a product, with your answer at install. The answer names exactly one website, one repository or one product. You do not need to list that one in the owner policy too.
+- you allow it: the company rules allow it, you allow it for this agent alone with **Allow for**, or, for a website, a repository or a product, you name it with your answer at install. The answer names exactly one website, one repository or one product.
 
 Anything the package does not ask for, the agent never gets. Anything you do not allow is declined.
 
 1. Open **Team**, press **Store**, and find the function.
 2. Under the agent, open "What it may do: ...". Each line is one permission the agent asks for, with a mark: "granted", "not allowed by your rules" or "you choose at install". The agent's page under [Agents](/agents/) lists the same permissions.
-3. If every line the agent needs says "granted" or "you choose at install", go on with [Subscribe](#2-subscribe).
-4. Otherwise open **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-5. Tick each permission the agent's page lists, if you agree with it.
-6. For a permission with a value, enter the value and confirm it with **Allow**. Type a host, for example `www.example.com` for "Reach one named host". Choose a lane from the list, for example `standard` for "Use one level of AI (cheap, standard or the strongest)".
-7. Do not add to **Repositories** or **Protected actions** unless the agent needs them. A repository you choose at install is allowed by that answer.
-8. Press **Save policy**. Next to the button the box shows "Saved" and the time.
-9. Go back to **Team** › **Store**, and open "What it may do: ..." again. The lines you allowed now say "granted".
-
-#### When the Store says nothing would be granted
-
-On a box whose owner policy is still empty, the summary under an agent reads "What it may do: ... granted, ... not allowed by your rules", for example with 0 granted and 9 not allowed. This means the agent asks for 9 permissions and your owner policy allows none of them yet. Installed like this, it would get nothing and could not work.
-
-1. Open **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**.
-2. Allow what the agent's page lists.
-3. Press **Save policy**.
-4. Come back to **Team** › **Store** and open "What it may do: ..." again. The lines you allowed now say "granted".
+3. Note the lines marked "not allowed by your rules" that the agent's page says it needs. You allow them for this agent right after the install (step 3).
 
 The full explanation, with examples: [Agent rules explained](/admin/agent-rules/).
 
@@ -64,6 +49,9 @@ The full explanation, with examples: [Agent rules explained](/admin/agent-rules/
 4. Press **Install**. A function of several agents also offers **Install all** while any of its agents is missing: it asks each shared question once, and if one agent cannot be installed, the others still are. See [Store](/admin/store/#install-all-agents-of-a-function).
 5. Wait until every step shows a tick: "Reserve the installation at the store", "Download the signed package", "Verify, unpack and bind the package", "Acknowledge the activation to the store".
 6. If the box asks for a product mapping, choose a product for each name and press **Resume the install**.
+7. If your company rules do not allow everything the agent asks for, the result lists it, for example "Installed without 2 permissions your company rules do not allow. Allow each one for Penn only:". Press **Allow for** and the agent's name on each line the agent needs. A protected one asks you to tick "I understand this and allow it for Penn only." first. When nothing is left: "Done. Everything it asked for is allowed for Penn only."
+
+You can do the same later on the agent's settings page, under "What ... may do". See [What an agent may do](/admin/packages/#what-an-agent-may-do).
 
 ### 4. Give a first task
 
@@ -76,19 +64,19 @@ The full explanation, with examples: [Agent rules explained](/admin/agent-rules/
 
 - The function's card in the **Store** shows "Installed".
 - On **Team**, the agent's card is under **Your agents**. If the agent still needs something, for example a key or a repository, its card says so in one line, with a button. See [When an agent needs something first](/use/agent-needs-something/).
-- **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, shows how many permissions it was granted. **Details** lists them under "Granted:".
-- In **Chat** your task appears as a card. See [Follow a run](/use/follow-a-run/).
+- On the agent's settings page (**Settings for this agent** in its panel), "What ... may do" shows each permission with its state, and **Its installs and subscription** has **Details** with the lists "Granted:" and "Declined:".
+- In the chat your task appears as a card. See [Follow a run](/use/follow-a-run/).
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| A permission in **Owner policy** | Allows that permission for every agent that asks for it. | Only what your agents need. | Yes, but a change does not reach agents already installed until their next update or **Change**. |
-| **Skip (the permission is declined)** on an optional install question | The agent does not get that permission. | When you do not want that part. | Yes: **Change** on the agent under **Installed agents in detail**. |
-| **Install** | Installs the agent. | | Yes: **Remove from this box** in the agent's settings on **Team**, or **Uninstall** under **Installed agents in detail**. Its workspace is then deleted. |
+| **Allow for** and the agent's name | Allows one permission for this agent only. | The agent needs it and your company rules do not allow it. | Yes: **Remove** on the line. |
+| **Skip (the permission is declined)** on an optional install question | The agent does not get that permission. | When you do not want that part. | Yes: **Change** on the install, on the agent's settings page. |
+| **Install** | Installs the agent. | | Yes: **Remove from this box** on the agent's settings page. Its workspace is then deleted. |
 
 <NotYet>
-Whether you can add a second copy of a store agent depends on the store. When the store sells copies, the agent's settings offer **Add another copy**, at the same price again. Otherwise, ask the publisher for a signed package file; see [Install from a package file](/admin/packages/#install-from-a-package-file).
+You cannot change the company rules for every agent in the portal; allow what one agent needs with **Allow for**, or ask support. Whether you can add a second copy of a store agent depends on the store. When the store sells copies, the agent's settings page and the function's card in the **Store** offer **Add another copy**, at the same price again. Otherwise, ask the publisher for a signed package file; see [Install from a package file](/admin/packages/#install-from-a-package-file).
 </NotYet>
 
 ## Related pages

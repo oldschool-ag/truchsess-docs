@@ -18,8 +18,8 @@ One agent that reviews product and website material for clarity, ease of use, ac
 ## What you need
 
 - The box is connected to the store and the function is subscribed. See [Store](/admin/store/).
-- In **Settings** › **Advanced** › **Agent rules**, panel **Owner policy**, allow the permissions marked "Tick it" or with a value below. A new box already allows several of them. Permissions with an install question are allowed by your answer. See [Owner policy](/admin/packages/#owner-policy). **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**.
-- GitHub must be connected in **Settings** › **Advanced** › **Connections** and list the repository to review.
+- The permissions in the tables below. The column "On a new box" says which ones a new box allows, which ones your install answer allows, and which ones you allow for the agent after the install: on its settings page, press **Allow for** and the agent's name on the line under "What ... may do". See [What an agent may do](/admin/packages/#what-an-agent-may-do).
+- GitHub must be connected and list the repository to review. The install's repository question offers **Connect GitHub** when it is not.
 
 Facts on this page come from the packages' published definitions (checked on 8 October 2026). Your box shows the same facts on the function's card in **Team** › **Store**, under "What it may do".
 
@@ -33,19 +33,19 @@ Reviews the product or website material you give it for clarity, ease of use, co
 
 **Permissions in plain words**
 
-| Permission | Install question | In **Owner policy** |
+| Permission | Install question | On a new box |
 | --- | --- | --- |
-| Read its own files | None | Tick it |
-| Create and change its own files | None | Tick it |
-| Use its own tools, closed off from the rest of the box | None | Tick it |
-| Reach the internet addresses your company allows | None | Tick it |
-| Open web pages and take screenshots with its own browser (needs its own tools and the allowed addresses) | None | Tick it |
+| Read its own files | None | Allowed |
+| Create and change its own files | None | Allowed |
+| Use its own tools, closed off from the rest of the box | None | Allowed |
+| Reach the internet addresses your company allows | None | **Allow for** the agent |
+| Open web pages and take screenshots with its own browser (needs its own tools and the allowed addresses) | None | Allowed |
 | Read one repository | The repository to review | Allowed by your answer |
 | Push its own branches and open pull requests on one repository, never merges (includes read) | *In which repository may it open pull requests with its revisions?* (optional) | Allowed by your answer |
 | Read one product's knowledge | *Which product's knowledge may it read for context?* (optional) | Allowed by your answer |
-| Read the company task list | None | Tick it |
-| Change the company task list | None | Tick it |
-| Use one level of AI: **Standard** | None | **Use one level of AI (cheap, standard or the strongest)**: choose `standard` and press **Allow** |
+| Read the company task list | None | Allowed |
+| Change the company task list | None | Allowed |
+| Use one level of AI: **Standard** | None | Allowed |
 
 **Install questions**
 
@@ -55,19 +55,19 @@ Reviews the product or website material you give it for clarity, ease of use, co
 
 **Default autonomy levels**
 
-Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **Autonomy levels**. It has no protected actions, so it never asks for an approval unless you raise a level to "Asks you first".
+The box applies these levels, and each task's card shows the level it reached. It has no protected actions, so it never asks for an approval. See [Autonomy levels](/admin/autonomy-levels/).
 
-| Kind of action | Default level | You can raise it to |
-| --- | --- | --- |
-| Reads its own workspace | Runs on its own | cannot be raised (Fixed) |
-| Writes files in its own workspace | Runs on its own | Tells you after, Waits for your check |
-| Reaches the internet through the box's list | Runs on its own | cannot be raised (Fixed) |
-| Renders web pages in its sandbox | Runs on its own | cannot be raised (Fixed) |
-| Reads repositories | Runs on its own | cannot be raised (Fixed) |
-| Pushes its own branches and opens pull requests | Tells you after | Waits for your check |
-| Reads company knowledge | Runs on its own | cannot be raised (Fixed) |
-| Reads the workboard | Runs on its own | cannot be raised (Fixed) |
-| Changes the workboard | Tells you after | Waits for your check, Asks you first, Always asks, with a reason |
+| Kind of action | Default level |
+| --- | --- |
+| Reads its own workspace | Runs on its own |
+| Writes files in its own workspace | Runs on its own |
+| Reaches the internet through the box's list | Runs on its own |
+| Renders web pages in its sandbox | Runs on its own |
+| Reads repositories | Runs on its own |
+| Pushes its own branches and opens pull requests | Tells you after |
+| Reads company knowledge | Runs on its own |
+| Reads the workboard | Runs on its own |
+| Changes the workboard | Tells you after |
 
 ## What every agent can never do
 
@@ -75,6 +75,8 @@ Shown and changed in **Settings** › **Advanced** › **Agent rules**, panel **
 - Reach hosts, repositories or products it was not given.
 - Merge on GitHub, push to the default branch, or create tags or releases.
 - Read a stored key or password.
+- Read private messages (mail, calendars, chats, customer records) and reach the internet: an agent does one or the other, never both.
+- Change the settings of the box's own assistant engine, or install add-ons to it.
 
 ## Example tasks
 
