@@ -18,6 +18,8 @@ Your tasks, chats, attached files, results, the company memory, your own memory 
 Your data leaves the box in these cases:
 
 - **AI calls.** The text an agent works on goes to the AI model it runs on, for that task. Which AI providers may see your data is the company's data rule. A private task goes only to a model that never trains on your data (see [Private tasks](#private-tasks)). See [AI providers](/setup/ai-providers/) and [Agent rules explained](/admin/agent-rules/).
+- **Processing location.** Both **Switzerland only** and **EU or Switzerland** allow PHOENIQS and Infomaniak in Switzerland, or a model on the box. OpenRouter is blocked under both rules. For **Ask Truchsess**, both rules allow only approved Infomaniak models. At commit `2d85baa1` none had a recorded test pass, so Truchsess sends nothing and gives no AI answer under either rule.
+- **Google Drive.** An administrator with read-only Google Drive access can link a Drive folder in **Documents**. Check the box folder’s readers first. The box copies files and subfolders each night. Everyone who can read the box folder can read the copies, even if Google would block them. The box never changes the originals in Drive.
 - **Reading the internet.** An agent reads a web page only through the box's gate, and only the websites it may read (see [The internet](#the-internet)). With web search switched on, the search words go to Brave Search: "Search queries go to Brave Search, which keeps them up to 90 days for billing and abuse checks."
 - **Mail and calendars.** The box reads the mailboxes and calendars people connected, at their mail provider. Penn reads mail and writes reply drafts. A draft waits on the task in Truchsess; nothing goes into your mailbox. Agents never send, delete or move mail, and they only read calendars. You send each mail yourself, from your own mail app.
 - **Reaching the box from home.** When an administrator switches it on, the pages you open from home pass through a remote service. See [Remote access from home](#remote-access-from-home).
@@ -94,7 +96,7 @@ The same two buttons are on the agent's own page.
 
 ### Handing private work to an agent that reaches the internet
 
-When a task that read your mail, chats, calendar, customer records or your own notes in memory wants to hand work to an agent that reaches the internet, it waits for your yes on the exact text. The same holds the other way round, when an agent that reaches the internet asks an agent that reads mail for something.
+When a task that read your mail, chats, calendar, customer records, text from Documents folders or your own notes in memory wants to hand work to an agent that reaches the internet, it waits for your yes on the exact text. The same holds the other way round, when an agent that reaches the internet asks an agent that reads mail for something.
 
 - The card opens **Show everything**: the whole text the other agent would get.
 - Only you, the person the task is for, decide. Anyone else is told: "The person who owns this task must decide what of their private content goes to an agent that reaches the internet."
@@ -103,6 +105,8 @@ When a task that read your mail, chats, calendar, customer records or your own n
 A task that already carries private content and is given internet access during the task stops with one line, for example "This task already carries your mail, so it cannot reach the internet as well. Start a new task for the outside work, without that content."
 
 ## Agents cannot change the assistant engine
+
+Agents cannot open each other’s sessions or send messages directly through the engine. The box handles the hand-offs described above.
 
 Every agent runs on an assistant engine on the box. The engine has tools that change its own settings and install add-ons to it. The box denies these tools to every agent, and the engine does not start with settings that would offer them again. This holds even if a later change granted them by mistake. You have nothing to do.
 
@@ -127,7 +131,7 @@ The box keeps two kinds of memory:
 
 Nothing you write in a chat goes into the company memory unless you choose it. The first time you use a chat, it says: "Truchsess keeps your messages to you. Tick 'Remember this for the company' before sending when the company should remember one."
 
-- **Remember this for the company** under the message box is unticked for every new message. The box never ticks it for you.
+- **Remember this for the company** (on a phone, under **More options**) is unticked for every new message. The box never ticks it for you.
 - After you send, the tick clears. If a message could not be sent, your words come back unticked: "Not sent. Tick Remember this for the company again if the company should keep it."
 - A plain fact of your own that you send unticked is kept in your own memory, not the company's.
 - Your private mailbox and your private tasks never go into the company memory.
@@ -155,6 +159,10 @@ An agent searches the company memory only with the permission "Search the compan
 - that person's own records, and the agent's own records.
 
 It never finds another person's own memory, private mail or chats. An agent that reaches the internet gets no person's own records at all.
+
+### Documents folders
+
+Administrators manage folders. They can read a restricted folder only if they are on its list. People on that list can search it themselves. Tasks can search only folders open to everyone. A task with internet access cannot search any folder. A task that read folder text cannot silently turn it into a company fact. A proposed fact needs a person to check it.
 
 ## The microphone
 
@@ -187,7 +195,7 @@ See [For support](/settings/advanced/support/#ssh).
 
 - Reaching the box from home is off until an administrator switches it on, in the office, with a code from support.
 - While it is on, a remote service passes your pages between your browser and the box: "while it is on, the service can read what you see and type on the home address."
-- On the remote address you sign in with your e-mail and a one-time code. Passwords, keys and other secrets are entered only in the office, except the box password an administrator enters once to open Settings from home.
+- On the remote address you sign in with your e-mail and a one-time code. If you have two-step sign-in on, enter the six-digit code from your authenticator app as well. If you lose your phone, choose **Use a recovery code instead** and enter one unused recovery code. Set up or switch off this extra step in the office under **Your account**. Passwords, keys and other secrets are entered only in the office, except the box password an administrator enters once to open Settings from home.
 - An administrator on the remote address works like a member until they enter the box password once, and only if **Settings can also be opened from home** is on.
 - Answers that Ask Truchsess gave you while you were signed in as an administrator are shown only when you are signed in as an administrator again.
 

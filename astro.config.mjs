@@ -77,7 +77,6 @@ export default defineConfig({
           label: 'Daily use',
           items: [
             { label: 'Home', slug: 'use/home' },
-            { label: 'Team', slug: 'use/team' },
             { label: 'Start a task', slug: 'use/start-a-task' },
             { label: 'Attach files in Chat', slug: 'use/attach-files' },
             { label: 'Follow a run', slug: 'use/follow-a-run' },

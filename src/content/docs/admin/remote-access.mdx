@@ -26,27 +26,28 @@ See [Remote access setup](/setup/remote-access/#steps).
 
 ### Use the remote address (everyone)
 
-On the remote address you sign in with your e-mail. Cloudflare checks it with a one-time code, and the box lets you in when that e-mail belongs to an active account on the box.
+On the remote address you sign in with your e-mail. Cloudflare checks it with a one-time code, and the box checks whether that e-mail belongs to an active account on the box.
 
 1. Open the remote address your administrator sent you.
 2. Enter your work e-mail.
 3. Type the one-time code that arrives by e-mail.
-4. You are in the portal as yourself. A session lasts 12 hours.
+4. If you have two-step sign-in on, enter the six-digit code from your authenticator app as well. If you lose your phone, choose **Use a recovery code instead** and enter one unused recovery code.
+5. You are in the portal as yourself. A session lasts 12 hours.
 
-This also works for a new person who has not used the invitation link yet: the remote address does not ask for a password. The password is changed only in the office, on **https://truchsess.local/**. On the remote address, **Your account** (your initials at the top right; on a computer, then **Your account**) says: "On the remote address you sign in with your e-mail code; your password is changed in the office, on the local address."
+This also works for a new person who has not used the invitation link yet: the remote address does not ask for a password. The password is changed only in the office, on **https://truchsess.local/**. On the remote address, **Your account** (under your initials on a computer or **Menu** on a phone) says: "On the remote address you sign in with your e-mail code; your password is changed in the office, on the local address."
 
 ### Settings on the remote address (administrator)
 
 The e-mail code alone never opens Settings. Until you enter your box password, you work like a member: **Home**, **Team** and the chat, without **Settings**. What happens next depends on the tick **Settings can also be opened from home**, which you set when you switch remote access on. **Reach the box from home** shows the choice in one line:
 
-- On: "Settings can also be opened from home." You enter your box password once per session, then Settings open. Members only need the e-mail code.
+- On: "Settings can also be opened from home." You enter your box password once per session, then Settings open. Members do not need the extra password for Settings.
 - Off: "Settings opens only in the office. From home, administrators see Home, Chat and Agents." You stay a member on the remote address, and the page says "Settings are available in the office only."
 
 With the switch on:
 
 1. Open **Home**. The first item under **Needs you** says "You are signed in from outside the office. Enter your box password once to manage the box."
 2. Type your box password (the one you use in the office) in the field "Your box password".
-3. Press **Manage the box**. **Settings** appears in the top bar (on a phone, under **More**) for the rest of this session.
+3. Press **Manage the box**. **Settings** appears in the top bar (on a phone, under **Menu**) for the rest of this session.
 
 A wrong password shows "That password is not correct." Wrong attempts count like failed sign-ins: after too many, wait 15 minutes. Every confirmation and every wrong attempt is recorded in the activity record.
 
@@ -126,7 +127,7 @@ Voice input works on the remote address too: "Your recording is sent to this box
 Support's own access is a separate place: **Settings** › **Advanced** › **For support**, part **Remote access for support (SSH)**. It holds the keys that let support reach the box over SSH, and the **SSH** switch. SSH is off when your box arrives, and it switches itself off 24 hours after it was switched on. It works only in the office: "For safety, SSH access can only be changed in the office." See [For support](/settings/advanced/support/#ssh).
 
 <NotYet>
-Setting or changing a password, including with an invitation link, and entering any secret need the office. There is no other way to reach the box from outside, for example a VPN.
+Setting or changing a password, including with an invitation link, and setting up or switching off two-step sign-in require the office. There is no other way to reach the box from outside, for example a VPN.
 </NotYet>
 
 ## Related pages

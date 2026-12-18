@@ -6,8 +6,9 @@ import NotYet from '~/components/NotYet.astro';
 
 [Knowledge](/start/glossary/#knowledge) is the set of documents of a product that agents may read, for example a handbook or product notes. The administrator imports them under **Settings** › **Your company**, part **Products and documents**: **Open** on the product, then the panel **Import documents**. See [Products and knowledge](/admin/products-and-knowledge/#import-documents).
 
-Agents find two kinds of things:
+Agents can find information in three places.
 
+- **Documents folders** are separate from product knowledge. Administrators manage folders. They can read a restricted folder only if they are on its list. People on that list can search it themselves. Tasks can search only folders open to everyone. A task with internet access cannot search any folder.
 - **Product documents**, on this page. An agent finds them by the words in them, so ask with the words the documents use.
 - **The company memory**: facts, one knowledge page per person, company, product or project, and what people taught the agents. An agent finds these by meaning, not only by the words you type. Ask *what does our small plan cost*, and the agent finds the page with the plan's name and its price, even though that page never says *small*. This works in German and English, and it runs entirely on your box: nothing is sent anywhere to be indexed.
 
@@ -40,7 +41,7 @@ Administrators and members, through an agent that has permission to read the pro
 The company memory learns by rules:
 
 - A fact an agent learns in a clean task goes into company memory at once, marked "not checked yet". It ranks below anything a person entered.
-- These wait for a person, on an approval card that says why: a fact from a mail, a web page, pasted text or an attached file; a fact that contradicts what a person entered; and a judgment about a person. Your own typed sentence never counts as outside content.
+- These wait for a person, on an approval card that says why: a fact drawn from folder text, a mail, a web page, pasted text or an attached file; a fact that contradicts what a person entered; and a judgment about a person. Your own typed sentence never counts as outside content.
 - A fact the company already knows is not proposed again.
 - Nothing from a [private task](/start/privacy-and-security/#private-tasks) becomes company memory.
 - On Monday morning, administrators see on **Home**, for example, "This week the company learned 34 facts." with "Nothing has to be approved: undo what is wrong." It opens the week's list.
@@ -50,7 +51,7 @@ The company memory learns by rules:
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| Ask an agent to search or read | The agent reads documents of its products only. | Questions about the product. | n/a |
+| Ask an agent to search or read | For product knowledge, the agent reads only documents of its products. | Questions about the product. | n/a |
 | Ask an agent to write | Saves a new version of a document. | Only with an agent that may write. | Partly: the earlier version stays, and an agent can write it back as the newest version. |
 | Ask for an earlier version | An agent can read an older version of a document. | To compare or restore text. | n/a |
 | Ask an agent to search the company memory | The agent finds facts and pages by meaning, in German or English. | Questions about customers, contacts, prices or how the company works. | n/a |
