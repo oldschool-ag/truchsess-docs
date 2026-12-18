@@ -6,72 +6,55 @@ import NotYet from '~/components/NotYet.astro';
 
 Truchsess is the agent included in your box. You do not buy or install it. It answers everyone in your company about the box: how something works, where a setting is, what happened in a run, and which agent could do a job for your company. You meet it in step 4 of the first setup. See [Set up your box](/setup/first-run/#meet-truchsess).
 
-Truchsess answers from four sources only: the manual of the release your box runs, the map of every page and button of the portal, facts about your box, and a run you ask about. It reads them with your rights. It answers in the language of your question, and names places and buttons exactly as the portal shows them.
-
 ## Who can do this
 
-Everyone with an account on the box. A member gets answers about their own runs, connections and agents. Questions about the company's settings, keys and codes, the budget and the costs, the audit or other people's runs are only for the administrator: Truchsess then says so and gives a short text to send to the administrator. Only an administrator sees the starter credit.
+Everyone with an account can ask about the box. Truchsess checks your access. For example, a member cannot ask for another person’s private run. An administrator can ask about company settings and costs.
 
 ## What you need
 
-- An account on the box.
-- For answers written by the AI: the box's AI is set up, with the managed AI from the activation or an OpenRouter key of your own. Without it, Truchsess answers from the manual only.
+Sign in to the box. Never put a password, key or sign-in code in a question. The panel blocks questions that look as if they contain a secret.
 
 ## Steps
 
 ### Ask Truchsess in Chat
 
-1. On **Home** or **Team**, press **Ask Truchsess** on the card **Truchsess**. The chat opens.
-2. Choose **Truchsess (included)** in the list of agents. It is the first entry. On a box without other agents it is already chosen.
-3. Type your question under **Question for Truchsess**, for example which agent could answer your customer mails.
-4. Press **Send**.
-5. Wait for the answer: "Truchsess is looking this up…".
+Open **Team** (on a phone, under **Menu**) and choose **Ask Truchsess** on the Truchsess card. Type your question and press **Send**.
 
 ### Ask from any page
 
-1. Press **Ask Truchsess** in the top bar. The panel **Ask Truchsess** opens.
-2. Type your question and press **Ask**.
-
-The panel and **Chat** show the same conversation. In the panel, Truchsess also knows which page you are on.
+1. Open **Ask Truchsess** in the top bar.
+2. Under **Your question**, type what you need help with. For example, ask why a task stopped.
+3. Press **Ask**. The panel includes the name of the page you are on.
 
 ## What you see afterwards
 
-- **Home**: under **Your agents**, the first card is **Truchsess**, "Included in your box", "Answers everyone's questions about the box and helps choose the right agent." An administrator also sees "Starter credit left: ..." with the amount in CHF. The button **Ask Truchsess** opens Chat with Truchsess.
-- **Team**: the same card, first under **Your agents**.
-- **Chat**: "Truchsess · included in your box" above the conversation, and the note "Truchsess answers from the manual, the settings and this box. It uses the box's AI credit."
-- **His face**: Truchsess has his own portrait. It shows on his card on Home and on Team, next to his answers in Chat, at the top of the **Ask Truchsess** panel and in the setup step "Meet Truchsess". The picture comes with the box's release; the box shows it itself and asks nothing from the internet for it. If the picture cannot be shown, his letter "T" stands in its place.
-- Your conversation is your own. The box keeps its last 40 messages. **New conversation** in Chat, or **Clear the conversation** in the panel, deletes it.
+The answer appears in the conversation. If Truchsess asks you to confirm a change, read the request before you decide. In the panel, **New conversation** starts a separate conversation. Use **Earlier conversations** to return to an older one.
 
 ### The starter credit
 
-The activation with the code from the card brings a one-time starter credit for the AI. The amount is the one your code carries; step 2 of the first setup names it, and the card **Truchsess** shows what is left. Truchsess and your agents use the same credit. There is no monthly reset.
+The activation code can include starter credit. The administrator can check the amount left and the costs under **Settings** › **The AI and costs**. If the box stops a request because the budget is used up, ask the administrator to [check the budget](/admin/budget/).
 
-Each answer of Truchsess counts in the costs as the row "Truchsess". When the starter credit is used up, new runs pause and Truchsess answers from the manual only. The administrator then requests a top-up or switches to an own AI key. See [Budget](/admin/budget/#the-starter-credit).
+### Where your question goes
 
-Truchsess answers with the AI of the Standard lane, and only through providers that meet your company's data rule.
+With **Any country**, Truchsess uses OpenRouter and requests providers that do not keep your data or collect it for training. Both **Switzerland only** and **EU or Switzerland** allow PHOENIQS and Infomaniak in Switzerland, or a model on the box. OpenRouter is blocked under both rules. For **Ask Truchsess**, both rules allow only approved Infomaniak models. At commit `2d85baa1` none had a recorded test pass, so Truchsess sends nothing and gives no AI answer under either rule. With **On this box only**, there is no local model, so nothing is sent.
+
+The **Meet Truchsess** question during first setup works differently. It uses the Standard lane and can answer from the manual and settings when AI is unavailable. That fallback does not apply to every question in Chat or the panel.
 
 ## If it does not work
 
-| What you see | What to do |
+| What happens | What to do |
 | --- | --- |
-| "The AI of this box is not set up yet, so Truchsess answers from the manual only." | The administrator activates the box or adds an AI key under **Settings** › **Advanced** › **AI**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. |
-| "Truchsess answers with an OpenRouter key, and this box has none, so it answers from the manual only." | The box uses another AI provider. Truchsess writes answers with the AI only through the managed AI or an OpenRouter key. |
-| "The administrator has switched Truchsess off on this box, so here is what the manual and the settings map say." | Ask the administrator, or read the places and manual pages the answer lists. |
-| "No provider of the Standard lane meets the company's data rule (Settings > Advanced > Agent rules), so Truchsess answers from the manual only." | The administrator checks the data rule and the Standard lane. See [AI providers and lanes](/admin/ai-providers-and-lanes/). |
-| "The AI did not answer just now, so here is what the manual and the settings map say. Try again in a moment." | Ask again in a moment. |
-| "This looks like ... Truchsess never needs it, so it was not sent and not kept." | You typed something that looks like a key, a password or a code. Truchsess never needs one. Type it only in the field the message names. |
-| "I can't answer that for you: ... only for the administrator." | Send the text the answer gives you to your administrator. |
-| "I could not find an exact answer in this box's sources." | Look at the three places the answer names, or write to support at the address it gives. |
+| The panel says Truchsess is switched off. | Ask your administrator for help. You can still read the manual yourself. |
+| No Swiss model is ready. | Ask the administrator to [check the processing location](/admin/ai-providers-and-lanes/#the-swiss-only-option). The box does not try a provider outside Switzerland. |
+| The question looks like a secret. | Leave out the password, code or key and ask again. |
+| Truchsess is still working on your last question. | Wait for the answer before sending another question. |
 
 ## Your choices
 
-| Choice | What it does | Who | Can you undo it? |
-| --- | --- | --- | --- |
-| **Ask Truchsess answers with AI** (**Settings** › **Advanced** › **Box**, panel **Ask Truchsess**) | On: everyone can ask Truchsess. Off: "Ask Truchsess searches the manual and the settings only, without AI, and costs nothing." | Administrator | Yes, tick it again. |
-| **New conversation** or **Clear the conversation** | Deletes your conversation with Truchsess. | Everyone, for their own | No. |
+In the panel you can start a new conversation without losing the earlier one. If you delete a conversation by mistake, press **Undo** while it is shown.
 
 <NotYet>
-Truchsess changes nothing on the box. It says where to go and what to press, and you do it yourself. It does not install agents: an administrator does that under **Team**, **Store** (see [Store](/admin/store/)). It does no work for your company, such as reading mail or writing posts: give such work to an installed agent in **Chat** (see [Start a task](/use/start-a-task/)). You cannot attach files to a question for Truchsess.
+No local AI model is included for Truchsess. Under **On this box only**, use the manual or ask your administrator for help.
 </NotYet>
 
 ## Related pages
