@@ -1,13 +1,13 @@
 ---
 title: Your own apps at Microsoft, Google and GitHub
-description: "Help for Settings > Advanced > Your own apps: your IT's own app registrations at Microsoft 365, Google and GitHub instead of the Truchsess apps, and the mailboxes connected through them."
+description: "Help for Settings > Advanced > Your own apps: your IT's own app registrations at Microsoft 365, Google and GitHub instead of the Truchsess apps, which products may use each GitHub organisation, and the mailboxes connected through them."
 ---
 
 **Settings** › **Advanced** › **Your own apps at Microsoft, Google and GitHub**: "Only if your IT wants its own registration. Without it, the Truchsess apps are used."
 
 **Who sees it:** administrators only. Every change here works in the office only. After a save, the box shows the steps it works through.
 
-This topic came with release 2026.10.25-3161da0.
+**Microsoft 365**, **Google** and **GitHub** show their fields only while **Show expert fields** is on (at the top of Advanced). Otherwise they say "Switch on Show expert fields above to open this page's controls." See [Show expert fields](/settings/advanced/#expert-fields).
 
 ## Microsoft 365 [#microsoft]
 
@@ -32,13 +32,17 @@ This topic came with release 2026.10.25-3161da0.
 
 ## GitHub [#github]
 
-**What it is for:** "Use an existing GitHub App instead of the Truchsess one."
+**What it is for:** which products' agents may use each GitHub organisation the box is connected to, and an existing GitHub App of your own instead of the Truchsess one.
+
+Each connected organisation has its name and one line, for example "Used by: Webshop" (or "Used by: no product yet").
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **GitHub organisation**, **App ID**, **Installation ID**, **Private key (.pem)** | Your app's details from GitHub. | **Use this GitHub App** stores them; the form empties. The change is recorded in the activity record. |
+| **Change** | Opens the organisation's products: one tick per product, and **Agents that work for no product**. "Only the agents of these products may use the" organisation's "connection. An agent of another product is refused before anything reaches GitHub." | **Save** saves the ticks. The change and who made it are recorded in the activity record. |
+| **GitHub organisation**, **App ID**, **Installation ID**, **Private key (.pem)** | "Use an existing GitHub App instead of the Truchsess one." Your app's details from GitHub. | **Use this GitHub App** stores them; the form empties. The change is recorded in the activity record. |
+| **Enter again** | Shown instead of **Use this GitHub App** when the box could not open an organisation's stored key after its hardware changed. The fields are filled in except the key. | Generate a new private key for the same App on GitHub, choose it under **Private key (.pem)** and press **Enter again**. Then press **Refresh** on the organisation. |
 
-More: [Connections](/admin/connections/).
+The first agent installed into a newly connected organisation decides which product it belongs to; the box records that too. Connecting an organisation, **Refresh** and **Disconnect** are on the agent's settings page and on **Connections**: see [Connections](/admin/connections/).
 
 ## Mailboxes connected through these apps [#mailboxes]
 
