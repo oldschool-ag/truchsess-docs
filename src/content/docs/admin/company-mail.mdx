@@ -4,7 +4,7 @@ description: Set the company's mail domains and the mail server of each, or list
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Before anyone can connect a company mailbox, the box must know the company's mail domains and where the mail of each is. "Agents read mail and write drafts, never send."
+Before anyone can connect a company mailbox, the box must know the company's mail domains and where the mail of each is. The part says: agents "read the mail and write drafts, they never send." The drafts wait in Truchsess; the box writes nothing into a mailbox.
 
 The company's mail domains are on **Settings** › **Your company**, part **Company mail**: "Mail addresses at these domains are company mailboxes." Each domain shows one plain line and how many people connected their mailbox there; a Microsoft 365 or Google Workspace domain has **Open webmail**.
 
@@ -27,7 +27,7 @@ The administrator, in the office on **https://truchsess.local/**.
 2. Press **Add another domain** (on a new box, **Add a domain**). Type the domain under **Mail domain**, for example `example.ch`.
 3. Choose the provider under **Mail provider**: **Microsoft 365**, **Google Workspace**, **Hostpoint**, **Infomaniak**, **cyon**, **METANET**, **green.ch**, **Swisscom (bluewin)**, **Gmail or Google Workspace (IMAP, app password)**, or **Another provider**. For **Microsoft 365** and **Google Workspace** there is no mail server to enter.
 4. Check **Incoming mail server (IMAP)**. A provider fills it in. For **Another provider**, type the server your provider names for IMAP.
-5. Optional: **Webmail address (optional)** and **Drafts folder address (optional)**. With them, people get an **Open your drafts** button. For **Gmail or Google Workspace**, **Infomaniak** and **Hostpoint** the webmail address is filled in for you (`https://mail.google.com`, `https://mail.infomaniak.com`, `https://webmail.hostpoint.ch`). You can change it; an address you typed is never replaced. The webmail address is also where "Open the mail" in an agent's answer leads.
+5. Optional: **Webmail address (optional)** and **Drafts folder address (optional)**. For **Gmail or Google Workspace**, **Infomaniak** and **Hostpoint** the webmail address is filled in for you (`https://mail.google.com`, `https://mail.infomaniak.com`, `https://webmail.hostpoint.ch`). You can change it; an address you typed is never replaced. The webmail address is where "Open the mail" in an agent's answer leads. The Drafts folder address is only for older links: drafts written before release 2026.12.11-99ea4b8 are in the mailbox, and their links open the Drafts folder. New drafts wait in Truchsess.
 6. Press **Save**.
 
 Each domain has its own mail server. A company with two domains at two providers adds two rows.
@@ -103,7 +103,7 @@ The tick box **Collect signature samples for the company standard** is on by def
 | **Collect signature samples for the company standard** | Lets your tasks read signature closing lines. | You want one company signature. | Yes: untick it. |
 
 <NotYet>
-At Microsoft 365, shared mailboxes and the online archive are not read. Agents never send mail: people send each draft themselves.
+At Microsoft 365, shared mailboxes and the online archive are not read. Agents never send mail and never put a draft into a mailbox: people copy each draft from Truchsess and send it themselves.
 </NotYet>
 
 ## Related pages
