@@ -1,5 +1,5 @@
 {
- "source": "oldschool-ag/truchsess at 99ea4b8 (release 2026.12.11-99ea4b8)",
+ "source": "oldschool-ag/truchsess at 2d85baa1",
  "places": {
   "note": "T135 addendum (the CEO, 24 Oct): the one list of Settings' places. The overview's cards, Advanced's topic and section cards, the left menu, the help map's test and the completeness check read this block (company_os_settings_places.py). A topic with one section opens it at the topic's address. 'until' names the part that moves a topic out of Advanced. 'oldPlaces': the names messages still use for places that moved, and where each leads. T143: 'docs' is each place's help at docs.truchsess.com (path and anchor, read from the docs' settings-anchors.json; the box links every Settings page there). 'overview' and 'account' are the two pages outside the overview's cards: Settings itself and Your account. 'parts': the parts of a page with their own address (a person, Reach the box from home, Safety copies); they open that page.",
   "docsSite": "https://docs.truchsess.com",
