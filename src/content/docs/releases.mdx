@@ -1,21 +1,32 @@
 ---
 title: Releases
-description: What changed for users in each box release, newest first.
+description: What changed for people in each box release, newest first.
 ---
 
-Each box release has an exact version like **2026.10.21-84a4137**: the build date, then a short code. Your box names the update it has under **Settings** › **Updates and safety copies**, for example "The box has the October 2026 update." To install a newer one, see [Updates and safety copies](/settings/updates/#updates).
+import BoxReleases from '../../components/BoxReleases.astro';
+import ManualVersion from '../../components/ManualVersion.astro';
 
-Releases up to 20 October 2026 are named by their tag, like `truchsess-iso-20261020-35b75a6`; the version is the same date and code (2026.10.20-35b75a6).
+<ManualVersion />
 
-Only changes people can see or use are listed here. Each entry names the places as they were in that release.
+Each box release has an exact version like **2026.12.11-99ea4b8**: the build date, then a short code. To install a newer one, see [Updates and safety copies](/settings/updates/#updates).
+
+Releases up to 20 October 2026 are named by their tag, like `truchsess-iso-20261020-35b75a6`; the version is the same date and code (2026.10.20-35b75a6). Each release is anchored by its tag, for example `#truchsess-iso-20261211-99ea4b8`.
+
+Only changes people can see or use are listed here. Each entry names the places as they were in that release, so an older entry can name a place that has moved since, for example **Chat** or **Agents**. A release with nothing people see or use says "Small fixes and improvements."
+
+<BoxReleases />
+
+<span id="truchsess-iso-20261028-3ef8a18"></span>
 
 ## Truchsess 2026.10.28-3ef8a18
 
-Published 28 October 2026. Release tag `truchsess-iso-20261028-3ef8a18`. The current release. Its **What is new** on the box says only "Small fixes and improvements."; this is what it changes:
+Published 28 October 2026. Release tag `truchsess-iso-20261028-3ef8a18`. Its **What is new** on the box says only "Small fixes and improvements."; this is what it changes:
 
 - Fixed: on a box with several GitHub organisations, a product's rules are read with that organisation's own GitHub connection. Before, the rules of a repository in the organisation connected second could not be read. Nothing to set again. See [A product's own rules](/admin/product-rules/).
 - Changed: when a product's rules cannot be read, **Rules** says the reason in one line, with the one step that fixes it, and always shows the saved repository. See [When the rules cannot be read](/admin/product-rules/#when-the-rules-cannot-be-read).
 - Changed: **Refresh** on a GitHub connection, also on an agent's card under **Connections it uses**, updates **Repositories read** and the "Checked" time. If GitHub refuses, the card keeps one plain line saying why and what to do, and the box still refreshes the other organisations. See [Connections](/admin/connections/#refresh-a-github-connection).
+
+<span id="truchsess-iso-20261025-3161da0"></span>
 
 ## Truchsess 2026.10.25-3161da0
 
@@ -31,6 +42,8 @@ Published 25 October 2026. Release tag `truchsess-iso-20261025-3161da0`.
 - New: **Download the audit**: every change and every task in one file. See [Activity](/settings/advanced/activity/#tasks).
 - Changed: the box tidies up by itself: an agent that could not be installed is tried once more, then cleaned up, and an unfinished uninstall is finished. **Add a product** asks only for the name.
 
+<span id="truchsess-iso-20261025-af84ac2"></span>
+
 ## Truchsess 2026.10.25-af84ac2
 
 Published 25 October 2026. Release tag `truchsess-iso-20261025-af84ac2`.
@@ -42,13 +55,16 @@ Published 25 October 2026. Release tag `truchsess-iso-20261025-af84ac2`.
 - Changed: **People and access**: one page per person, with the products they see, their sign-in and **Remove**. A removed person's private data is kept 30 days for **Undo**. See [People and access](/settings/people/).
 - New: Claude Opus 5.5 and GPT-6.1 Sol to choose. With OpenRouter as the box's AI, **AI for this agent** and the model lanes list what OpenRouter serves now, grouped by company; **Find a model** narrows a long list. See [New models from OpenRouter](/admin/agent-ai/#new-models-from-openrouter).
 
+<span id="truchsess-iso-20261024-94dbbf0"></span>
+
 ## Truchsess 2026.10.24-94dbbf0
 
 Published 25 October 2026. Release tag `truchsess-iso-20261024-94dbbf0`.
 
 - Fixed: Home always loads. An item that cannot be shown reads "This item could not be shown", and everything else on Home is there.
 - Changed: the memory's summaries on Home, such as how many imported records need review, have one button, **Open the memory checks**.
-- New: [Building Truchsess from box 1](/building-truchsess/): how Truchsess itself is developed from the company's own box.
+
+<span id="truchsess-iso-20261024-2bb4bff"></span>
 
 ## Truchsess 2026.10.24-2bb4bff
 
@@ -60,6 +76,8 @@ Published 24 October 2026. Release tag `truchsess-iso-20261024-2bb4bff`.
 - Changed: one menu on every page. On a computer it is on the left, with your initials, name and role at the bottom; on a phone the top bar has the logo, **Ask Truchsess** and your initials, with the tabs under it.
 - Changed: **Settings** opens with four cards: **People and access** (people and reaching the box from home), **The AI and costs**, **Updates and safety copies**, and **Your company** (the company, its mail domains, products and documents, what the box knows). **Advanced (for experts)** is at the end. See [Settings](/start/glossary/#settings).
 - Changed: you can paste a long text into **Chat**. From about four pages a line says how long it is and how much the agent's AI reads at once; a text longer than that does not start, and nothing is charged. See [Long messages](/use/start-a-task/#long-messages).
+
+<span id="truchsess-iso-20261023-d009df5"></span>
 
 ## Truchsess 2026.10.23-d009df5
 
@@ -74,6 +92,8 @@ Published 23 October 2026. Release tag `truchsess-iso-20261023-d009df5`. Its **W
 - Changed: after an install, the Store lists what your company rules did not allow, each with **Allow for** the agent; the list counts down and goes away when nothing is left.
 - Prepared: the box can merge the pull requests of a plan you approved, once the Merge Gate's next store update is installed. See [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan).
 
+<span id="truchsess-iso-20261023-a7f21e0"></span>
+
 ## Truchsess 2026.10.23-a7f21e0
 
 Published 23 October 2026. Release tag `truchsess-iso-20261023-a7f21e0`.
@@ -84,6 +104,8 @@ Published 23 October 2026. Release tag `truchsess-iso-20261023-a7f21e0`.
 - Changed: the nightly safety copy runs at 03:30 in your company's time zone.
 - New: approve a product owner's plan once: the steps, who does them, the access each agent gets for 14 days, the questions, and what asks again before it goes live. It needs a product owner version that writes plans. See [A product owner's plan](/use/plans/).
 
+<span id="truchsess-iso-20261022-d1e3744"></span>
+
 ## Truchsess 2026.10.22-d1e3744
 
 Published 22 October 2026. Release tag `truchsess-iso-20261022-d1e3744`.
@@ -93,6 +115,8 @@ Published 22 October 2026. Release tag `truchsess-iso-20261022-d1e3744`.
 - Changed: a function of several agents is one card on **Agents** even while some agents are missing; administrators see "... of ... installed. Install the rest". See [Functions with several agents](/admin/packages/#functions-with-several-agents).
 - Changed: the lead's hand-offs to its own roles come with the install; you can remove each one and allow it again.
 
+<span id="truchsess-iso-20261022-552abbb"></span>
+
 ## Truchsess 2026.10.22-552abbb
 
 Published 22 October 2026. Release tag `truchsess-iso-20261022-552abbb`.
@@ -101,6 +125,8 @@ Published 22 October 2026. Release tag `truchsess-iso-20261022-552abbb`.
 - New: name an agent when you install it, and rename it later; a name you chose stays after updates. See [Name and rename an agent](/admin/packages/#name-and-rename-an-agent).
 - New: a second Bob for a second product, with all its roles, its own name and its own repositories. See [Set up a second product](/admin/second-product/).
 - New: attach a product's own rules (its playbook) from its repository; every task for that product starts with them. See [A product's own rules](/admin/product-rules/).
+
+<span id="truchsess-iso-20261022-fded8b8"></span>
 
 ## Truchsess 2026.10.22-fded8b8
 
@@ -113,6 +139,8 @@ Published 22 October 2026. Release tag `truchsess-iso-20261022-fded8b8`.
 - Changed: the Store card shows the installed and the available version side by side, and an update the same line as the agent's card. See [Store](/admin/store/#update-a-store-agent).
 - Changed: an agent's answer shows **Open the mail** and **Open the draft** instead of codes, and an agent's own bookkeeping files are no longer listed.
 
+<span id="truchsess-iso-20261021-5e03941"></span>
+
 ## Truchsess 2026.10.21-5e03941
 
 Published 21 October 2026. Release tag `truchsess-iso-20261021-5e03941`.
@@ -122,6 +150,8 @@ Published 21 October 2026. Release tag `truchsess-iso-20261021-5e03941`.
 - Changed: an agent's card shows only your own work with it, for administrators too. An agent you have not used yet shows no tag. See [Home](/use/home/).
 - New: on a box where the operator switched the ChatGPT sign-in on, the agents can run on a ChatGPT plan after a test message per lane. See [Use a ChatGPT subscription](/admin/chatgpt-subscription/).
 
+<span id="truchsess-iso-20261021-7b0c440"></span>
+
 ## Truchsess 2026.10.21-7b0c440
 
 Published 21 October 2026. Release tag `truchsess-iso-20261021-7b0c440`.
@@ -129,17 +159,23 @@ Published 21 October 2026. Release tag `truchsess-iso-20261021-7b0c440`.
 - Fixed: an agent's face no longer goes missing. Each agent shows the picture of its store function, however it was installed; the box fetches the pictures again once a day, and until a picture is there the card shows the agent's first letter. See [Install and manage agents](/admin/packages/#what-a-card-shows).
 - Changed: an agent installed from a file says so on its card and at the top of its settings: "Installed from a file, not from the store: no updates from the store."
 
+<span id="truchsess-iso-20261021-4f542d0"></span>
+
 ## Truchsess 2026.10.21-4f542d0
 
 Published 21 October 2026. Release tag `truchsess-iso-20261021-4f542d0`.
 
 - New: Truchsess, the agent included in your box, has his own face: on his card on Home and on Agents, next to his answers in Chat, in the **Ask Truchsess** panel and in the setup step "Meet Truchsess". The picture comes with the release; the box asks nothing from the internet for it. See [Truchsess, included in your box](/agents/truchsess/).
 
+<span id="truchsess-iso-20261021-abe4009"></span>
+
 ## Truchsess 2026.10.21-abe4009
 
 Published 21 October 2026. Release tag `truchsess-iso-20261021-abe4009`.
 
 - Fixed: a check for updates can never undo an update the box installed at night. Nothing changes in what you see.
+
+<span id="truchsess-iso-20261021-84a4137"></span>
 
 ## Truchsess 2026.10.21-84a4137
 

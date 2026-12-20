@@ -35,6 +35,7 @@ export const REQUIRED_PAGES = [
   '/use/agent-needs-something/',
   '/use/home/',
   '/use/customers/',
+  '/use/team/',
   '/use/websites/',
   '/use/ask-truchsess/',
   '/use/what-truchsess-learned/',

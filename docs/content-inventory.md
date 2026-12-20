@@ -679,10 +679,10 @@ The one-time administrator code (installer, "Code from the installer") and the a
 
 | Label | Who | What it does | Undo |
 | --- | --- | --- | --- |
-| "Hold to talk" (next to Send), "Release to stop · N s", "Making text…" | Both | Records up to 60 s; the box turns it into text in the message box ("Check the text, then tap Send."). Never sends, approves or accepts. Slide off to cancel. | Edit the text. |
+| "Tap to talk" (next to Send), "Tap to stop · 0:12 of 1:00", "Making text…" | Both | Records up to one minute (tap again to stop; Space while the key is selected). The box turns it into text and sends it at once, marked "Spoken" ("Sent as you said it."). Into the message box instead, for Send, when an agent waits for an answer or a message is still being sent. Never approves or refuses. Escape cancels ("Cancelled: nothing was sent to the box."). | n/a |
 | "Spoken": Auto, Deutsch, English | Both | The spoken language, kept per person. | Yes. |
 | "Read answers aloud", "Read aloud", "Stop reading" | Both | Reads an answer with a voice on the phone (local voices only): "No voice on this phone reads without the internet". | Yes. |
-| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off hides "Hold to talk" for everyone. | Yes. |
+| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off: "Voice input is off: nobody on this box sees "Tap to talk"." | Yes. |
 
 Audio goes only to the box ("Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored."). On the remote address: "On the remote address your recording passes through Cloudflare on its way to this box." Voice works on the remote address. Activity: one line per clip, never the text. Not offered: the phone's own speech recognition (gap G36).
 
@@ -780,6 +780,28 @@ Not checkable from the box's code, so left out of the pages:
 - GitHub and API keys still name **Settings** › **Advanced** › **Connections** on `/admin/connections/`
   and `/setup/connections/`; the box's list has no such topic any more (`/#advanced/connections` leads
   to Your own apps). Not rechecked in this part.
+
+## 24d. Docs part 9: Home and Team
+
+Reconciled with main after #29 against Truchsess `36f8f1fb69d074f49ff1146bad2e4ab1dd20e497`. The manual identifies the 19 December release. The archive also includes the 20 December release `94f0cc9`.
+
+Originally checked against truchsess master `ae75e9e` (#305, #381 and #437 Home; RD7c: Your agents, Recent
+results, Waiting for others and Answers to your requests moved from Home to Team, and the Box tiles
+to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results; #464 hand-offs come
+back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
+Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
+this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
+sent at once as spoken (section 23). Home decides in place only an agent's website request (Allow or
+Refuse); every other approval opens its card in the chat (YC1, #651). A protected action is refused on
+the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
+
+Notes from the box's code, not changed in the pages:
+- **Your account** still says "use Remember this" in one line, while the rest of the box says
+  "Teach the agent". The pages use "Teach the agent".
+- The chart on Team carries the heading "Rooms" in the page's markup, while rooms are hidden. The
+  pages do not name that heading.
+- Other pages still name Recent results or Your agents on Home (admin, agents, start, settings,
+  use/email, use/workboard, use/ask-truchsess). Not rechecked in this part.
 
 ## 24e. Docs part 10: Privacy and security
 
@@ -1043,8 +1065,8 @@ Bob) and #157 (T116, a product's own rules). Checked against `552abbb`. Its rele
 **Truchsess 2026.10.22-552abbb** came out on 2026-10-22 12:59 UTC, followed by **2026.10.22-d1e3744**
 (T129, 21:43 UTC) and **2026.10.23-a7f21e0** (Train 5, 2026-10-23 08:59 UTC). /releases/ lists all
 three; what d1e3744 and a7f21e0 changed for users is for the next docs part. With #151 merged, "A name a person chose stays" (#170) is now true and documented.
-New pages: /admin/second-product/ (the setup in the order a person does it, for box 1 and
-LoreLuna) and /admin/product-rules/.
+New pages: /admin/second-product/ (the setup in the order a person does it, for a second
+product) and /admin/product-rules/.
 Not as on `552abbb`, or not checkable from the box's code:
 - #157: "If the rules cannot be read, that product's tasks wait and say why." The task does not
   wait: it does not start ("... so this task did not start. Nothing ran."). The docs follow the code.
