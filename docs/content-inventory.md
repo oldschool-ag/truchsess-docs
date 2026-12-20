@@ -686,7 +686,7 @@ The one-time administrator code (installer, "Code from the installer") and the a
 | "Tap to talk" (next to Send), "Tap to stop · 0:12 of 1:00", "Making text…" | Both | Records up to one minute (tap again to stop; Space while the key is selected). The box turns it into text and sends it at once, marked "Spoken" ("Sent as you said it."). Into the message box instead, for Send, when an agent waits for an answer or a message is still being sent. Never approves or refuses. Escape cancels ("Cancelled: nothing was sent to the box."). | n/a |
 | "Spoken": Auto, Deutsch, English | Both | The spoken language, kept per person. | Yes. |
 | "Read answers aloud", "Read aloud", "Stop reading" | Both | Reads an answer with a voice on the phone (local voices only): "No voice on this phone reads without the internet". | Yes. |
-| Administration › System › "Voice input": "Voice input (speech to text on this box)" | Admin | On by default; off: "Voice input is off: nobody on this box sees "Tap to talk"." | Yes. |
+| Voice input | Everyone | On by default. The box-wide switch is hidden in the portal (G66). | Type the task and contact support if voice input is off. |
 
 Audio goes only to the box ("Speech is turned into text on this box. The recording is deleted as soon as the text is made and is never stored."). On the remote address: "On the remote address your recording passes through Cloudflare on its way to this box." Voice works on the remote address. Activity: one line per clip, never the text. Not offered: the phone's own speech recognition (gap G36).
 
@@ -795,8 +795,9 @@ to Settings; #238, #271 and #363 Team; #355 and #387 the quiet chat and results;
 back; #432 voice). New page `/use/team/`. Home shows the morning line, warnings and notices, Needs you,
 Today, overdue follow-ups, the Customers card and the product cards, and Talk to Truchsess. "Remember
 this" is now "Teach the agent", under **More** below an answer. Voice: "Tap to talk", one minute,
-sent at once as spoken (section 23). Home decides in place only an agent's website request (Allow or
-Refuse); every other approval opens its card in the chat (YC1, #651). A protected action is refused on
+sent at once as spoken (section 23). Home supports website requests (Allow or Refuse),
+private outbound text (Yes or Not now, task owner only) and member product or agent requests
+(Allow or Refuse, administrators). Held writes and hand-offs open in chat. A protected action is refused on
 the task until Truchsess can carry it out itself (YC2, #680). The SSH line on Home (SSH0, #499).
 
 Notes from the box's code, not changed in the pages:
