@@ -17,7 +17,7 @@ Your tasks, chats, attached files, results, the company memory, your own memory 
 
 Your data leaves the box in these cases:
 
-- **AI calls.** The text an agent works on goes to the AI model it runs on, for that task. Which AI providers may see your data is the company's data rule. A private task goes only to a model that never trains on your data (see [Private tasks](#private-tasks)). See [AI providers](/setup/ai-providers/) and [Agent rules explained](/admin/agent-rules/).
+- <span id="ai-calls">**AI calls.**</span> The text an agent works on goes to the AI model it runs on, for that task. Which AI providers may see your data is the company's data rule. A private task goes only to a model that never trains on your data (see [Private tasks](#private-tasks)). See [AI providers](/setup/ai-providers/) and [Agent rules explained](/admin/agent-rules/).
 - **Processing location.** Both **Switzerland only** and **EU or Switzerland** allow PHOENIQS and Infomaniak in Switzerland, or a model on the box. OpenRouter is blocked under both rules. For **Ask Truchsess**, both rules allow only approved Infomaniak models. At commit `36f8f1fb` none had a recorded test pass, so Truchsess sends nothing and gives no AI answer under either rule.
 - **Google Drive.** An administrator with read-only Google Drive access can link a Drive folder in **Documents**. Check the box folder’s readers first. The box copies files and subfolders each night. Everyone who can read the box folder can read the copies, even if Google would block them. The box never changes the originals in Drive.
 - **Reading the internet.** An agent reads a web page only through the box's gate, and only the websites it may read (see [The internet](#the-internet)). With web search switched on, the search words go to Brave Search: "Search queries go to Brave Search, which keeps them up to 90 days for billing and abuse checks."
@@ -55,7 +55,9 @@ The box sets the mark, not the agent, and the agent cannot take it away. The mar
 
 ### The Yes card before private work goes out
 
-A private task sends nothing out of the box without your yes. This covers a web search, a web page address, a request through a connection, a question to a public register, a write to a GitHub repository, and a mail draft kept in Truchsess for any mailbox other than your own private one. The card shows exactly what would be sent.
+The **Yes** card asks for your permission before a private task searches the web, opens a web page, makes a request through a connection, asks a public register or writes to a GitHub repository. It also asks before keeping a draft in Truchsess for a mailbox other than your own private one. Your yes covers only the action shown, once.
+
+[AI calls](#ai-calls) work differently. The box sends the task content needed for processing to the chosen AI provider without a **Yes** card. The [privacy rules for the AI](#the-ai-for-a-private-task) still apply.
 
 1. The card appears on the task in the chat, and on your **Home** under **Needs you**. It says "... wants to" and what, for example a search, with the exact text, address or query under it.
 2. Read the exact text. The card says "This task is private. Yes sends exactly this, once. Not now sends nothing."
