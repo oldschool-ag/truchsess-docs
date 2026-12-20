@@ -4,13 +4,13 @@ description: Teach an agent with your notes, your decisions and your changes to 
 ---
 import NotYet from '~/components/NotYet.astro';
 
-Every agent learns from how you work with it. When you send a result back with a note, refuse an approval with a reason, hide a routine's Home item with a reason, change a mail draft before you send it, or use **Remember this**, Truchsess writes that down as short lessons. The agent's next tasks for you follow them.
+Every agent learns from how you work with it. When you send a result back with a note, refuse an approval with a reason, hide a routine's Home item with a reason, change a mail draft before you send it, or use **Teach the agent**, Truchsess writes that down as short lessons. The agent's next tasks for you follow them.
 
 You see and change your lessons on **Your account** › **What Truchsess has learned**. Open **Your account** with your initials at the top right (on a computer, then **Your account**). The page says: "Only you see what Truchsess learns from you." A lesson applies at once, and **Undo** takes the last change back.
 
 ## Who can do this
 
-- Everyone, for their own lessons: **Remember this**, a reason when you hide a routine's Home item, and changes to mail drafts.
+- Everyone, for their own lessons: **Teach the agent**, a reason when you hide a routine's Home item, and changes to mail drafts.
 - **Send back** on a result and **Refuse** on an approval are buttons of the administrator. Their note or reason teaches the agent too.
 - Only the administrator writes the company mail standard and decides lessons for everyone. See [For the administrator](#for-the-administrator).
 
@@ -21,15 +21,15 @@ You see and change your lessons on **Your account** › **What Truchsess has lea
 
 ## Steps
 
-### Teach an agent with Remember this
+### Teach an agent with Teach the agent
 
-**Remember this** is on every run card once the task has stopped working (in **Chat**, under each answer), and on your own Home items from an agent.
+**Teach the agent** is on your own tasks once they have stopped working: in the agent's chat, open **More** under the answer. It is also on your own items from an agent in **Today** on **Home**.
 
-1. Press **Remember this**.
+1. Press **Teach the agent**.
 2. Write in your own words what the agent should do next time. For example: *keep answers to three sentences.*
 3. Press **Save**.
 
-The page says "Saved. ... uses it from your next task on". Your sentence is the lesson. The text of the answer or the item is never copied into it.
+The page says "Saved. ... uses it from your next task on; change or undo it under Your account > What Truchsess has learned." Your sentence is the lesson. The text of the answer or the item is never copied into it.
 
 ### Teach with a note or a reason
 
@@ -43,8 +43,10 @@ Once a day a Learning run reads these notes and writes lessons from them. Until 
 
 ### Let it learn from your mail drafts
 
-1. A mail agent writes a draft in your company mailbox.
-2. Change it the way you want, in your mail program, and send it.
+1. Open the reply draft on the task in Truchsess. Change it with **Edit** if you like.
+2. Press **Copy**. Paste the draft into a reply in your company mail app, make any further changes and send it yourself.
+
+Truchsess uses **Copy** to tell whether you used the draft. If you reply in the same thread without pressing **Copy**, it counts the reply as written elsewhere.
 
 Truchsess notices what you changed: how you greet, how you sign off, how long your mails are, your tone. Once a day it writes that down as lessons, and the next drafts follow them. It learns only from your company mailbox, never from a private mailbox.
 
@@ -90,7 +92,7 @@ An agent can propose a fact for the company memory, for example from a message y
 1. Choose **Fact** for a statement about the world, or **Rule for every agent** for how every agent should work.
 2. Press **Approve**. Or press **Edit**, change the words and press **Keep these words**. Or press **Refuse**.
 
-After **Approve**, the line "Kept for the company · Undo" stays under the answer. An administrator's **Undo** takes it out again; the line then says "Not kept for the company" with **Keep it**. A rule for every agent also has **Change it in What the company has learned**. A fact the company already knows is not proposed again. See [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers).
+After **Approve**, the line "Kept for the company · Undo" stays under the answer. An administrator's **Undo** takes it out again; the line then says "Not kept for the company" with **Keep it**. A rule for every agent also has **Change it in What the company has learned**. A fact the company already knows is not proposed again. See [What Truchsess remembers](/use/start-a-task/#what-truchsess-remembers). See [Decide a fact an agent proposes](/use/approvals-and-checks/#decide-a-fact-an-agent-proposes).
 
 ### For the administrator
 
@@ -111,29 +113,29 @@ The limits for Learning are on **Memory health** (**Settings** › **Your compan
 - A lesson applies at once, from the agent's next task for you. Only you see your lessons; administrators do not.
 - **Company mail standard**: "Set by the administrator; every mail draft follows it." Every member reads it here.
 - At the start of every task, the agent gets the company standards, your lessons and its own lessons. If it may read the company memory, it also gets a few records that fit the task, each with its date and source, as information, not as instructions.
-- If nothing was learned yet: "Nothing learned yet. When you send a result back with a note, change a draft or use Remember this, what the agent learns appears here."
+- If nothing was learned yet: "Nothing learned yet. When you send a result back with a note, change a draft or use Teach the agent, what the agent learns appears here."
 - **Numbers for experts** (open it with a click): "Your edits per week" (drafts, how much you changed before sending, drafts not sent) and "Your tasks sent back or declined per week". Only your own tasks; nobody else sees these numbers. Falling numbers mean the lessons work.
 - The administrator sees "Sent back or declined, per agent and week" across all members, never per person. A week with fewer than three people behind an agent's tasks shows "fewer than 3 people: not shown".
 - Each Learning run counts in the budget as "Learning".
 - When a member leaves the company, their personal memory is deleted. Company records they created stay, marked as from "a former member".
-- Your draft and sent texts are deleted after 90 days at the latest. The lessons stay.
+- The copies of draft and sent text used for learning are deleted within 90 days. The lessons stay.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
 | "This cannot be a lesson: it holds ... It went to the administrator as a rule change request." | Lessons only shape how the work reads. Addresses, recipients, sending, money, publishing and access are rules the administrator sets. Ask your administrator to change the rule. |
-| No lesson from your mail drafts | Learning from drafts works only with company mailboxes connected with server and password (IMAP). With Microsoft 365 or Google, use **Remember this**. |
+| No lesson from your mail drafts | Learning from drafts works only with company mailboxes connected with server and password (IMAP). With Microsoft 365 or Google, use **Teach the agent**. |
 | "... of your notes wait for the next Learning run (once a day)." | Nothing to do. The lessons appear after the next Learning run. |
 | The notes keep waiting for days | A Learning limit is reached. The administrator looks at **Memory health** (**Settings** › **Your company**), figure **Learning**, and the form **Learning limits**. |
 | A lesson is wrong | Press **Edit** and correct it, or **Delete** it. **Undo** takes your last change back. |
-| **Remember this** is missing | It shows only on your own tasks once they stopped working, and on your own Home items from an agent. |
+| **Teach the agent** is missing | It shows only on your own tasks once they stopped working (under **More**), and on your own Home items from an agent. |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Remember this** | Your sentence becomes a lesson for that agent at once. | You want the agent to do something differently next time. | Yes: **Undo** or **Delete**. |
+| **Teach the agent** | Your sentence becomes a lesson for that agent at once. | You want the agent to do something differently next time. | Yes: **Undo** or **Delete**. |
 | **Hide** with a reason | The agent learns why you did not want a routine's item. | A routine shows you things you do not need. | Yes: **Undo** or **Delete** the lesson. |
 | **Hide** without a reason | Hides the item; nothing is learned. | You only want it gone. | n/a |
 | **Edit** | Puts a lesson in your own words. | A lesson is nearly right. | Yes: **Undo**. |
@@ -145,7 +147,7 @@ The limits for Learning are on **Memory health** (**Settings** › **Your compan
 What Truchsess never learns: who should receive a mail, whether to send it, anything about money, payments, publishing or access, and nothing from mail other people sent you or from web pages. Such things are rules your administrator sets.
 
 <NotYet>
-Truchsess does not yet learn from your changes to drafts in a Microsoft 365 or Google mailbox. Use **Remember this** on the task to teach the agent instead.
+Truchsess does not yet learn from your changes to drafts in a Microsoft 365 or Google mailbox. Use **Teach the agent** on the task instead.
 </NotYet>
 
 ## Related pages
