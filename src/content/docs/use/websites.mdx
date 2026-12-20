@@ -1,29 +1,35 @@
 ---
 title: Let an agent read a website
-description: Name a website in your task so an agent may read it, allow another website, send website changes to Website care and download the result as a report.
+description: Which websites an agent reads, how you allow another website, send website changes to Website care and download the result as a report.
 ---
 import NotYet from '~/components/NotYet.astro';
 
-An agent reads only the websites you name in your message, together with their www. form, and only for this task. It can read pages there, nothing more:
+An agent reads these websites, read only:
 
-- It can open pages and read them, also with the box's own browser, and take screenshots.
-- It never sends anything to a website: no forms, no logins, no cookies, no downloads.
-- It never reads a local address or the box itself.
+- It reads the company's own websites without asking. The administrator lists them in **Settings** › **Your company**, section **Your websites**.
+- It reads the websites you name in your message, together with their www. form, only for this task.
+- For any other website it asks the person who gave the task, who allows it with one click, for that task only.
 
-When the agent needs another website, a card asks you first. When it has changes for one of your own websites, a second card asks before anything goes to Website care. The result can be downloaded as a report.
+On these websites it can open pages and read them, also with the box's own browser, and take screenshots. It sends nothing to them: no forms, no logins, no cookies, no downloads. It never reads a local address or the box itself.
+
+Some agents also have websites of their own: the website asked at install ("Reach one named host", for example the website Website care looks after) and "Reach the internet addresses your company allows". The box connects an agent to those directly, also with its browser, without the read-only limit: there the box does not stop it from sending forms, logins or cookies. Only private, local and box addresses are refused.
+
+When an agent has changes for one of your own websites, a card asks before anything goes to Website care. The result can be downloaded as a report.
+
+An agent that reads the internet never reads private messages (mail, calendars, chats, customer records) as well. Work that read such content reaches an internet agent only after the person says yes to the exact task text.
 
 ## Who can do this
 
 - Everyone names websites in a task for an agent they may use.
-- The person who started the task decides a card that asks for another website. An administrator can decide it too.
+- The person who started the task decides a request for another website. An administrator can decide it too.
 - Only an administrator sends website changes to Website care.
 - Everyone downloads the report of their own tasks.
-- The administrator lists the company's own websites under **Your websites** when installing the agent.
+- The administrator lists the company's own websites and decides on each agent's settings page whether it may ask for other websites.
 
 ## What you need
 
-- An agent that may read the websites a person names. In its list of what it may do (in **Chat**, the link "... permissions · show" next to the agent's name), it has the line "Read the websites a person names in a task (only those, only for that task)". On a new box the company rules allow this by default.
-- For website changes: Website care is installed for that website, and the website is listed under **Your websites** of the agent that found the changes (or is the website that agent was installed for). See [Website care](/agents/website-care/).
+- An agent that may read websites. Its list "What ... may do" has, for example, "Read the websites a person names in a task (only those, only for that task)" or "Ask to read other websites (the person allows each with one click, for that task only)". On a new box the company rules allow reading named websites by default.
+- For website changes: Website care is installed for that website, and the website is listed under **Your websites (optional)** of the agent that found the changes (or is the website that agent was installed for). See [Website care](/agents/website-care/).
 
 ## Steps
 
@@ -33,94 +39,107 @@ When the agent needs another website, a card asks you first. When it has changes
 2. Write the task and name the website in it, for example *Please review www.example.com and list what is missing on the price page.* A full address such as `https://www.example.com/prices` works too.
 3. Press **Send**.
 
-The agent may now read `www.example.com` and `example.com`, for this task and for the work it hands to other agents. Nothing else counts:
+The agent may now read `www.example.com` and `example.com`, for this task and for the work it hands to other agents. Only your own words count:
 
 - At most 10 websites per message.
-- Only your own words count. A website in the agent's text, on a web page or in a file is never added.
+- A website in the agent's text, on a web page or in a file is never added.
 - A name needs a real ending such as `.com` or `.ch`. A file name such as `report.pdf` and the part after the @ of an e-mail address are not websites.
 - Addresses in numbers, local names (for example ending in `.local` or `.lan`, or `localhost`) and the box itself are never read.
 
 ### Allow another website
 
-When the agent needs a website you did not name, the run card shows a card "... wants to read ...", with the websites and the agent's reason (for example: Gideon wants to read shop.example.org), and the note "Read only, for this task and the work it hands over. Nothing is sent to these websites; the grant ends with the task." The card is also on **Home**, in **Needs you**.
+When the agent wants a website you did not name, the task's card in the chat shows "... wants to read ..." with the websites, and the note "... chose this website itself (from its task, a page or a file it read); it is not from your message. Allow only what you expected." and "Read only, for this task and the work it hands over. Nothing is sent to these websites; the grant ends with the task."
 
 1. Read which websites the agent wants and why.
 2. Press **Allow for this task**, or **Not now**.
 
-The task goes on while the card is open, and the agent may finish without the website. It can ask at most three times per task, for at most five websites each time.
+The same request is on **Home**, in **Needs you**, with every website listed and **Allow** or **Refuse**. **Home** then says "Allowed. ... reads the website." or "Refused. ... goes on without it."
+
+The task goes on while the request is open, and the agent may finish without the website. It can ask at most three times per task, for at most five websites each time.
 
 ### Send website changes to Website care (administrators)
 
-When an agent has changes for one of your websites, the run card shows a card "... wants to send ... website changes for ... to ..." (for example: Gideon wants to send 3 website changes for www.example.com to Website Owner). Each change has a tick box, and all are ticked. This card always appears, whatever the agent's [autonomy levels](/admin/autonomy-levels/) say. It is also on **Home**, in **Needs you**.
+When an agent has changes for one of your websites, the task's card shows "... wants to send ... website changes for ... to ..." (for example: Gideon wants to send 3 website changes for www.example.com to Website Owner). Each change has a tick box, and all are ticked. This card always appears, whatever the agent's [autonomy levels](/admin/autonomy-levels/) say.
+
+On **Home**, in **Needs you**, the request has **Review 1 change** (or, for example, **Review 3 changes**). It opens the card in the chat. The changes are decided there only.
 
 1. Read the changes. Open **The whole request** to read the full text.
 2. Untick each change you do not want.
-3. Press **Send to Website care**. The button carries the name of your Website care agent, for example **Send to Website Owner**.
+3. Press **Send to** and the name of your Website care agent, for example **Send to Website Owner**.
 
-Website care gets only the ticked changes and works with its own permissions. **Not now** sends nothing. A member sees "Waiting for the CEO administrator to decide."
+"Nothing is sent yet. Website Owner gets only the ticked changes and works with its own permissions; Not now sends nothing." A member sees "Waiting for the CEO administrator to decide."
 
 Website care makes the changes as a pull request. A person merges it on GitHub; Website care never merges.
 
 ### Download the report
 
-1. Wait until the run has ended. The card shows "Download the report:".
-2. Press **PDF**, **Markdown** or **HTML**.
+1. Wait until the task has ended.
+2. Press **Download** on the task's card.
+3. Choose **PDF**, **Web page** or **Plain text**.
 
 The report holds the task, the result, the websites named for the task and every page read. For a website your company does not own, send the report to its owner.
 
-### For the administrator: Your websites
+### For the administrator: the company's websites
 
-An agent that reads the websites a person names asks for no fixed website at install. The install form shows **Your websites (optional)** instead.
+1. Open **Settings** › **Your company**, section **Your websites**.
+2. Write the websites your company owns under **One website per line, at most 20**, for example `www.example.com`.
+3. Press **Save the websites**. "Saved. Every agent may read these websites now."
 
-1. Write the websites your company owns, one per line, for example `www.example.com`. At most 20.
-2. Finish the install as usual. See [Install questions](/admin/packages/#install-questions).
+### For the administrator: an agent's websites
 
-Website changes go to Website care only for these websites. To change the list later: **Settings** › **Advanced** › **Agents**, panel **Installed agents in detail**, **Change** on the agent's row, then **Save and apply**. **Advanced** is the link **Advanced (for experts)** at the bottom of **Settings**. The row shows "Your websites: ...".
+Open **Team**, click the agent's card, press **Settings for this agent** and go to the part **Websites**. It says "... reads the company's websites (Settings > Your company) without asking." Below:
+
+- **May ask to read other websites**, on or off, for this agent.
+- **For every agent: May ask to read other websites**, on or off. "Off here switches it off for every agent at once, whatever their cards say. The company's websites stay readable."
+- **Search the web and read the pages it finds (read only)**, on or off. "Off by default." Search also needs a Brave Search key in **Settings** › **The AI and costs**. A search task asks the person first: **Home** shows **Open in chat** to decide it there.
+
+An agent that reads the websites a person names also asks at install for **Your websites (optional)**: the websites changes may be sent to Website care for. To change them later, open the agent's settings page, press **Change** on its install under **Its installs and subscription**, then **Save and apply**.
 
 ## What you see afterwards
 
-- **Pages read** on the run card, with the number of pages. Open it:
+- **Pages read** on the task's card, with the number of pages. Open it:
   - "Websites named for this task: ..." lists the websites you named and allowed.
   - Each page with its status, or why it was not read: "(not read: ...)". A page over 5 MB shows "(cut at 5 MB)".
-  - A page opened with the box's browser ends with ", with browser", and one line under it says what the page loaded (how many requests, from how many websites).
+  - A page opened with the box's browser ends with ", with browser", and one line under it says what the page loaded.
 - Screenshots the agent took are on the card. Click one to open it next to the chat.
-- After **Send to Website care**, the card shows "Handed to ... for ... → pull request ..." with the website and a link to the pull request. See [Hand-offs between agents](/use/follow-a-run/#hand-offs-between-agents).
+- After the changes are sent, the card shows "Handed to ... for ... → pull request ..." with the website and a link to the pull request. See [Hand-offs between agents](/use/follow-a-run/#hand-offs-between-agents).
 - The agent reads at most 40 pages of one website per task, one page per second at most.
 
 ## If it does not work
 
 | What you see | What to do |
 | --- | --- |
-| "... cannot read websites. ... can." under the answer, with a button **Give the task to** another agent. | Another of your agents can read the websites you name. Press the button: that agent gets the same task. See [When an agent needs something first](/use/agent-needs-something/). |
-| "No agent on this box can read websites ..." under the answer. | No installed agent can read the websites a person names. An administrator presses **Open in Store** (or **Open the Store**) and installs one; a member asks the administrator with the button. See [When an agent needs something first](/use/agent-needs-something/). |
-| "... needs permission to read websites you name." under the answer. | An administrator presses **Allow for** the agent (only this agent gets it), then runs the task again. A member presses **Ask the administrator**. |
-| "... cannot read websites you name, so it did not open ..." | This version of the agent cannot read the websites a person names. The administrator updates the agent or installs one that can; a member asks the administrator. |
-| "Your company rules do not allow ... to read the websites a person names in a task yet" | An administrator presses **Allow for** the agent (only this agent gets it), or changes the company rules in **Settings** › **Advanced** › **Agent rules**. A member asks the administrator with **Ask the administrator**. Then run the task again. |
+| "... cannot read websites you name. ... can." under the answer, with **Give the task to** and the other agent's name. | Press the button: that agent gets the same task. See [When an agent needs something first](/use/agent-needs-something/). |
+| "No agent on this box can read websites you name ..." under the answer. | An administrator presses **Open in Store** (or **Open the Store**) and installs one; a member asks the administrator with the button. |
+| "... stopped and waits for your OK." with **Allow ... to read websites you name** (administrator), or "... stopped: it may not read websites you name yet." (member) | The administrator presses the button (only this agent gets it). A member presses the **Ask** button that names the administrator. Then run the task again. |
+| "Your company rules do not allow ... yet, so it did not open ..." | The same: the administrator presses **Allow for** and the agent's name under its "What ... may do". |
+| "... cannot read websites you name, so it did not open .... This version of the agent does not include it; a version that does can." | The administrator updates the agent or installs one that can; a member asks the administrator. |
 | "... may reach only the websites it is set up for. This is a rule of this box, not a fault of the websites." | The agent opened a website you did not name and it is not set up for. Name the website in a new task, or ask the administrator. |
 | A page in **Pages read** shows "(not read: ...)". | The box refused that page, for example a local address. Nothing was read there. |
-| "Waiting for the person who started this task to decide." | Only the person who started the task, or an administrator, decides the card. Ask them. |
+| "Waiting for the person who started this task to decide." | Only the person who started the task, or an administrator, decides the request. Ask them. |
 | "Waiting for the CEO administrator to decide." | Website changes are sent by an administrator only. Ask your administrator. |
 | "Tick at least one change, or choose Not now." | Tick a change, or press **Not now**. |
-| The agent says "... is not set up for ..." | Website care is not installed for that website, or the website is not under **Your websites**. The administrator installs Website care for the website or adds it to **Your websites**. Or download the report and give it to Website care yourself in a new task. |
-| "The box's browser could not print the report right now. Download it as HTML or Markdown instead." | Press **HTML** or **Markdown**. |
-| No "Download the report:" on the card. | The run has not ended yet, or its result waits for the administrator's check. The report comes after **Accept**. See [Approvals and checks](/use/approvals-and-checks/). |
+| "... is not set up for ...." | Website care is not installed for that website, or the website is not under the agent's **Your websites (optional)**. The administrator installs Website care for the website or adds it. Or download the report and give it to Website care yourself in a new task. |
+| "The box's browser could not print the report right now. Download it as HTML or Markdown instead." | Choose **Web page** or **Plain text**. |
+| No **Download** on the card. | The task has not ended yet, or its result waits for the administrator's check. The report comes after **Accept**. See [Approvals and checks](/use/approvals-and-checks/). |
 
 ## Your choices
 
 | Choice | What it does | When to pick it | Can you undo it? |
 | --- | --- | --- | --- |
-| **Allow for this task** | The agent may read these websites until the task ends, read only. | The website belongs to the task. | It ends with the task by itself. |
-| **Not now** (website card) | The agent does not read these websites. | The website is not needed or not trusted. | No. Name the website in a new task. |
-| Untick a change | That change is not sent. | You do not want it on the website. | Yes, before you press **Send to Website care**. |
-| **Send to Website care** | Website care gets the ticked changes and opens a pull request. | The changes are right for your website. | Close the pull request on GitHub without merging it. |
+| **Allow for this task** / **Allow** on Home | The agent may read these websites until the task ends, read only. | The website belongs to the task. | It ends with the task by itself. |
+| **Not now** / **Refuse** on Home | The agent does not read these websites. | The website is not needed or not trusted. | No. Name the website in a new task. |
+| Untick a change | That change is not sent. | You do not want it on the website. | Yes, before you send. |
+| **Send to** Website care | Website care gets the ticked changes and opens a pull request. | The changes are right for your website. | Close the pull request on GitHub without merging it. |
 | **Not now** (changes card) | Nothing is sent. | You want none of the changes. | No. Start a new task. |
-| **PDF**, **Markdown**, **HTML** | Downloads the report in that format. | PDF to send on; Markdown or HTML to edit. | n/a |
-| **Your websites** (administrator) | Changes go to Website care only for these websites. | At install, or with **Change** later. | Yes: **Change**. |
+| **PDF**, **Web page**, **Plain text** | Downloads the report in that format. | PDF to send on; the others to edit. | n/a |
+| **Your websites** (administrator) | Every agent reads these websites without asking. | The company's own websites. | Yes: change the list. |
+| **May ask to read other websites** (administrator) | The agent may ask for another website in a task. | The agent needs websites nobody named. | Yes: switch it off. |
 
 <NotYet>
-- An agent cannot log in, fill in a form, accept cookies or download a file on a website. For your own website, send the changes to Website care; for another website, send the report to its owner.
+- An agent cannot log in, fill in a form, accept cookies or download a file on a website named in a task, allowed on a card or listed under **Your websites**. For your own website, send the changes to Website care; for another website, send the report to its owner.
 - The box's browser shows pages at desktop size only, and a screenshot shows the part of the page on the screen. Phone-sized pages and whole-page screenshots are not possible: check the page on a phone yourself.
-- A website you named or allowed is not kept for the next task, and a task an agent starts on its own schedule reads no named websites. Name the website again in a new task.
+- A website you named or allowed is not kept for the next task, and a task an agent starts on its own schedule reads no named websites. Name the website again in a new task, or add it to **Your websites**.
 </NotYet>
 
 ## Related pages

@@ -11,7 +11,7 @@ A plan allows nothing before it is approved.
 ## Who can do this
 
 - Only administrators approve, change, refuse or stop a plan.
-- A member who asked for the work can open her own plan and stop it. She gets no item on **Home** for it.
+- A member who asked for the work can open their own plan and stop it. They get no item on **Home** for it.
 
 ## What you need
 
@@ -21,8 +21,8 @@ A plan allows nothing before it is approved.
 
 ### Read a plan
 
-1. Open **Home**. In **Needs you**, the plan shows with its title and one line, for example "Alden's plan: Add a new language" and "4 steps, 3 agents, 2 questions."
-2. Press **Open the plan**.
+1. Open **Home**. In **Needs you**, the plan shows with its title and one line, for example "Alden's plan: Add a new language" and "4 steps, 3 agents, 2 questions. Add French to the shop. Nothing starts before you approve."
+2. Press **Open the plan**. While questions are open, the button reads for example **Answer 2 questions** and opens the plan too.
 
 The plan has these parts:
 
@@ -30,14 +30,14 @@ The plan has these parts:
 - **What will be done**: one line per step, and who does it. A step that asks a person a second time before it goes live says so, for example "Asks again before it goes live: sign-in."
 - **The access each agent gets**, in plain words: "Only for this plan's tasks, until ...".
 - **What nobody gets**.
-- The product owner's questions.
+- The product owner's questions: "Answer them before you approve." Type your answers and press **Keep the answers**: "Kept. 1 question still open." or "Kept. Approve here or on Home."
 - **Asks again before it goes live**: the steps that ask a second time. These are steps about sign-in, rights and roles, deleting data, a schema or data migration, payments or security.
 - **Cost and notes**, with the box's estimate from these agents' recent tasks.
 
 ### Approve a plan
 
 1. Answer each of the product owner's questions. Until then **Approve** says "Answer the questions first."
-2. Press **Approve**. "Approved. Alden starts now; the access ends on ..."
+2. Press **Approve** on the plan: "Approved. Alden starts now; the access ends on ..." Or, once every question is answered, press **Approve** on the plan's item on **Home**. The item then reads, for example, "4 steps, 3 agents. Your 2 answers are in the plan. Nothing starts before you approve." and "Works on it:" with the agents' names. **Home** says "Approved. Alden starts now."
 
 The product owner starts at once and tells you when every step is finished. When the plan belongs to a GitHub issue, the box notes the approval on it.
 
@@ -45,13 +45,15 @@ The product owner starts at once and tells you when every step is finished. When
 
 - **Change**: "What should change?" Type it and send. "Sent to Alden. The plan comes back as a new version." Nothing new is allowed before you approve the new version.
 - **Not now**: "Not now. Nothing in the plan is allowed."
-- **Stop this plan**, after you approved it: "Every access of this plan ends now. Tasks already going on keep only their own access." Then "Stopped. Every access of the plan ended."
+- **Stop this plan**, after you approved it: "Every access of this plan ends now. Tasks already going on keep only their own access."
 
 ## What you see afterwards
 
 The plan keeps a report under the product owner's name. Its lines keep three things apart, as the box writes them: "built and tested, not delivered", "checked against the data of ... on ...", and "delivered on ..., release ...". "Built, checked and delivered are never mixed."
 
-A plan can also let the box merge its pull requests, see [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan). A merged step shows **Merged**.
+A plan can also let the box merge its pull requests, see [Merges inside an approved plan](/admin/product-rules/#merges-inside-an-approved-plan). A merged step shows **Merged**. When the product's switch **Merge by itself** is off, the step shows **Would merge** instead, and a person merges on GitHub.
+
+A stopped plan says "Stopped by ... on .... Every access of the plan ended then." A plan past its end date says "Its end date passed on .... Every access of the plan ended then."
 
 ## If it does not work
 
