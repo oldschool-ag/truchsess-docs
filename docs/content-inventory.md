@@ -493,7 +493,7 @@ pictures reach an agent whose AI sees pictures (IMG1).
 | G11 | Knowledge, workboard and products | See, search or edit a product's documents in the portal, or look at older revisions. | Ask an agent with knowledge permission to search, read or quote a document (it can also read an older revision). The company memory is searched and its facts deleted under Settings > Your company > What the box knows. | Administrator. |
 | G12 | Knowledge, workboard and products | Delete a knowledge document. | Import a corrected version (it becomes the current one). A document cannot be removed. | Support. |
 | G13 | Knowledge, workboard and products | See the workboard in the portal. | Ask an agent with workboard permission to list or update cards in a task. | Administrator. |
-| G14 | The box | Report a problem from the portal. | Use "Copy logs" (installer) or the run's "Audit", and the update log (Settings > Advanced > For support, Update log, Details); send them with a description to support. | Support. |
+| G14 | The box | Report a problem to support from the portal. | Ask Truchsess first. Send support the task details from Advanced › Activity and the update log from Advanced › For support. | Support. |
 | G15 | Knowledge, workboard and products | Withdraw a request. | Ask the administrator to answer it with Not now on Home. Products can be renamed, archived and restored; nothing is deleted. | Administrator. |
 | G16 | Knowledge, workboard and products | Decide a product or agent request that a member sent with an older version (Home shows it with Open the request). | The administrator adds the product under Settings › Your company, or the member presses Add this agent on the agent's card. | Administrator. |
 | G17 | Agents and the store | A second copy of a store agent when the store does not sell copies. | When the store sells copies, the agent's settings offer Add another copy. Otherwise a signed package file can be installed several times. | Support. |
@@ -506,8 +506,8 @@ pictures reach an agent whose AI sees pictures (IMG1).
 | G27 | Agents and the store | The LinkedIn posting agent. | Planned, not in the store yet. | Support. |
 | G28 | Agents and the store | Change the company rules (the owner policy) for every agent at once in the portal. | Allow one permission for one agent with "Allow for" on its settings page, under "What ... may do". Support changes the company rules. | Support. |
 | G29 | Approvals and autonomy | Notifications (e-mail or chat) when an approval or a check waits, or a run ends. | Open Home: the number next to the logo (on a phone, next to the Home tab) shows how many things wait, and Needs you lists them. | Administrator. |
-| G30 | The box | A language other than English in the portal. | None. | Support. |
-| G31 | The box | Show the certificate fingerprint on the very first screen. | Read it on the box's console (screen and keyboard) after the automatic login. | Support. |
+| G30 | The box | Use another language or see every screen in German. | Choose Deutsch or English under Your account. Some screens stay in English. | Support. |
+| G31 | The box | Check the certificate fingerprint before the first account exists. | Set up the box on your trusted office network. Then compare the fingerprint on Sign in or under Advanced › For support. | Support. |
 | G32 | Approvals and autonomy | Raise or lower an autonomy level in the portal, or set one for one install only. | The default levels apply to every agent. "Allowed without asking" on the agent's settings page lets one protected action run without asking, within a monthly limit. | Support. |
 | G33 | Approvals and autonomy | Approve a repository comment, issue or push before it happens. | Repository actions tell you after. To approve each change, give the agent no repository (Change on its install) and ask it to describe the change in its answer. | Administrator. |
 | G36 | Tasks | Speech recognition by the phone itself (Apple or Google). | Use "Tap to talk": the box turns speech into text, and the audio stays on the box. | Administrator. |
@@ -527,6 +527,10 @@ pictures reach an agent whose AI sees pictures (IMG1).
 | G62 | Customers | Website facts for a company outside Switzerland. | The box reads only the Swiss commercial register. Add what you know as a note on the company's page. | Administrator. |
 | G63 | Customers | Messages from customers on WhatsApp, and a company WhatsApp number. | Not available yet. Tell Penn how the conversation went. | Support. |
 | G64 | Mail and calendars | Penn puts its drafts into your mailbox's Drafts folder. | Not any more: drafts wait in Truchsess, on the task. Copy one into a reply in your mail app. | Administrator. |
+| G65 | Getting help | Switch the AI for Ask Truchsess on or off in the portal. | If it is off, ask support for help. | Support. |
+| G66 | Tasks | Switch voice input on or off for the whole box in the portal. | If voice input is off, type the task and ask support. | Support. |
+| G68 | Mail and calendars | Learn from sent replies in Microsoft 365 or Google mailboxes. | For these mailboxes, use Teach the agent on the task. | Administrator. |
+| G69 | Getting help | Send a feature request to the team from Ask Truchsess. | Ask for it to be built saves the request in My requests on the box. Contact support separately. | Support. |
 
 ## 16. Workers (store functions)
 
