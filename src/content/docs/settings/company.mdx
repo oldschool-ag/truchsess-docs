@@ -1,13 +1,15 @@
 ---
 title: Your company
-description: "Help for Settings > Your company: the company's name, language and time zone, the company mail domains, products and their documents, and what the box knows and has learned about the company."
+description: "Help for Settings > Your company: the company's name, language and time zone, its websites, the company mail domains, products and their documents, what the box knows, exporting customer data, and who accepted the Terms."
 ---
 
 **Settings** › **Your company**: "What the box knows about" your company, "and the words your agents use."
 
-**When you need it:** after setting up the box, when the company gets a new mail domain, a new product or new documents, or when an agent learned something wrong about the company.
+**When you need it:** after setting up the box, when the company gets a new website, mail domain, product or new documents, when an agent learned something wrong about the company, or when you want a copy of your customer data.
 
 **Who sees it:** administrators only. Company mail and importing documents are changed in the office only.
+
+The page has these parts, from top to bottom: **About the company**, **Your websites**, **Company mail**, **Products and documents**, **What the box knows**, **Your data** and **Terms and privacy**.
 
 ## About the company [#about]
 
@@ -20,6 +22,20 @@ description: "Help for Settings > Your company: the company's name, language and
 | **Time zone** | The box's clock, for example **Zurich (Europe)**. | **Save** saves it. The nightly safety copy and the update check move with the new time. |
 
 "The box took the language and the time zone from your browser when you set it up."
+
+**Repeat day one** opens the short walk-through of the first day again; see [Day one](/setup/first-run/#day-one).
+
+## Your websites [#websites]
+
+**What it is for:** "Every agent may read these websites without asking: only read, never send anything. For any other website, the agent asks the person who gave the task, who allows it with one click."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **One website per line, at most 20** | The company's own websites, for example `www.example.com`. | **Save the websites** saves the list: "Saved. Every agent may read these websites now." An empty list: "Saved. No company website is listed." |
+
+A website many companies share gets a warning line under the field. If the list cannot be read just now, **Save the websites** stays off, so an empty field never overwrites your list.
+
+More: [Websites](/use/websites/).
 
 ## Company mail [#mail]
 
@@ -41,17 +57,18 @@ More: [Company mail](/admin/company-mail/).
 
 **What it is for:** "What you sell. Agents read the documents of a product when a task is about it."
 
-Each product shows how many documents it has, and **Open**.
+Each product shows how many documents it has, and **Open**. **Open** (or **Add a product**) shows the product tools: the table **Products** with **Rules**, **Rename** and **Archive** on each active product, **Add a product** and **Import documents**. When products are archived, a line such as "1 archived product" opens **Archived products**.
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
 | **Add a product** | Adds a product. | Type the **Product name** and press **Add product**: "Product" and its name, "added." |
 | **Rename** | Changes a product's name. | "Every page shows the new name; earlier history lines keep the old one." |
 | **Archive** | Takes a product out of use. | The box asks first: it leaves every list and menu, people lose access, open requests for it close, and no agent reads its knowledge. Runs, knowledge and history stay. If something still uses the product, the box says what and archives nothing. |
-| **Restore** | Brings an archived product back with its knowledge. | Nobody gets access by themselves: tick it again on each person's page under [Sees these products](/admin/users/#choose-the-products-a-person-sees). |
+| **Restore** | Brings an archived product back with its knowledge. | **Confirm restore** does it. Nobody gets access by themselves: tick it again on each person's page under [Sees these products](/admin/users/#choose-the-products-a-person-sees). (The box's own line still says "assign it again under Settings > Advanced > Knowledge"; that place is now the person's page.) |
+| **Rules** | The product's own playbook for its agents. | See [A product's own rules](/admin/product-rules/). |
 | **Import documents** | Adds files (.zip, .md or .txt) to a product. | **Upload and review** shows what was found; **Import selected** imports it, **Discard** imports nothing. In the office only. |
 
-Since release 2026.10.25-3161da0, **Add a product** asks only for the name; the box makes the product's id by itself.
+**Add a product** asks only for the **Product name**; the box makes the product's id by itself.
 
 More: [Products and knowledge](/admin/products-and-knowledge/).
 
@@ -61,13 +78,30 @@ More: [Products and knowledge](/admin/products-and-knowledge/).
 
 | Item | What it does | What happens when you use it |
 | --- | --- | --- |
-| **The company memory** | How many facts on how many pages the box keeps about customers, suppliers and your products. "Checks and proposals arrive in Home > Needs you." | **Find** searches the pages, for example for a customer's name. **Ask the memory** answers a question, optionally as of a date. Nothing changes. |
+| **The company memory** | How many facts on how many pages the box keeps about customers, suppliers and your products. "Checks and proposals arrive in Home > Needs you." A second line says what came in this week. | **Find** searches the pages, for example for a customer's name. **Ask the memory** answers a question, optionally as of a date. Nothing changes. **Memory health** opens its own page with the memory's figures and checks, and **Back to Your company**. |
 | **What the company has learned** | What agents learned for the whole company, for example from drafts people changed. | **Change** then **Save** corrects a lesson. **Delete** removes it, with **Undo**. |
 | **Rule change requests** | Shown only when the box refused a lesson because of what it holds. | **Rule handled** or **Dismiss** closes the request. |
 | **Sent back or declined, per agent and week** | How often tasks were sent back or declined. "Across all members, never per person." A week with fewer than three people behind an agent's tasks shows no number. | Nothing changes. |
 | **The company mail standard** | "Every mail draft from a company mailbox follows it." One rule per line. | **Save the standard**: "Saved. Every new mail draft follows it." |
 
 More: [Knowledge](/use/knowledge/) and [What Truchsess has learned](/use/what-truchsess-learned/).
+
+## Your data [#data]
+
+**What it is for:** "To keep, or to take elsewhere." "One ZIP file with your customers, people, deals, follow-ups, contacts and notes: a spreadsheet file (CSV) for each, a README that explains every column, and one page per customer to read in any browser. It holds what is shared with the company; what a colleague keeps private stays out. Made on the box and deleted after 24 hours."
+
+| Item | What it does | What happens when you use it |
+| --- | --- | --- |
+| **Export customer data** | Makes the ZIP file on the box. | The button says "Making the export…", then the line "Export ready (12 customers). Deleted on" and the day and time. |
+| **Download** | Saves the ZIP file (`customer-data.zip`) on your computer. | Shown while the export is ready. Nothing changes on the box. |
+
+Each person exports their own private customer records on [Your account](/settings/account/#customer-records).
+
+## Terms and privacy [#terms]
+
+**What it is for:** "Who accepted, and when." The line names the current version of the **Terms and Conditions** and of the **Privacy note**, for example "Version of 1 December 2026", and says "Everyone has accepted these." or how many people have not accepted them yet.
+
+The table lists each **Person** with what they accepted under **Terms and Conditions** and **Privacy note**: the version and when, "Not yet", or "(an earlier version; not yet the current one)". Nothing changes here; each person accepts at their sign-in and sees their own under [Your account](/settings/account/#terms).
 
 ## Related pages
 
