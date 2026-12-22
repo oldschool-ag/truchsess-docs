@@ -1,21 +1,19 @@
 version: 2
+# Routine majors go in the quarterly report. Security updates stay separate.
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: "monthly"
+    update-types: ["minor", "patch"]
+    open-pull-requests-limit: 2
+
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 2
-    groups:
-      minor-and-patch:
-        applies-to: "version-updates"
-        update-types: ["minor", "patch"]
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
 
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "monthly"
-    open-pull-requests-limit: 2
-    groups:
-      minor-and-patch:
-        applies-to: "version-updates"
-        update-types: ["minor", "patch"]
+    patterns: ["*"]
+    multi-ecosystem-group: "monthly"
